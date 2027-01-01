@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270101c"></script>
+  <script src="./config.js?v=20270101d"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -3104,10 +3104,69 @@
           }
         },
 
+        async _insertPostsTableSafe(rawPayload) {
+          if (!supabaseClient) return;
+          const allowed = [
+            'id', 'board', 'post_type', 'effect', 'author', 'handle', 'country',
+            'orig_lang', 'title', 'body', 'spec', 'photo', 'likes', 'created_at',
+            'fragrance', 'layering', 'sprays', 'note'
+          ];
+          const payload = {};
+          allowed.forEach((col) => {
+            if (rawPayload && Object.prototype.hasOwnProperty.call(rawPayload, col) && rawPayload[col] !== undefined) {
+              payload[col] = rawPayload[col];
+            }
+          });
+          for (let attempt = 0; attempt < 8; attempt++) {
+            const { error } = await supabaseClient.from('posts').insert(payload);
+            if (!error) return;
+            const msg = String(error.message || error.details || '');
+            const colMatch =
+              msg.match(/Could not find the '([^']+)' column/i) ||
+              msg.match(/column "([^"]+)" of relation "posts" does not exist/i);
+            if (colMatch && colMatch[1] && Object.prototype.hasOwnProperty.call(payload, colMatch[1])) {
+              console.warn(`[Supabase posts] 清理不存在欄位 ${colMatch[1]} 後自動重試寫入`);
+              delete payload[colMatch[1]];
+              continue;
+            }
+            console.warn('[Supabase posts] insert failed:', error);
+            return;
+          }
+        },
+
+        async _updatePostsTableSafe(id, rawPayload) {
+          if (!supabaseClient || !id) return;
+          const allowed = [
+            'title', 'body', 'effect', 'spec', 'photo', 'likes',
+            'fragrance', 'layering', 'sprays', 'note'
+          ];
+          const payload = {};
+          allowed.forEach((col) => {
+            if (rawPayload && Object.prototype.hasOwnProperty.call(rawPayload, col) && rawPayload[col] !== undefined) {
+              payload[col] = rawPayload[col];
+            }
+          });
+          for (let attempt = 0; attempt < 8; attempt++) {
+            const { error } = await supabaseClient.from('posts').update(payload).eq('id', id);
+            if (!error) return;
+            const msg = String(error.message || error.details || '');
+            const colMatch =
+              msg.match(/Could not find the '([^']+)' column/i) ||
+              msg.match(/column "([^"]+)" of relation "posts" does not exist/i);
+            if (colMatch && colMatch[1] && Object.prototype.hasOwnProperty.call(payload, colMatch[1])) {
+              console.warn(`[Supabase posts] 清理不存在欄位 ${colMatch[1]} 後自動重試更新`);
+              delete payload[colMatch[1]];
+              continue;
+            }
+            console.warn('[Supabase posts] update failed:', error);
+            return;
+          }
+        },
+
         async insertPost(post) {
           if (!supabaseClient) return;
           try {
-            await supabaseClient.from('posts').insert({
+            await this._insertPostsTableSafe({
               id: post.id,
               board: post.board,
               post_type: 'forum',
@@ -3123,24 +3182,25 @@
               likes: post.likes || 0,
               created_at: new Date(post.createdAt || Date.now()).toISOString()
             });
-          } catch (_e) {}
+          } catch (err) {
+            console.warn('[Supabase posts] insertPost error:', err);
+          }
         },
 
         async updatePost(post) {
           if (!supabaseClient) return;
           try {
-            await supabaseClient
-              .from('posts')
-              .update({
-                title: post.title,
-                body: post.body,
-                effect: encodeEffectForCloud(post.effect, post.effectMeta),
-                spec: post.spec || null,
-                photo: encodePhotosForCloud(post.photos, post.photo),
-                likes: post.likes || 0
-              })
-              .eq('id', post.id);
-          } catch (_e) {}
+            await this._updatePostsTableSafe(post.id, {
+              title: post.title,
+              body: post.body,
+              effect: encodeEffectForCloud(post.effect, post.effectMeta),
+              spec: post.spec || null,
+              photo: encodePhotosForCloud(post.photos, post.photo),
+              likes: post.likes || 0
+            });
+          } catch (err) {
+            console.warn('[Supabase posts] updatePost error:', err);
+          }
         },
 
         async updateLikes(id, likes) {
@@ -3160,7 +3220,7 @@
         async insertSotd(sotd) {
           if (!supabaseClient) return;
           try {
-            await supabaseClient.from('posts').insert({
+            await this._insertPostsTableSafe({
               id: sotd.id,
               board: 'sotd',
               post_type: 'sotd',
@@ -3179,26 +3239,27 @@
               likes: sotd.likes || 0,
               created_at: new Date(sotd.createdAt || Date.now()).toISOString()
             });
-          } catch (_e) {}
+          } catch (err) {
+            console.warn('[Supabase posts] insertSotd error:', err);
+          }
         },
 
         async updateSotd(sotd) {
           if (!supabaseClient) return;
           try {
-            await supabaseClient
-              .from('posts')
-              .update({
-                title: sotd.fragrance,
-                fragrance: sotd.fragrance,
-                layering: sotd.layering || '',
-                sprays: sotd.sprays || 2,
-                body: sotd.note,
-                note: sotd.note,
-                effect: encodeEffectForCloud(sotd.effect, sotd.effectMeta),
-                photo: encodePhotosForCloud(sotd.photos, sotd.photo)
-              })
-              .eq('id', sotd.id);
-          } catch (_e) {}
+            await this._updatePostsTableSafe(sotd.id, {
+              title: sotd.fragrance,
+              fragrance: sotd.fragrance,
+              layering: sotd.layering || '',
+              sprays: sotd.sprays || 2,
+              body: sotd.note,
+              note: sotd.note,
+              effect: encodeEffectForCloud(sotd.effect, sotd.effectMeta),
+              photo: encodePhotosForCloud(sotd.photos, sotd.photo)
+            });
+          } catch (err) {
+            console.warn('[Supabase posts] updateSotd error:', err);
+          }
         },
 
         async insertComment(postId, cm) {
@@ -3813,7 +3874,11 @@
       }
 
       function getPostEffectById(id) {
-        return (window.POST_VISUAL_EFFECTS || []).find((ef) => ef.id === id) || window.POST_VISUAL_EFFECTS[0];
+        const list =
+          Array.isArray(window.POST_VISUAL_EFFECTS) && window.POST_VISUAL_EFFECTS.length
+            ? window.POST_VISUAL_EFFECTS
+            : [{ id: 'none', tier: 'free', icon: '○', name: { 'zh-TW': '無特效', en: 'Standard' }, desc: { 'zh-TW': '標準卡片', en: 'Standard card' } }];
+        return list.find((ef) => ef.id === id) || list[0];
       }
 
       function getPostEffectClass(effectId) {
@@ -5661,16 +5726,48 @@
           activeModal = modalObj;
           renderModal();
         } catch (err) {
-          console.error('Modal open error:', err);
-          showToast('彈窗載入發生異常，請重試');
+          console.error('Modal open error:', err, err && err.stack);
+          const errMsg = err && err.message ? err.message : String(err);
+          showToast(`彈窗發生異常：${errMsg}`);
         }
+      }
+
+      function openPostModal(boardOverride) {
+        openModal({
+          type: 'new-post',
+          board: boardOverride || (state.board === 'secondhand' ? 'secondhand' : 'review'),
+          selectedEffect: 'none',
+          uploadedPhotos: [],
+          effectMeta: { texture: 'damask', color: '#D9B778' }
+        });
+      }
+
+      function openSotdModal() {
+        openModal({
+          type: 'new-sotd',
+          selectedEffect: 'none',
+          uploadedPhotos: [],
+          effectMeta: { texture: 'damask', color: '#D9B778' },
+          sotdWeather: undefined
+        });
+      }
+      window.openPostModal = openPostModal;
+      window.openSotdModal = openSotdModal;
+
+      function getFormFieldVal(formEl, fieldName) {
+        if (!formEl) return '';
+        const named = formEl.elements && formEl.elements.namedItem ? formEl.elements.namedItem(fieldName) : null;
+        const el = named || formEl.querySelector(`[name="${fieldName}"]`);
+        return el && el.value != null ? String(el.value).trim() : '';
       }
 
       function closeModal() {
         activeModal = null;
         const root = document.getElementById('modal-root');
-        root.classList.add('hidden');
-        root.innerHTML = '';
+        if (root) {
+          root.classList.add('hidden');
+          root.innerHTML = '';
+        }
       }
 
       function renderComposerPhotoThumbGrid(photos) {
@@ -5696,15 +5793,17 @@
       function renderComposerPreviewCard(effectId, titleText, bodyText, effectMeta) {
         const fxClass = getPostEffectClass(effectId);
         const fxStyle = getPostEffectStyle(effectId, effectMeta);
+        const nick = (state.profile && state.profile.nickname) || '香友';
+        const handle = (state.profile && state.profile.handle) || '@kodo_forum';
         return `
         <div class="card-darkroom p-3.5 ${fxClass}" style="${fxStyle}">
           ${renderPostEffectDecor(effectId, effectMeta)}
           <div class="post-fx-body space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-semibold border shrink-0" style="background: var(--surface-2); border-color: var(--border);">${esc(state.profile.nickname.slice(0, 1))}</span>
-                <span class="text-xs font-semibold truncate">${esc(state.profile.nickname)}</span>
-                <span class="text-[10.5px] font-mono truncate" style="color: var(--muted);">${esc(state.profile.handle)}</span>
+                <span class="w-6 h-6 rounded-full inline-flex items-center justify-center text-[10px] font-semibold border shrink-0" style="background: var(--surface-2); border-color: var(--border);">${esc(nick.slice(0, 1))}</span>
+                <span class="text-xs font-semibold truncate">${esc(nick)}</span>
+                <span class="text-[10.5px] font-mono truncate" style="color: var(--muted);">${esc(handle)}</span>
               </div>
               ${renderPostEffectBadge(effectId, effectMeta)}
             </div>
@@ -5718,21 +5817,23 @@
         const L = t();
         const ef = getPostEffectById(selectedEffectId || 'none');
         const isProLocked = ef.tier === 'pro' && state.plan !== 'pro';
-        const luxMeta = effectMeta || { texture: 'damask', color: '#d6b27c' };
+        const luxMeta = effectMeta || { texture: 'damask', color: '#D9B778' };
+        const efDesc = (ef.desc && (ef.desc[state.lang] || ef.desc.en || ef.desc['zh-TW'])) || '';
         return `
         <div class="space-y-2.5 pt-1">
           <div class="flex items-center justify-between gap-2">
             <label class="text-xs font-medium">${esc(L.fxPickerTitle)}</label>
-            <span id="fx-selected-desc" class="text-[10.5px] truncate" style="color: var(--muted);">${esc(ef.desc[state.lang] || ef.desc.en)}</span>
+            <span id="fx-selected-desc" class="text-[10.5px] truncate" style="color: var(--muted);">${esc(efDesc)}</span>
           </div>
 
           <!-- Horizontally Scrollable Effect Capsule Buttons (incl. Luxury Texture FX) -->
           <div id="post-fx-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            ${window.POST_VISUAL_EFFECTS.map((item) => {
+            ${(window.POST_VISUAL_EFFECTS || []).map((item) => {
               const active = item.id === ef.id;
+              const itemName = (item.name && (item.name[state.lang] || item.name.en || item.name['zh-TW'])) || item.id;
               return `<button type="button" data-pick-post-fx="${item.id}" class="px-3 py-1.5 rounded-full text-[11px] font-medium border shrink-0 transition-all inline-flex items-center gap-1" style="background: ${active ? 'var(--accent)' : 'var(--surface-2)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">
                 <span>${item.icon}</span>
-                <span>${esc(item.name[state.lang] || item.name.en)}</span>
+                <span>${esc(itemName)}</span>
                 ${item.tier === 'pro' ? `<span class="text-[9px] opacity-75">PRO</span>` : ''}
               </button>`;
             }).join('')}
@@ -5746,7 +5847,8 @@
                 ${(window.LUXURY_TEXTURES || [])
                   .map((lt) => {
                     const active = luxMeta.texture === lt.id;
-                    return `<button type="button" data-pick-lux-tex="${lt.id}" class="px-2 py-1.5 rounded-lg text-[10.5px] font-medium border text-center transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">${esc(lt.name[state.lang] || lt.name.en)}</button>`;
+                    const ltName = (lt.name && (lt.name[state.lang] || lt.name.en || lt.name['zh-TW'])) || lt.id;
+                    return `<button type="button" data-pick-lux-tex="${lt.id}" class="px-2 py-1.5 rounded-lg text-[10.5px] font-medium border text-center transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">${esc(ltName)}</button>`;
                   })
                   .join('')}
               </div>
@@ -5756,11 +5858,13 @@
               <div class="flex items-center gap-1.5">
                 ${(window.LUXURY_COLORS || [])
                   .map((lc) => {
-                    const active = (luxMeta.color || '').toLowerCase() === lc.hex.toLowerCase();
-                    return `<button type="button" data-pick-lux-color="${lc.hex}" title="${esc(lc.name[state.lang] || lc.name.en)}" class="w-5 h-5 rounded-full border-2 transition-transform ${active ? 'scale-110' : ''}" style="background: ${lc.hex}; border-color: ${active ? '#ffffff' : 'rgba(255,255,255,0.28)'};"></button>`;
+                    const active = (luxMeta.color || '').toLowerCase() === String(lc.hex || '').toLowerCase();
+                    const lcDict = lc.label || lc.name || {};
+                    const lcTitle = lcDict[state.lang] || lcDict.en || lcDict['zh-TW'] || lc.hex || '';
+                    return `<button type="button" data-pick-lux-color="${esc(lc.hex)}" title="${esc(lcTitle)}" class="w-5 h-5 rounded-full border-2 transition-transform ${active ? 'scale-110' : ''}" style="background: ${esc(lc.hex)}; border-color: ${active ? '#ffffff' : 'rgba(255,255,255,0.28)'};"></button>`;
                   })
                   .join('')}
-                <input id="lux-custom-color-input" type="color" value="${esc(luxMeta.color || '#d6b27c')}" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
+                <input id="lux-custom-color-input" type="color" value="${esc(luxMeta.color || '#D9B778')}" class="w-6 h-6 rounded cursor-pointer border-0 bg-transparent p-0" />
               </div>
             </div>
           </div>
@@ -6152,7 +6256,8 @@
           if (activeModal.sotdWeather === undefined) {
             if (editTarget?.weather) activeModal.sotdWeather = { ...editTarget.weather };
             else if (weatherState.data && weatherState.data.current) {
-              const cName = (state.lang === 'en' || state.lang === 'ja') ? (state.weatherCity.nameEn || state.weatherCity.name) : state.weatherCity.name;
+              const wc = state.weatherCity || {};
+              const cName = (state.lang === 'en' || state.lang === 'ja') ? (wc.nameEn || wc.name || '') : (wc.name || '');
               activeModal.sotdWeather = {
                 city: cName,
                 temp: weatherState.data.current.temp,
@@ -6204,8 +6309,8 @@
                 <button type="button" id="sotd-weather-search-btn" class="btn-ghost px-3 py-1.5 text-xs shrink-0">${esc(L.calSearchBtn)}</button>
               </div>
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                ${window.QUICK_CITIES.slice(0, 7)
-                  .map((qc, idx) => `<button type="button" data-sotd-quick-city="${idx}" class="px-2 py-1 rounded-full text-[10px] shrink-0 border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${esc(state.lang === 'en' ? qc.nameEn : qc.name)}</button>`)
+                ${(window.QUICK_CITIES || []).slice(0, 7)
+                  .map((qc, idx) => `<button type="button" data-sotd-quick-city="${idx}" class="px-2 py-1 rounded-full text-[10px] shrink-0 border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${esc(state.lang === 'en' ? (qc.nameEn || qc.name) : qc.name)}</button>`)
                   .join('')}
               </div>
               <div id="sotd-weather-results"></div>
@@ -6605,14 +6710,7 @@
         // New Post Modal trigger
         const newPostBtn = document.getElementById('open-new-post-btn');
         if (newPostBtn) {
-          newPostBtn.addEventListener('click', () => {
-            openModal({
-              type: 'new-post',
-              board: state.board === 'secondhand' ? 'secondhand' : 'review',
-              uploadedPhotos: [],
-              effectMeta: { texture: 'damask', color: '#d6b27c' }
-            });
-          });
+          newPostBtn.addEventListener('click', () => openPostModal());
         }
 
         // Board pills
@@ -6794,13 +6892,7 @@
         // SOTD modal & likes (with Q-bounce SVG heart animation)
         const openSotdBtn = document.getElementById('open-sotd-modal-btn');
         if (openSotdBtn) {
-          openSotdBtn.addEventListener('click', () =>
-            openModal({
-              type: 'new-sotd',
-              uploadedPhotos: [],
-              effectMeta: { texture: 'damask', color: '#d6b27c' }
-            })
-          );
+          openSotdBtn.addEventListener('click', () => openSotdModal());
         }
         main.querySelectorAll('[data-like-sotd]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -7635,7 +7727,7 @@
           });
 
           const descEl = document.getElementById('fx-selected-desc');
-          if (descEl) descEl.textContent = ef.desc[state.lang] || ef.desc.en;
+          if (descEl) descEl.textContent = (ef.desc && (ef.desc[state.lang] || ef.desc.en || ef.desc['zh-TW'])) || '';
 
           const titleInp = document.getElementById('composer-title-input');
           const bodyInp = document.getElementById('composer-body-input');
@@ -7801,16 +7893,16 @@
             showToast(msg);
           };
 
-          createPostForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+          const submitPostForm = (formEl) => {
             try {
               const L = t();
               const errEl = document.getElementById('post-form-err');
               if (errEl) errEl.classList.add('hidden');
-              const board = (createPostForm.board && !createPostForm.board.disabled && createPostForm.board.value) || activeModal.board || 'review';
-              const title = (createPostForm.title && createPostForm.title.value || '').trim();
-              const body = (createPostForm.body && createPostForm.body.value || '').trim();
-              const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
+              const boardSel = document.getElementById('new-post-board');
+              const board = (boardSel && !boardSel.disabled && boardSel.value) || (activeModal && activeModal.board) || 'review';
+              const title = getFormFieldVal(formEl, 'title');
+              const body = getFormFieldVal(formEl, 'body');
+              const photos = activeModal && Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
               let spec = null;
 
               if (!title || !body) {
@@ -7819,14 +7911,14 @@
               }
 
               if (board === 'secondhand') {
-                const brand = (createPostForm.specBrand && createPostForm.specBrand.value || '').trim();
-                const item = (createPostForm.specItem && createPostForm.specItem.value || '').trim();
-                const ml = (createPostForm.specMl && createPostForm.specMl.value || '').trim();
-                const year = (createPostForm.specYear && createPostForm.specYear.value || '').trim();
-                const price = Number(createPostForm.specPrice && createPostForm.specPrice.value);
-                const negotiable = (createPostForm.specNegotiable && createPostForm.specNegotiable.value) || '';
-                const shipping = (createPostForm.specShipping && createPostForm.specShipping.value) || '';
-                const fill = (createPostForm.specFill && createPostForm.specFill.value || '').trim();
+                const brand = getFormFieldVal(formEl, 'specBrand');
+                const item = getFormFieldVal(formEl, 'specItem');
+                const ml = getFormFieldVal(formEl, 'specMl');
+                const year = getFormFieldVal(formEl, 'specYear');
+                const price = Number(getFormFieldVal(formEl, 'specPrice'));
+                const negotiable = getFormFieldVal(formEl, 'specNegotiable');
+                const shipping = getFormFieldVal(formEl, 'specShipping');
+                const fill = getFormFieldVal(formEl, 'specFill');
 
                 if (!brand || !item || !ml || !year || !price || Number.isNaN(price) || price <= 0 || !fill) {
                   showPostErr(L.specRequiredErr);
@@ -7844,14 +7936,14 @@
                 spec = { brand, item, ml, year, price, negotiable, shipping, fill };
               }
 
-              const selectedFx = activeModal.selectedEffect || 'none';
-              const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
+              const selectedFx = (activeModal && activeModal.selectedEffect) || 'none';
+              const fxMeta = selectedFx === 'luxury-texture' ? { ...((activeModal && activeModal.effectMeta) || { texture: 'damask', color: '#D9B778' }) } : null;
               if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
                 showPostErr(L.fxProLockBanner);
                 return;
               }
 
-              if (activeModal.type === 'edit-post') {
+              if (activeModal && activeModal.type === 'edit-post') {
                 const target = state.posts.find((p) => p.id === activeModal.postId);
                 if (target) {
                   target.title = title;
@@ -7864,12 +7956,12 @@
                   if (target.board === 'secondhand' && spec) {
                     target.spec = spec;
                   }
-                  cloudSync.updatePost(target);
                 }
                 saveState();
                 closeModal();
                 showToast('✓ ' + L.saveChanges);
                 renderApp();
+                if (target) cloudSync.updatePost(target).catch(() => {});
                 return;
               }
 
@@ -7879,8 +7971,8 @@
                 board,
                 effect: selectedFx,
                 effectMeta: fxMeta,
-                author: state.profile.nickname,
-                handle: state.profile.handle,
+                author: (state.profile && state.profile.nickname) || '香友',
+                handle: (state.profile && state.profile.handle) || '@kodo_forum',
                 country: (state.weatherCity && state.weatherCity.country) || 'TW',
                 createdAt: Date.now(),
                 origLang: state.lang,
@@ -7897,15 +7989,22 @@
               state.activeTab = 'forum';
               state.board = board;
               saveState();
-              cloudSync.insertPost(createdPost);
               closeModal();
               showToast('✓ ' + L.publish);
               renderApp();
               window.scrollTo({ top: 0, behavior: 'smooth' });
+              cloudSync.insertPost(createdPost).catch(() => {});
             } catch (err) {
-              console.error('Publish post error:', err);
-              showToast('發布過程發生異常，請重試');
+              console.error('Publish post error:', err, err && err.stack);
+              const errMsg = err && err.message ? err.message : String(err);
+              showPostErr(`發布過程發生異常：${errMsg}`);
             }
+          };
+          window.submitPostForm = submitPostForm;
+
+          createPostForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitPostForm(createPostForm);
           });
         }
 
@@ -8001,30 +8100,29 @@
             showToast(msg);
           };
 
-          createSotdForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+          const submitSotdForm = (formEl) => {
             try {
               const L = t();
               const errEl = document.getElementById('sotd-form-err');
               if (errEl) errEl.classList.add('hidden');
-              const fragrance = (createSotdForm.fragrance && createSotdForm.fragrance.value || '').trim();
-              const layering = (createSotdForm.layering && createSotdForm.layering.value || '').trim();
-              const sprays = Number(createSotdForm.sprays && createSotdForm.sprays.value) || 2;
-              const note = (createSotdForm.note && createSotdForm.note.value || '').trim();
+              const fragrance = getFormFieldVal(formEl, 'fragrance');
+              const layering = getFormFieldVal(formEl, 'layering');
+              const sprays = Number(getFormFieldVal(formEl, 'sprays')) || 2;
+              const note = getFormFieldVal(formEl, 'note');
 
               if (!fragrance || !note) {
                 showSotdErr(L.sotdRequiredErr);
                 return;
               }
 
-              const selectedFx = activeModal.selectedEffect || 'none';
-              const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
-              const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
+              const selectedFx = (activeModal && activeModal.selectedEffect) || 'none';
+              const fxMeta = selectedFx === 'luxury-texture' ? { ...((activeModal && activeModal.effectMeta) || { texture: 'damask', color: '#D9B778' }) } : null;
+              const photos = activeModal && Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
               if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
                 showSotdErr(L.fxProLockBanner);
                 return;
               }
-              if (activeModal.type === 'edit-sotd') {
+              if (activeModal && activeModal.type === 'edit-sotd') {
                 const target = state.sotdPosts.find((s) => s.id === activeModal.sotdId);
                 if (target) {
                   target.fragrance = fragrance;
@@ -8037,12 +8135,12 @@
                   target.photo = photos[0] || null;
                   target.weather = activeModal.sotdWeather || null;
                   if (target.translations) delete target.translations;
-                  cloudSync.updateSotd(target);
                 }
                 saveState();
                 closeModal();
                 showToast('✓ ' + L.saveChanges);
                 renderApp();
+                if (target) cloudSync.updateSotd(target).catch(() => {});
                 return;
               }
               const createdSotd = {
@@ -8050,8 +8148,8 @@
                 isMine: true,
                 effect: selectedFx,
                 effectMeta: fxMeta,
-                author: state.profile.nickname,
-                handle: state.profile.handle,
+                author: (state.profile && state.profile.nickname) || '香友',
+                handle: (state.profile && state.profile.handle) || '@kodo_forum',
                 country: (state.weatherCity && state.weatherCity.country) || 'TW',
                 origLang: state.lang,
                 createdAt: Date.now(),
@@ -8059,7 +8157,7 @@
                 layering,
                 sprays,
                 note,
-                weather: activeModal.sotdWeather || null,
+                weather: (activeModal && activeModal.sotdWeather) || null,
                 photos,
                 photo: photos[0] || null,
                 likes: 0,
@@ -8068,15 +8166,22 @@
               state.sotdPosts.unshift(createdSotd);
               state.activeTab = 'sotd';
               saveState();
-              cloudSync.insertSotd(createdSotd);
               closeModal();
               showToast('✓ ' + L.publish);
               renderApp();
               window.scrollTo({ top: 0, behavior: 'smooth' });
+              cloudSync.insertSotd(createdSotd).catch(() => {});
             } catch (err) {
-              console.error('Publish SOTD error:', err);
-              showToast('發布 SOTD 時發生異常，請重試');
+              console.error('Publish SOTD error:', err, err && err.stack);
+              const errMsg = err && err.message ? err.message : String(err);
+              showSotdErr(`發布 SOTD 發生異常：${errMsg}`);
             }
+          };
+          window.submitSotdForm = submitSotdForm;
+
+          createSotdForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitSotdForm(createSotdForm);
           });
         }
 
@@ -8349,21 +8454,12 @@
       document.addEventListener('click', (e) => {
         const postBtn = e.target.closest('#open-new-post-btn');
         if (postBtn && !activeModal) {
-          openModal({
-            type: 'new-post',
-            board: state.board === 'secondhand' ? 'secondhand' : 'review',
-            uploadedPhotos: [],
-            effectMeta: { texture: 'damask', color: '#d6b27c' }
-          });
+          openPostModal();
           return;
         }
         const sotdBtn = e.target.closest('#open-sotd-modal-btn');
         if (sotdBtn && !activeModal) {
-          openModal({
-            type: 'new-sotd',
-            uploadedPhotos: [],
-            effectMeta: { texture: 'damask', color: '#d6b27c' }
-          });
+          openSotdModal();
         }
       });
 

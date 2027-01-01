@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 
 const rootDir = process.cwd();
@@ -67,13 +68,48 @@ try {
 
 // 2. Key DOM & functions exist
 check(
-  '發文彈窗、表單送出與防靜默失敗驗證存在',
+  '發文／SOTD 彈窗開啟與送出函式完整定義且含明確錯誤明細',
   indexHtml.includes('id="open-new-post-btn"') &&
+    indexHtml.includes('id="open-sotd-modal-btn"') &&
+    indexHtml.includes('function openPostModal(') &&
+    indexHtml.includes('function openSotdModal(') &&
+    indexHtml.includes('window.openPostModal = openPostModal;') &&
+    indexHtml.includes('window.openSotdModal = openSotdModal;') &&
+    indexHtml.includes('const submitPostForm =') &&
+    indexHtml.includes('const submitSotdForm =') &&
+    indexHtml.includes('function getFormFieldVal(') &&
+    indexHtml.includes('function renderPostEffectPickerBlock(') &&
+    indexHtml.includes('function renderComposerPreviewCard(') &&
+    indexHtml.includes('function renderComposerPhotoThumbGrid(') &&
     indexHtml.includes('id="create-post-form" novalidate') &&
     indexHtml.includes('id="create-sotd-form" novalidate') &&
-    indexHtml.includes('showPostErr(') &&
-    indexHtml.includes('showSotdErr(')
+    indexHtml.includes('彈窗發生異常：${errMsg}') &&
+    indexHtml.includes('err && err.stack') &&
+    !indexHtml.includes('lc.name[')
 );
+
+// Runtime VM sanity check on config.js FX metadata & modal helper integrity
+try {
+  const ctx = { window: {} };
+  vm.runInNewContext(configJs, ctx);
+  const w = ctx.window;
+  const langs = ['zh-TW', 'zh-CN', 'en', 'ja'];
+  const fxOk =
+    Array.isArray(w.POST_VISUAL_EFFECTS) &&
+    w.POST_VISUAL_EFFECTS.length >= 7 &&
+    w.POST_VISUAL_EFFECTS.every((ef) => ef.id && ef.name && ef.desc && langs.every((lg) => ef.name[lg] && ef.desc[lg]));
+  const texOk =
+    Array.isArray(w.LUXURY_TEXTURES) &&
+    w.LUXURY_TEXTURES.length >= 3 &&
+    w.LUXURY_TEXTURES.every((lt) => lt.id && lt.name && langs.every((lg) => lt.name[lg]));
+  const colOk =
+    Array.isArray(w.LUXURY_COLORS) &&
+    w.LUXURY_COLORS.length >= 5 &&
+    w.LUXURY_COLORS.every((lc) => lc.hex && (lc.label || lc.name) && langs.every((lg) => (lc.label || lc.name)[lg]));
+  check('config.js Pro 特效／奢華紋理／配色資料結構 4 語系完整（防彈窗 undefined 報錯）', fxOk && texOk && colOk);
+} catch (err) {
+  check('config.js 執行期資料結構驗證', false, err.message);
+}
 
 check(
   'SOTD 卡片與留言一鍵翻譯函式與備援機制存在',
@@ -123,9 +159,11 @@ check(
 
 // 4. Supabase client, RLS owner_handle & frontend/admin sync intact
 check(
-  'Supabase 連線設定、前後台同步與 RLS owner_handle 隔離完整',
+  'Supabase 連線設定、欄位清理防呆、前後台同步與 RLS owner_handle 隔離完整',
   configJs.includes("SUPABASE_URL: 'https://ivzpmiqivdqrgplmcioe.supabase.co'") &&
     indexHtml.includes('window.supabase.createClient(') &&
+    indexHtml.includes('async _insertPostsTableSafe(') &&
+    indexHtml.includes('async _updatePostsTableSafe(') &&
     indexHtml.includes(".eq('owner_handle', myHandle)") &&
     indexHtml.includes('subscribeRealtime()') &&
     adminHtml.includes('window.supabase.createClient(') &&
