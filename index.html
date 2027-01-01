@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js"></script>
+  <script src="./config.js?v=20270101b"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -177,7 +177,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 999;
       background: rgba(5, 7, 10, 0.78);
       backdrop-filter: blur(8px);
       display: flex;
@@ -815,7 +815,7 @@
   </nav>
 
   <!-- Modal Container -->
-  <div id="modal-root" class="hidden"></div>
+  <div id="modal-root" class="hidden" style="position: relative; z-index: 999;"></div>
 
   <!-- Full-Screen Multi-Photo HD Image Lightbox -->
   <div id="lightbox-root" class="hidden fixed inset-0 z-[80] bg-black/95 flex flex-col items-center justify-center p-4">
@@ -1102,19 +1102,32 @@
           countryCustomBtn: '自訂篩選（1 ~ 10 國）',
           countrySearchPlaceholder: '搜尋國家或代碼…',
           countrySelectedInfo: (n) => `已勾選 ${n} / 10 國`,
-          journalSection: '私人用香月鑑生成',
-          journalRule: '超過下個月即自動鎖定 · 免費版看廣告解鎖，Lite / Pro 直接回顧',
-          journalAlmanacTitle: (ym) => `${ym} 私人用香月鑑`,
-          journalCount: (n) => `${n} 筆`,
-          journalMostWorn: '最常穿戴：',
-          journalIncluded: '本月收錄：',
-          journalNoLogs: '此月份尚無私人用香紀錄，前往「用香日曆」新增後即可生成完整月鑑。',
-          journalCopyBtn: '複製月鑑文字摘要',
-          journalPastWindow: (ym) => `${ym} 已超過次月開放期限`,
-          journalPastDesc: '免費版可觀看短廣告解鎖該月私人月鑑，或切換 Lite / Pro 無限回顧。',
-          journalLockedBtn: '看廣告解鎖此月鑑',
-          journalLockedTag: '已逾次月鎖定',
-          journalOpenTag: '開放中',
+          locSection: '預設常用地點（國家 → 城市 → 地區）',
+          locSub: '設定後將自動連動至「用香日曆」抓取當地即時溫度與天氣卡片',
+          locCountry: '國家',
+          locCity: '城市',
+          locDistrict: '地區',
+          locCustomOption: '自訂輸入地區…',
+          locCustomPh: '輸入自訂地區名稱（如：板橋府中、表參道…）',
+          locSyncBtn: '儲存常用地點並同步氣象',
+          locCityFallbackNote: '已退回城市層級氣象（查無精確區級座標）',
+          batchBrandPh: '輸入英文或中文品牌名即時篩選（如 Dior、Diptyque、愛馬仕…）',
+          batchRuleGroup: '規則引擎',
+          batchMfgDate: '製造年月',
+          batchAgeLabel: '距今瓶齡',
+          batchConfidenceLabel: '解析信心度',
+          batchConfHigh: '高信心 · 集團標準公式吻合',
+          batchConfMed: '中信心 · 常見規格推算',
+          batchConfEst: '參考推算 · 建議交叉核對',
+          batchUnlistedTitle: '未收錄品牌或特殊手工批號',
+          batchUnlistedDesc: '此品牌尚未收錄於內建 6 大集團 58 品牌規則庫，或屬於極冷門／手工限量編碼格式。您可以提交瓶底批號與中文標製造日期協助我們擴充規則庫，或使用 CheckFresh 進行交叉查詢。',
+          batchReportTitle: '📮 提交批號與中文標日期回報',
+          batchReportBrandPh: '品牌名稱',
+          batchReportCodePh: '瓶底／盒底批號',
+          batchReportDatePh: '中文標製造日期（如 2025/08）',
+          batchReportBtn: '提交回報給官方',
+          batchCheckFreshBtn: '🔎 前往 CheckFresh 交叉查詢',
+          translatingBtn: '⏳ 翻譯中…',
           adSponsoredLabel: 'Sponsored · 品牌贊助',
           adUpgradeCta: '升級 Lite/Pro 去除廣告',
           adCardTitle: 'Atelier Noir · 暗房精選香氛',
@@ -1390,19 +1403,32 @@
           countryCustomBtn: '自定义筛选（1 ~ 10 国）',
           countrySearchPlaceholder: '搜索国家或代码…',
           countrySelectedInfo: (n) => `已勾选 ${n} / 10 国`,
-          journalSection: '私人用香月鉴生成',
-          journalRule: '超过下个月即自动锁定 · 免费版看广告解锁，Lite / Pro 直接回顾',
-          journalAlmanacTitle: (ym) => `${ym} 私人用香月鉴`,
-          journalCount: (n) => `${n} 笔`,
-          journalMostWorn: '最常穿戴：',
-          journalIncluded: '本月收录：',
-          journalNoLogs: '此月份暂无私人用香记录，前往“用香日历”新增后即可生成完整月鉴。',
-          journalCopyBtn: '复制月鉴文字摘要',
-          journalPastWindow: (ym) => `${ym} 已超过次月开放期限`,
-          journalPastDesc: '免费版可观看短广告解锁该月私人月鉴，或切换 Lite / Pro 无限回顾。',
-          journalLockedBtn: '看广告解锁此月鉴',
-          journalLockedTag: '已逾次月锁定',
-          journalOpenTag: '开放中',
+          locSection: '默认常用地点（国家 → 城市 → 地区）',
+          locSub: '设置后将自动联动至“用香日历”抓取当地实时温度与天气卡片',
+          locCountry: '国家',
+          locCity: '城市',
+          locDistrict: '地区',
+          locCustomOption: '自定义输入地区…',
+          locCustomPh: '输入自定义地区名称（如：静安寺、三里屯…）',
+          locSyncBtn: '保存常用地点并同步气象',
+          locCityFallbackNote: '已退回城市层级气象（查无精确区级坐标）',
+          batchBrandPh: '输入英文或中文品牌名实时筛选（如 Dior、Diptyque、爱马仕…）',
+          batchRuleGroup: '规则引擎',
+          batchMfgDate: '制造年月',
+          batchAgeLabel: '距今瓶龄',
+          batchConfidenceLabel: '解析信心度',
+          batchConfHigh: '高信心 · 集团标准公式吻合',
+          batchConfMed: '中信心 · 常见规格推算',
+          batchConfEst: '参考推算 · 建议交叉核对',
+          batchUnlistedTitle: '未收录品牌或特殊手工批号',
+          batchUnlistedDesc: '此品牌尚未收录于内置 6 大集团 58 品牌规则库，或属于极冷门／手工限量编码格式。您可以提交瓶底批号与中文标制造日期协助扩充规则库，或前往 CheckFresh 交叉查询。',
+          batchReportTitle: '📮 提交批号与中文标日期回报',
+          batchReportBrandPh: '品牌名称',
+          batchReportCodePh: '瓶底／盒底批号',
+          batchReportDatePh: '中文标制造日期（如 2025/08）',
+          batchReportBtn: '提交回报给官方',
+          batchCheckFreshBtn: '🔎 前往 CheckFresh 交叉查询',
+          translatingBtn: '⏳ 翻译中…',
           adSponsoredLabel: 'Sponsored · 品牌赞助',
           adUpgradeCta: '升级 Lite/Pro 去除广告',
           adCardTitle: 'Atelier Noir · 暗房精选香氛',
@@ -1678,19 +1704,32 @@
           countryCustomBtn: 'Custom (1–10 Regions)',
           countrySearchPlaceholder: 'Search country or code…',
           countrySelectedInfo: (n) => `${n} / 10 selected`,
-          journalSection: 'Private Monthly Scent Almanac',
-          journalRule: 'Locks after the following month passes · Free unlocks via ad, Lite/Pro open',
-          journalAlmanacTitle: (ym) => `${ym} Private Scent Almanac`,
-          journalCount: (n) => `${n} logs`,
-          journalMostWorn: 'Most Worn: ',
-          journalIncluded: 'Included Scents: ',
-          journalNoLogs: 'No private logs for this month yet. Add entries in Calendar to build your almanac.',
-          journalCopyBtn: 'Copy Almanac Summary',
-          journalPastWindow: (ym) => `${ym} is past its open review window`,
-          journalPastDesc: 'Free members can watch a short ad to unlock this month, or upgrade to Lite / Pro.',
-          journalLockedBtn: 'Watch Ad to Unlock',
-          journalLockedTag: 'Locked Past Window',
-          journalOpenTag: 'Available',
+          locSection: 'Default Location (Country → City → District)',
+          locSub: 'Automatically syncs with Private Scent Calendar to fetch local Open-Meteo temperature & weather card',
+          locCountry: 'Country',
+          locCity: 'City',
+          locDistrict: 'District',
+          locCustomOption: 'Custom district…',
+          locCustomPh: 'Type custom district (e.g. SoHo, Aoyama…)',
+          locSyncBtn: 'Save Default Location & Sync Weather',
+          locCityFallbackNote: 'City-level forecast used (exact district coords unavailable)',
+          batchBrandPh: 'Type brand name to filter live (e.g. Dior, Diptyque, Hermès…)',
+          batchRuleGroup: 'Rule Engine',
+          batchMfgDate: 'Manufactured',
+          batchAgeLabel: 'Bottle Age',
+          batchConfidenceLabel: 'Confidence',
+          batchConfHigh: 'High · Group Standard Match',
+          batchConfMed: 'Medium · Common Format Estimate',
+          batchConfEst: 'Reference · Cross-check Advised',
+          batchUnlistedTitle: 'Unlisted House or Specialty Batch',
+          batchUnlistedDesc: 'This house is not yet in our 58-brand rule engine or uses an artisanal batch code. Submit your batch & label date to help expand the library, or cross-check on CheckFresh.',
+          batchReportTitle: '📮 Submit Batch & Label Date Report',
+          batchReportBrandPh: 'Brand name',
+          batchReportCodePh: 'Batch code',
+          batchReportDatePh: 'Label mfg date (e.g. 2025/08)',
+          batchReportBtn: 'Submit Report to Official',
+          batchCheckFreshBtn: '🔎 Cross-Check on CheckFresh',
+          translatingBtn: '⏳ Translating…',
           adSponsoredLabel: 'Sponsored · Native Placement',
           adUpgradeCta: 'Go Ad-Free (Lite/Pro)',
           adCardTitle: 'Atelier Noir · Curated Darkroom House',
@@ -1966,19 +2005,32 @@
           countryCustomBtn: 'カスタム選択（1〜10地域）',
           countrySearchPlaceholder: '国名またはコードを検索…',
           countrySelectedInfo: (n) => `${n} / 10 地域選択中`,
-          journalSection: '非公開・月間香り年鑑',
-          journalRule: '翌月を過ぎると自動ロック・無料版は広告視聴で解除、Lite/Proは無制限',
-          journalAlmanacTitle: (ym) => `${ym} 月間香り年鑑`,
-          journalCount: (n) => `${n} 件`,
-          journalMostWorn: '最多着用：',
-          journalIncluded: '今月の記録：',
-          journalNoLogs: 'この月の非公開記録はまだありません。香り日記から追加してください。',
-          journalCopyBtn: '年鑑サマリーをコピー',
-          journalPastWindow: (ym) => `${ym} は公開期間を過ぎています`,
-          journalPastDesc: '無料プランは短い広告視聴で解除、Lite / Proは無制限に閲覧できます。',
-          journalLockedBtn: '広告を見て解除',
-          journalLockedTag: '期間外ロック中',
-          journalOpenTag: '閲覧可能',
+          locSection: 'デフォルト地域（国 → 都市 → エリア）',
+          locSub: '設定すると香り日記に自動連動し、Open-Meteoから気温と天気カードを取得します',
+          locCountry: '国',
+          locCity: '都市',
+          locDistrict: 'エリア・区',
+          locCustomOption: 'カスタム入力…',
+          locCustomPh: 'エリア名を入力（例：代官山、表参道…）',
+          locSyncBtn: '地域を保存して天気を同期',
+          locCityFallbackNote: '都市レベルの天気を表示（区単位の座標なし）',
+          batchBrandPh: 'ブランド名を入力して即時絞り込み（Dior / Diptyque 等…）',
+          batchRuleGroup: '解析ルール',
+          batchMfgDate: '製造年月',
+          batchAgeLabel: '経過年数',
+          batchConfidenceLabel: '信頼度',
+          batchConfHigh: '高信頼・グループ公式規則一致',
+          batchConfMed: '中信頼・標準形式から推定',
+          batchConfEst: '参考推定・クロスチェック推奨',
+          batchUnlistedTitle: '未収録ブランドまたは特殊バッチ',
+          batchUnlistedDesc: '58ブランド規則ライブラリに未収録、または独自の手作業バッチ形式です。バッチとラベル製造日を報告いただくか、CheckFreshで確認できます。',
+          batchReportTitle: '📮 バッチ・製造日ラベル報告',
+          batchReportBrandPh: 'ブランド名',
+          batchReportCodePh: 'バッチコード',
+          batchReportDatePh: 'ラベル記載の製造日（例：2025/08）',
+          batchReportBtn: '公式へ報告を送信',
+          batchCheckFreshBtn: '🔎 CheckFreshでクロス確認',
+          translatingBtn: '⏳ 翻訳中…',
           adSponsoredLabel: 'Sponsored · スポンサー枠',
           adUpgradeCta: 'Lite/Proで広告非表示',
           adCardTitle: 'Atelier Noir · 暗室セレクトフレグランス',
@@ -2436,7 +2488,13 @@
           layering: '無疊香（單穿）',
           sprays: 3,
           note: '進辦公室前噴在後頸與手腕，濕潤柏樹與苔蘚像剛走進清晨的森林寺廟。',
-          weather: { city: '新北市中和區', temp: 19, feelsLike: 18, humidity: 74, wind: 11, weatherCode: 3 },
+          translations: {
+            'zh-TW': '進辦公室前噴在後頸與手腕，濕潤柏樹與苔蘚像剛走進清晨的森林寺廟。',
+            'zh-CN': '进办公室前喷在后颈与手腕，湿润柏树与苔藓像刚走进清晨的森林寺庙。',
+            en: 'Sprayed on nape and wrists before heading to the office — damp cypress and moss feel like stepping into a misty morning forest temple.',
+            ja: '出社前にうなじと手首へ。湿った檜と苔が、朝霧の深い森の寺院に足を踏み入れたように香ります。'
+          },
+          weather: { city: '台灣 / 新北市 / 中和區', temp: 19, feelsLike: 18, humidity: 74, wind: 11, weatherCode: 3 },
           likes: 21,
           liked: false
         },
@@ -2452,6 +2510,12 @@
           layering: '+ Diptyque Fleur de Peau 護手霜',
           sprays: 2,
           note: '冷空氣裡的潔淨皂感與微粉白麝香，低調但貼膚感極佳。',
+          translations: {
+            'zh-TW': '冷空氣裡的潔淨皂感與微粉白麝香，低調但貼膚感極佳。',
+            'zh-CN': '冷空气里的洁净皂感与微粉白麝香，低调但贴肤感极佳。',
+            en: 'Clean soapy aldehydes and soft powdery white musk in crisp air — understated yet wonderfully close to skin.',
+            ja: '冷たい空気の中で清潔な石鹸感とほのかなパウダリーホワイトムスクが、控えめに肌へ溶け込みます。'
+          },
           weather: { city: 'Seoul', temp: 6, feelsLike: 3, humidity: 52, wind: 14, weatherCode: 1 },
           likes: 35,
           liked: true
@@ -2468,6 +2532,12 @@
           layering: '+ Molecule 01',
           sprays: 2,
           note: '乾いた冷たい東京の空気の中で、サンダルウッドとレザーが凛と際立ちます。',
+          translations: {
+            'zh-TW': '在乾燥寒冷的東京空氣中，檀香木與皮革氣息顯得格外俐落分明。',
+            'zh-CN': '在干燥寒冷的东京空气中，檀香木与皮革气息显得格外利落分明。',
+            en: 'In Tokyo’s dry, crisp winter air, the sandalwood and leather notes stand out with sharp poise.',
+            ja: '乾いた冷たい東京の空気の中で、サンダルウッドとレザーが凛と際立ちます。'
+          },
           weather: { city: 'Tokyo', temp: 11, feelsLike: 9, humidity: 48, wind: 9, weatherCode: 0 },
           likes: 18,
           liked: false
@@ -2483,6 +2553,12 @@
           layering: '',
           sprays: 3,
           note: 'Crisp Parisian drizzle pairs effortlessly with Orphéon’s juniper berries and powdery cedar drydown.',
+          translations: {
+            'zh-TW': '微涼的巴黎細雨，與 Orphéon 的杜松子及粉質雪松尾韻毫不費力地融為一體。',
+            'zh-CN': '微凉的巴黎细雨，与 Orphéon 的杜松子及粉质雪松尾韵毫不费力地融为一体。',
+            en: 'Crisp Parisian drizzle pairs effortlessly with Orphéon’s juniper berries and powdery cedar drydown.',
+            ja: '肌寒いパリの小雨に、Orphéon のジュニパーベリーとパウダリーなシダーの余韻が自然に溶け合います。'
+          },
           weather: { city: 'Paris', temp: 12, feelsLike: 10, humidity: 81, wind: 16, weatherCode: 61 },
           likes: 27,
           liked: false
@@ -2498,6 +2574,12 @@
           layering: '衣領 1 下＋手腕 2 下',
           sprays: 3,
           note: '傍晚起微風時黑茶與乾草調超迷人，搭深灰大衣剛剛好。',
+          translations: {
+            'zh-TW': '傍晚起微風時黑茶與乾草調超迷人，搭深灰大衣剛剛好。',
+            'zh-CN': '傍晚起微风时黑茶与干草调超迷人，搭深灰大衣刚刚好。',
+            en: 'The black tea and hay accord shines in the evening breeze — a perfect match with a charcoal wool coat.',
+            ja: '夕暮れの微風に乗るブラックティーと干し草の香りが絶妙で、チャコールグレーのコートにぴったりです。'
+          },
           weather: { city: '台北市', temp: 20, feelsLike: 19, humidity: 70, wind: 10, weatherCode: 2 },
           likes: 22,
           liked: false
@@ -2513,6 +2595,12 @@
           layering: '',
           sprays: 2,
           note: 'Foggy London morning calls for spiced saffron, dark rose, and dry oud.',
+          translations: {
+            'zh-TW': '霧氣瀰漫的倫敦清晨，最適合辛香番紅花、暗黑玫瑰與乾燥烏木。',
+            'zh-CN': '雾气弥漫的伦敦清晨，最适合辛香番红花、暗黑玫瑰与干燥乌木。',
+            en: 'Foggy London morning calls for spiced saffron, dark rose, and dry oud.',
+            ja: '霧深いロンドンの朝には、スパイシーなサフラン・ダークローズ・ドライウードがよく似合います。'
+          },
           weather: { city: 'London', temp: 9, feelsLike: 7, humidity: 86, wind: 15, weatherCode: 45 },
           likes: 31,
           liked: false
@@ -2528,6 +2616,12 @@
           layering: '+ Molecule 01',
           sprays: 2,
           note: '煙燻岩蘭草與乾燥柏樹的經典冷冽氣場，越冷越耐聞。',
+          translations: {
+            'zh-TW': '煙燻岩蘭草與乾燥柏樹的經典冷冽氣場，越冷越耐聞。',
+            'zh-CN': '烟熏岩兰草与干燥柏树的经典冷冽气场，越冷越耐闻。',
+            en: 'Classic cool aura of smoky vetiver and dry cypress — gets even better as temperatures drop.',
+            ja: 'スモーキーなベチバーと乾いたサイプレスの端正な佇まい。寒いほど奥行きが増します。'
+          },
           weather: { city: '台中市', temp: 22, feelsLike: 22, humidity: 64, wind: 8, weatherCode: 1 },
           likes: 29,
           liked: false
@@ -2543,6 +2637,12 @@
           layering: '',
           sprays: 3,
           note: 'Clean metallic juniper and amber woods for a focused studio morning.',
+          translations: {
+            'zh-TW': '乾淨俐落的金屬感杜松子與琥珀木質，開啟專注的工作室早晨。',
+            'zh-CN': '干净利落的金属感杜松子与琥珀木质，开启专注的工作室早晨。',
+            en: 'Clean metallic juniper and amber woods for a focused studio morning.',
+            ja: 'クリーンでメタリックなジュニパーとアンバーウッドで、集中したい朝のアトリエに最適です。'
+          },
           weather: { city: 'Kyoto', temp: 10, feelsLike: 8, humidity: 58, wind: 7, weatherCode: 2 },
           likes: 19,
           liked: false
@@ -3493,13 +3593,21 @@
             bonus: 0
           },
           batchSelectedBrand: window.BATCH_BRANDS[0].id,
+          batchBrandQuery: window.BATCH_BRANDS[0].name,
           batchLastResult: null,
           batchLastError: null,
-          weatherCity: { ...window.SILLAGE_CONFIG.defaultCity },
+          batchUnlistedInfo: null,
+          defaultLocation: {
+            countryCode: 'TW',
+            cityId: 'tw-ntpc',
+            districtId: 'zhonghe',
+            customDistrict: ''
+          },
+          weatherCity: { ...window.SILLAGE_CONFIG.defaultCity, fullLabel: '台灣 / 新北市 / 中和區', cityFallbackUsed: false },
           posts: SEED_POSTS,
-          postLangMap: {}, // postId -> true (translated to current state.lang)
-          commentLangMap: {}, // commentId -> true
-          sotdLangMap: {}, // sotdId -> true
+          postLangMap: {},
+          commentLangMap: {},
+          sotdLangMap: {},
           openComments: {},
           blockedHandles: [],
           sotdPosts: SEED_SOTD,
@@ -3507,12 +3615,10 @@
           activeDmId: 'dm-official',
           calendarLogs: buildSeedCalendarLogs(),
           calendarSelectedDate: getTodayStr(),
-          calendarAddMode: 'today', // today | tomorrow
+          calendarAddMode: 'today',
           calendarSlimAdDismissed: false,
-          unlockedJournalMonths: [],
-          selectedJournalMonth: getCurrentMonthKey(),
-          mgmtMainTab: 'forum', // 'forum' | 'sotd'
-          mgmtForumSubTab: 'secondhand', // 'review' | 'layering' | 'secondhand' | 'replies'
+          mgmtMainTab: 'forum',
+          mgmtForumSubTab: 'secondhand',
           notifications: {
             officialAnnouncements: true,
             memberDms: true
@@ -3531,6 +3637,11 @@
           merged.boardSearches = { ...defaults.boardSearches, ...(parsed.boardSearches || {}) };
           merged.shFilter = { ...defaults.shFilter, ...(parsed.shFilter || {}) };
           merged.shFilterDraft = { ...defaults.shFilterDraft, ...(parsed.shFilterDraft || merged.shFilter) };
+          merged.defaultLocation = { ...defaults.defaultLocation, ...(parsed.defaultLocation || {}) };
+          if (!merged.batchBrandQuery) {
+            const matchedB = (window.BATCH_BRANDS || []).find((b) => b.id === merged.batchSelectedBrand) || window.BATCH_BRANDS[0];
+            merged.batchBrandQuery = matchedB ? matchedB.name : '';
+          }
           merged.themeOverrides = parsed.themeOverrides && typeof parsed.themeOverrides === 'object' ? parsed.themeOverrides : {};
           merged.customThemes = Array.isArray(parsed.customThemes) ? parsed.customThemes : [];
           merged.postLangMap = parsed.postLangMap && typeof parsed.postLangMap === 'object' ? parsed.postLangMap : {};
@@ -3575,13 +3686,14 @@
               merged.posts.push({ ...sp });
             }
           });
-          // Backfill newly added seed SOTDs (sotd-4..sotd-8) + weather mini-cards
+          // Backfill newly added seed SOTDs (sotd-4..sotd-8) + weather mini-cards + real translations
           (merged.sotdPosts || []).forEach((s) => {
             if (s.handle === '@sillage_forum') s.handle = '@kodo_forum';
             if (s.author === 'Sillage 創辦人') s.author = 'Kodo 創辦人';
             if (s.note) s.note = sanitizeLegacyBrandText(s.note);
             const seedS = SEED_SOTD.find((ss) => ss.id === s.id);
             if (!s.weather && seedS && seedS.weather) s.weather = { ...seedS.weather };
+            if (!s.translations && seedS && seedS.translations) s.translations = { ...seedS.translations };
             if (!Array.isArray(s.photos)) s.photos = s.photo ? [s.photo] : [];
           });
           SEED_SOTD.forEach((ss) => {
@@ -4048,7 +4160,8 @@
       }
 
       /* ======================================================================
-         6. Smart Fragrance-Safe 1-Click Translation (Original by Default)
+         6. Real Async 1-Click Translation Engine (Pre-cached + Live API + Glossary Fallback)
+            Preserves fragrance proper nouns; never leaves SOTD / Comments unchanged
          ====================================================================== */
       const FRAGRANCE_PROPER_NOUNS = [
         'Le Labo', 'Thé Noir 29', 'Santal 33', 'Another 13', 'Diptyque', 'Orphéon', 'Philosykos',
@@ -4061,47 +4174,171 @@
         'Eau de Parfum', 'Eau de Toilette', 'Extrait de Parfum', 'EDP', 'EDT'
       ];
 
-      function smartTranslateFallback(text, targetLang) {
-        const prefixMap = {
-          'zh-TW': '[繁中譯文] ',
-          'zh-CN': '[简中译文] ',
-          en: '[English] ',
-          ja: '[日本語訳] '
-        };
-        const foundNouns = FRAGRANCE_PROPER_NOUNS.filter((n) => String(text || '').includes(n));
-        const keptNote = foundNouns.length ? ` (${t().properNounsKept}: ${foundNouns.slice(0, 3).join(', ')})` : '';
-        return (prefixMap[targetLang] || '[Translated] ') + String(text || '') + keptNote;
+      const liveTranslationCache = {};
+      const translatingKeys = {};
+
+      function detectTextLangSimple(txt) {
+        const s = String(txt || '');
+        if (/[\u3040-\u30ff]/.test(s)) return 'ja';
+        if (/[\u4e00-\u9fff]/.test(s)) return 'zh-TW';
+        return 'en';
+      }
+
+      function offlineFragranceTranslate(text, targetLang) {
+        let out = String(text || '');
+        const zhToEn = [
+          ['黑茶', 'black tea'], ['無花果', 'fig'], ['雪松', 'cedarwood'], ['柏樹', 'cypress'],
+          ['苔蘚', 'moss'], ['白麝香', 'white musk'], ['岩蘭草', 'vetiver'], ['檀香木', 'sandalwood'],
+          ['杜松子', 'juniper berries'], ['乳香', 'olibanum'], ['玫瑰', 'rose'], ['烏木', 'oud'],
+          ['留香', 'longevity'], ['擴香', 'sillage'], ['前調', 'top notes'], ['中調', 'heart notes'],
+          ['尾調', 'drydown'], ['手腕', 'wrists'], ['後頸', 'nape'], ['濕冷', 'damp chilly'],
+          ['陰雨天', 'rainy day'], ['辦公室', 'office'], ['面交', 'in-person meetup'], ['貨到付款', 'COD'],
+          ['原盒', 'original box'], ['水位', 'fill level'], ['專櫃', 'boutique'], ['很迷人', 'captivating']
+        ];
+        const enToZh = [
+          ['juniper berries', '杜松子'], ['powdery cedar', '粉質雪松'], ['drydown', '尾韻'],
+          ['sandalwood', '檀香木'], ['leather', '皮革'], ['saffron', '番紅花'], ['dark rose', '暗黑玫瑰'],
+          ['dry oud', '乾燥烏木'], ['amber woods', '琥珀木質'], ['metallic', '金屬感'],
+          ['drizzle', '細雨'], ['foggy', '霧氣瀰漫的'], ['morning', '早晨'], ['studio', '工作室'],
+          ['clean', '潔淨'], ['crisp', '清冽'], ['sprays', '下噴灑'], ['longevity', '留香']
+        ];
+        if (targetLang === 'en') {
+          zhToEn.forEach(([k, v]) => { out = out.split(k).join(` ${v} `); });
+          return `[EN] ${out.replace(/\s+/g, ' ').trim()}`;
+        }
+        if (targetLang === 'zh-TW' || targetLang === 'zh-CN') {
+          enToZh.forEach(([k, v]) => { out = out.replace(new RegExp(k, 'gi'), v); });
+          return (targetLang === 'zh-CN' ? '[简中备援] ' : '[繁中備援] ') + out.trim();
+        }
+        if (targetLang === 'ja') {
+          return `[日本語訳] ${out.trim()}`;
+        }
+        return out;
+      }
+
+      async function requestLiveTranslation(cacheKey, rawText, targetLang) {
+        const fullKey = `${cacheKey}::${targetLang}`;
+        if (liveTranslationCache[fullKey]) return liveTranslationCache[fullKey];
+        const srcText = String(rawText || '').trim();
+        if (!srcText) return '';
+
+        const srcLang = detectTextLangSimple(srcText);
+        const mapApiLang = (l) => (l === 'zh-TW' ? 'zh-TW' : l === 'zh-CN' ? 'zh-CN' : l === 'ja' ? 'ja' : 'en');
+        const fromCode = mapApiLang(srcLang);
+        const toCode = mapApiLang(targetLang);
+
+        // Protect fragrance proper nouns with tokens
+        const kept = [];
+        let masked = srcText;
+        FRAGRANCE_PROPER_NOUNS.forEach((noun) => {
+          if (masked.includes(noun)) {
+            const idx = kept.length;
+            kept.push(noun);
+            masked = masked.split(noun).join(`__FN${idx}__`);
+          }
+        });
+
+        // If source & target match (e.g. zh-TW -> zh-TW), translate to English so user clearly sees translation toggle working
+        const effectiveTo = fromCode === toCode ? (toCode === 'en' ? 'zh-TW' : 'en') : toCode;
+
+        translatingKeys[cacheKey] = true;
+        renderApp();
+
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(masked.slice(0, 480))}&langpair=${encodeURIComponent(fromCode)}|${encodeURIComponent(effectiveTo)}`;
+          const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          let translated = data && data.responseData && data.responseData.translatedText ? String(data.responseData.translatedText) : '';
+          if (!translated || translated.toUpperCase().includes('MYMEMORY WARNING')) {
+            throw new Error('Quota or empty');
+          }
+          kept.forEach((noun, idx) => {
+            translated = translated.replace(new RegExp(`__\\s*FN\\s*${idx}\\s*__`, 'gi'), noun);
+          });
+          liveTranslationCache[fullKey] = translated;
+          showToast('🌐 翻譯完成');
+          return translated;
+        } catch (_err) {
+          const fallback = offlineFragranceTranslate(srcText, effectiveTo);
+          liveTranslationCache[fullKey] = fallback;
+          showToast('⚡ 外部翻譯逾時／受限，已啟用香氛詞彙備援翻譯');
+          return fallback;
+        } finally {
+          delete translatingKeys[cacheKey];
+          renderApp();
+        }
       }
 
       function getPostDisplayContent(post) {
         const isTranslated = Boolean(state.postLangMap[post.id]);
         if (!isTranslated) {
-          return { title: post.title, body: post.body, translated: false };
+          return { title: post.title, body: post.body, translated: false, loading: false };
         }
         const targetLang = state.lang;
         if (post.translations && post.translations[targetLang]) {
           return {
             title: post.translations[targetLang].title,
             body: post.translations[targetLang].body,
-            translated: true
+            translated: true,
+            loading: false
           };
         }
-        const prefixMap = { 'zh-TW': '[繁中譯文] ', 'zh-CN': '[简中译文] ', en: '[EN] ', ja: '[日本語] ' };
+        const cacheKey = `post:${post.id}`;
+        const cachedTitle = liveTranslationCache[`${cacheKey}:t::${targetLang}`];
+        const cachedBody = liveTranslationCache[`${cacheKey}:b::${targetLang}`];
+        if (cachedBody) {
+          return {
+            title: cachedTitle || post.title,
+            body: cachedBody,
+            translated: true,
+            loading: false
+          };
+        }
         return {
-          title: (prefixMap[targetLang] || '') + post.title,
-          body: smartTranslateFallback(post.body, targetLang),
-          translated: true
+          title: post.title,
+          body: translatingKeys[`${cacheKey}:b`] ? t().translatingBtn : offlineFragranceTranslate(post.body, targetLang),
+          translated: true,
+          loading: Boolean(translatingKeys[`${cacheKey}:b`])
         };
       }
 
       function getCommentDisplayText(cm) {
-        if (!state.commentLangMap[cm.id]) return { text: cm.text, translated: false };
-        return { text: smartTranslateFallback(cm.text, state.lang), translated: true };
+        if (!state.commentLangMap[cm.id]) return { text: cm.text, translated: false, loading: false };
+        const targetLang = state.lang;
+        if (cm.translations && cm.translations[targetLang]) {
+          return { text: cm.translations[targetLang], translated: true, loading: false };
+        }
+        const cacheKey = `cm:${cm.id}`;
+        const cached = liveTranslationCache[`${cacheKey}::${targetLang}`];
+        if (cached) return { text: cached, translated: true, loading: false };
+        return {
+          text: translatingKeys[cacheKey] ? t().translatingBtn : offlineFragranceTranslate(cm.text, targetLang),
+          translated: true,
+          loading: Boolean(translatingKeys[cacheKey])
+        };
       }
 
       function getSotdDisplayNote(item) {
-        if (!state.sotdLangMap[item.id]) return { note: item.note, translated: false };
-        return { note: smartTranslateFallback(item.note, state.lang), translated: true };
+        if (!state.sotdLangMap[item.id]) return { note: item.note, translated: false, loading: false };
+        const targetLang = state.lang;
+        // If item has pre-authored translation in targetLang (and if same as origLang, offer English/Chinese toggle so user always sees translation!)
+        const srcLang = item.origLang || detectTextLangSimple(item.note);
+        const effLang = srcLang === targetLang ? (targetLang === 'en' ? 'zh-TW' : 'en') : targetLang;
+        if (item.translations && item.translations[effLang]) {
+          return { note: item.translations[effLang], translated: true, loading: false };
+        }
+        const cacheKey = `sotd:${item.id}`;
+        const cached = liveTranslationCache[`${cacheKey}::${targetLang}`];
+        if (cached) return { note: cached, translated: true, loading: false };
+        return {
+          note: translatingKeys[cacheKey] ? t().translatingBtn : offlineFragranceTranslate(item.note, effLang),
+          translated: true,
+          loading: Boolean(translatingKeys[cacheKey])
+        };
       }
 
       /* ======================================================================
@@ -4659,12 +4896,73 @@
         return Math.max(0, total - (state.batchUsage.used || 0));
       }
 
+      function getBatchBrandHint(brandObj) {
+        if (!brandObj) return '';
+        if (brandObj.customHint) {
+          return brandObj.customHint[state.lang] || brandObj.customHint.en || brandObj.customHint['zh-TW'];
+        }
+        const meta = (window.BATCH_GROUP_META && window.BATCH_GROUP_META[brandObj.group]) || window.BATCH_GROUP_META.independent;
+        return (meta && meta.hint && (meta.hint[state.lang] || meta.hint.en || meta.hint['zh-TW'])) || '';
+      }
+
+      function formatBottleAge(ageObj) {
+        if (!ageObj) return '—';
+        const y = ageObj.years || 0;
+        const m = ageObj.months || 0;
+        if (state.lang === 'en') {
+          if (y === 0 && m === 0) return '< 1 month';
+          return [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo` : ''].filter(Boolean).join(' ');
+        }
+        if (state.lang === 'ja') {
+          if (y === 0 && m === 0) return '1ヶ月未満';
+          return `${y ? y + '年' : ''}${m ? m + 'ヶ月' : ''}`;
+        }
+        if (y === 0 && m === 0) return state.lang === 'zh-CN' ? '未满 1 个月' : '未滿 1 個月';
+        const moUnit = state.lang === 'zh-CN' ? '个月' : '個月';
+        return `約 ${y ? y + ' 年 ' : ''}${m ? m + ' ' + moUnit : ''}`.trim();
+      }
+
+      function renderBatchAutocompleteItems(queryStr) {
+        const q = String(queryStr || '').trim().toLowerCase();
+        const list = (window.BATCH_BRANDS || []).filter((b) => {
+          if (!q) return true;
+          const hay = `${b.name} ${b.aliases || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+        if (!list.length) {
+          return `<div class="px-3 py-2.5 text-[11px]" style="color: var(--muted);">查無內建品牌「${esc(queryStr)}」— 可直接按解析開啟回報與 CheckFresh 交叉查詢</div>`;
+        }
+        return list
+          .slice(0, 14)
+          .map((b) => {
+            const grp = (window.BATCH_GROUP_META && window.BATCH_GROUP_META[b.group]) || window.BATCH_GROUP_META.independent;
+            const grpTxt = grp.label[state.lang] || grp.label.en || '';
+            const selected = b.id === state.batchSelectedBrand;
+            return `<button type="button" data-pick-batch-brand="${esc(b.id)}" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs border-b last:border-b-0 transition-colors hover:opacity-90" style="background: ${selected ? 'var(--accent-soft)' : 'var(--surface)'}; border-color: var(--border); color: var(--text);">
+              <div class="min-w-0">
+                <div class="font-medium truncate">${esc(b.name)}</div>
+                ${b.aliases ? `<div class="text-[10px] truncate" style="color: var(--muted);">${esc(b.aliases.split(' ').slice(0, 3).join(' · '))}</div>` : ''}
+              </div>
+              <span class="text-[9.5px] px-2 py-0.5 rounded-full border shrink-0" style="border-color: var(--border); color: var(--muted);">${esc(grpTxt)}</span>
+            </button>`;
+          })
+          .join('');
+      }
+
       function renderBatchTab() {
         const L = t();
-        const selectedBrand = window.BATCH_BRANDS.find((b) => b.id === state.batchSelectedBrand) || window.BATCH_BRANDS[0];
+        const selectedBrand = (window.BATCH_BRANDS || []).find((b) => b.id === state.batchSelectedBrand) || null;
+        const brandInputVal = state.batchBrandQuery != null ? state.batchBrandQuery : (selectedBrand ? selectedBrand.name : '');
         const remaining = getBatchRemaining();
         const totalAllowed = window.SILLAGE_CONFIG.plans[state.plan].batchLimit + (state.batchUsage.bonus || 0);
         const res = state.batchLastResult;
+        const brandHint = selectedBrand ? getBatchBrandHint(selectedBrand) : '';
+
+        const confBadge = (conf) => {
+          if (conf === 'high') return { text: L.batchConfHigh, cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' };
+          if (conf === 'medium') return { text: L.batchConfMed, cls: 'bg-amber-500/15 text-amber-200 border-amber-400/35' };
+          return { text: L.batchConfEst, cls: 'bg-sky-500/15 text-sky-200 border-sky-400/35' };
+        };
 
         return `
         <!-- Pure Manufacturing Date Disclaimer Banner -->
@@ -4673,7 +4971,7 @@
           <div class="text-xs font-medium tracking-wide">${esc(L.batchDisclaimer)}</div>
         </div>
 
-        <!-- Decoder Form -->
+        <!-- Decoder Form (Live Keystroke Brand Autocomplete + 6-Group 58-Brand Engine) -->
         <section class="card-darkroom p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2 text-[11px]" style="color: var(--muted);">
             <span>${
@@ -4681,26 +4979,37 @@
                 ? esc(L.batchQuotaFree(remaining, totalAllowed))
                 : esc(L.batchQuotaPaid(window.SILLAGE_CONFIG.plans[state.plan].label))
             }</span>
+            <span class="font-mono text-[10px] opacity-80">${(window.BATCH_BRANDS || []).length} Houses</span>
           </div>
 
           <form id="batch-decode-form" class="space-y-3">
-            <div>
-              <label class="block text-xs mb-1.5 font-medium" style="color: var(--text-soft);">${esc(L.batchBrandLabel)}</label>
-              <select id="batch-brand-select" class="input-darkroom w-full px-3 py-2.5 text-xs">
-                ${window.BATCH_BRANDS.map(
-                  (b) => `<option value="${b.id}" ${b.id === selectedBrand.id ? 'selected' : ''}>${esc(b.name)}</option>`
-                ).join('')}
-              </select>
+            <!-- Keystroke Real-Time Brand Autocomplete -->
+            <div class="relative">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="batch-brand-input" class="text-xs font-medium" style="color: var(--text-soft);">${esc(L.batchBrandLabel)}</label>
+                ${selectedBrand ? `<span class="text-[10px] px-2 py-0.5 rounded-full border" style="background: var(--surface-2); border-color: var(--border); color: var(--muted);">${esc(((window.BATCH_GROUP_META[selectedBrand.group] || window.BATCH_GROUP_META.independent).label[state.lang]) || '')}</span>` : ''}
+              </div>
+              <div class="relative">
+                <input id="batch-brand-input" type="text" autocomplete="off" value="${esc(brandInputVal)}" placeholder="${esc(L.batchBrandPh)}" class="input-darkroom w-full pl-3 pr-8 py-2.5 text-xs" />
+                <button type="button" id="batch-brand-clear" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-65 hover:opacity-100" style="color: var(--muted);" aria-label="Clear">✕</button>
+              </div>
+              <div id="batch-brand-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);">
+                ${renderBatchAutocompleteItems(brandInputVal)}
+              </div>
             </div>
 
+            <!-- Batch Code Input + Brand Position & Length Hint -->
             <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="text-xs font-medium" style="color: var(--text-soft);">${esc(L.batchCodeLabel)}</label>
-                <button type="button" id="batch-fill-sample" class="text-[11px] underline" style="color: var(--accent);">
-                  ${esc(L.batchSampleHint)} ${esc(selectedBrand.sample)}
+              <div class="flex items-center justify-between mb-1.5 gap-2">
+                <label for="batch-code-input" class="text-xs font-medium" style="color: var(--text-soft);">${esc(L.batchCodeLabel)}</label>
+                <button type="button" id="batch-fill-sample" class="${selectedBrand ? '' : 'hidden'} text-[11px] underline shrink-0" style="color: var(--accent);">
+                  ${esc(L.batchSampleHint)} <span id="batch-sample-val">${esc(selectedBrand ? selectedBrand.sample : '')}</span>
                 </button>
               </div>
               <input id="batch-code-input" type="text" autocomplete="off" placeholder="${esc(L.batchCodePlaceholder)}" class="input-darkroom w-full px-3 py-2.5 text-sm font-mono uppercase tracking-wider" />
+              <div id="batch-brand-hint" class="${brandHint ? '' : 'hidden'} mt-1.5 px-2.5 py-1.5 rounded-lg text-[11px] leading-relaxed border" style="background: var(--surface-2); border-color: var(--border); color: var(--muted);">
+                💡 ${esc(brandHint)}
+              </div>
             </div>
 
             <button type="submit" class="btn-primary w-full py-2.5 text-xs font-semibold">${esc(L.batchDecodeBtn)}</button>
@@ -4708,35 +5017,76 @@
 
           ${
             state.batchLastError
-              ? `<div class="p-3 rounded-xl text-xs border" style="background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); color: #fda4af;">${esc(state.batchLastError)}</div>`
+              ? `<div class="p-3 rounded-xl text-xs border space-y-2" style="background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); color: #fda4af;">
+                  <div>${esc(state.batchLastError)}</div>
+                </div>`
               : ''
           }
         </section>
 
-        <!-- STRICTLY 3-CELL RESULT: Year / Month / Day ONLY -->
+        <!-- Clean Restrained Info-Row Decode Result (Manufacturing Date + Bottle Age + Confidence) -->
         ${
           res
-            ? `<section class="card-darkroom p-4 space-y-3">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-semibold">${esc(res.brand)}</span>
-                  <span class="font-mono px-2 py-0.5 rounded" style="background: var(--surface-2); color: var(--muted);">${esc(res.code)}</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div class="p-3.5 rounded-xl border text-center" style="background: var(--surface-2); border-color: var(--border);">
-                    <div class="text-[11px] mb-1" style="color: var(--muted);">${esc(L.batchYear)}</div>
-                    <div class="font-editorial text-2xl font-semibold">${esc(res.year)}</div>
+            ? (() => {
+                const cb = confBadge(res.confidence);
+                const mfgDisplay = res.day
+                  ? `${res.year} / ${pad2(res.month)} / ${pad2(res.day)}`
+                  : `${res.year} / ${pad2(res.month)}`;
+                return `<section class="card-darkroom p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border);">
+                    <div>
+                      <div class="text-sm font-semibold">${esc(res.brand)}</div>
+                      <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${esc((res.groupLabel && (res.groupLabel[state.lang] || res.groupLabel.en)) || '')}</div>
+                    </div>
+                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg border" style="background: var(--surface-2); border-color: var(--border); color: var(--text);">${esc(res.code)}</span>
                   </div>
-                  <div class="p-3.5 rounded-xl border text-center" style="background: var(--surface-2); border-color: var(--border);">
-                    <div class="text-[11px] mb-1" style="color: var(--muted);">${esc(L.batchMonth)}</div>
-                    <div class="font-editorial text-2xl font-semibold">${pad2(res.month)}</div>
-                  </div>
-                  <div class="p-3.5 rounded-xl border text-center" style="background: var(--surface-2); border-color: var(--border);">
-                    <div class="text-[11px] mb-1" style="color: var(--muted);">${esc(L.batchDay)}</div>
-                    <div class="${res.day ? 'font-editorial text-2xl font-semibold' : 'text-[11px] mt-2 font-medium'}" style="color: ${res.day ? 'var(--text)' : 'var(--muted)'};">
-                      ${res.day ? pad2(res.day) : esc(L.batchDayMonthOnly)}
+
+                  <div class="divide-y text-xs" style="border-color: var(--border);">
+                    <div class="py-2 flex items-center justify-between gap-3">
+                      <span style="color: var(--muted);">${esc(L.batchYear)}</span>
+                      <span class="font-medium font-mono">${esc(res.year)}</span>
+                    </div>
+                    <div class="py-2 flex items-center justify-between gap-3">
+                      <span style="color: var(--muted);">${esc(L.batchMfgDate)}</span>
+                      <span class="font-medium font-mono">${esc(mfgDisplay)}${res.day ? '' : ` <span class="text-[10.5px] font-sans" style="color:var(--muted);">(${esc(L.batchDayMonthOnly)})</span>`}</span>
+                    </div>
+                    <div class="py-2 flex items-center justify-between gap-3">
+                      <span style="color: var(--muted);">${esc(L.batchAgeLabel)}</span>
+                      <span class="font-medium">${esc(formatBottleAge(res.age))}</span>
+                    </div>
+                    <div class="py-2 flex items-center justify-between gap-3">
+                      <span style="color: var(--muted);">${esc(L.batchConfidenceLabel)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10.5px] font-medium border ${cb.cls}">${esc(cb.text)}</span>
                     </div>
                   </div>
+                </section>`;
+              })()
+            : ''
+        }
+
+        <!-- Unlisted / Niche Brand Explanation + Batch Report Form + CheckFresh Quick Link -->
+        ${
+          state.batchUnlistedInfo || state.batchLastError
+            ? `<section class="card-darkroom p-4 space-y-3">
+                <div class="space-y-1">
+                  <div class="text-xs font-semibold" style="color: #e4c589;">◈ ${esc(L.batchUnlistedTitle)}</div>
+                  <p class="text-[11.5px] leading-relaxed" style="color: var(--muted);">${esc(L.batchUnlistedDesc)}</p>
                 </div>
+
+                <a href="https://www.checkfresh.com/" target="_blank" rel="noopener noreferrer" class="btn-ghost w-full py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5">
+                  <span>${esc(L.batchCheckFreshBtn)}</span>
+                  <span class="text-[10px] opacity-75">↗</span>
+                </a>
+
+                <form id="batch-report-form" class="pt-2.5 border-t space-y-2" style="border-color: var(--border);">
+                  <div class="text-xs font-medium">${esc(L.batchReportTitle)}</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input name="brand" required type="text" value="${esc((state.batchUnlistedInfo && state.batchUnlistedInfo.brand) || brandInputVal)}" placeholder="${esc(L.batchReportBrandPh)}" class="input-darkroom px-2.5 py-2 text-xs" />
+                    <input name="code" required type="text" value="${esc((state.batchUnlistedInfo && state.batchUnlistedInfo.code) || '')}" placeholder="${esc(L.batchReportCodePh)}" class="input-darkroom px-2.5 py-2 text-xs font-mono uppercase" />
+                  </div>
+                  <input name="labelDate" required type="text" placeholder="${esc(L.batchReportDatePh)}" class="input-darkroom w-full px-2.5 py-2 text-xs" />
+                  <button type="submit" class="btn-primary w-full py-2 text-xs font-semibold">${esc(L.batchReportBtn)}</button>
+                </form>
               </section>`
             : ''
         }
@@ -4747,8 +5097,70 @@
 
       /* ======================================================================
          11. Tab 4: 【用香日曆】 Pure Darkroom Calendar (Highlight ONLY on Top Privacy Badge)
-             + Global Open-Meteo Weather Forecast Mini-Card + Calendar Ad Slots
+             + 3-Level Default Location Linkage + Open-Meteo Forecast Mini-Card
          ====================================================================== */
+      function resolveDefaultLocationInfo(locObj) {
+        const loc = locObj || state.defaultLocation || { countryCode: 'TW', cityId: 'tw-ntpc', districtId: 'zhonghe', customDistrict: '' };
+        const hierarchy = window.LOCATION_HIERARCHY || [];
+        const country = hierarchy.find((c) => c.code === loc.countryCode) || hierarchy[0];
+        const city = (country && country.cities.find((ct) => ct.id === loc.cityId)) || (country && country.cities[0]);
+        const isCustom = loc.districtId === '__custom__';
+        const district = !isCustom && city ? city.districts.find((d) => d.id === loc.districtId) || city.districts[0] : null;
+
+        const cName = country ? (country.name[state.lang] || country.name.en) : loc.countryCode;
+        const ctName = city ? (city.name[state.lang] || city.name.en) : '';
+        const dName = isCustom
+          ? (loc.customDistrict || '').trim()
+          : (district ? (district.name[state.lang] || district.name.en) : '');
+
+        const parts = [cName, ctName, dName].filter(Boolean);
+        return {
+          countryCode: country ? country.code : 'TW',
+          countryName: cName,
+          cityName: ctName,
+          districtName: dName,
+          fullLabel: parts.join(' / '),
+          lat: district ? district.lat : (city ? city.lat : 24.9994),
+          lon: district ? district.lon : (city ? city.lon : 121.4988),
+          cityFallbackUsed: Boolean(isCustom && dName)
+        };
+      }
+
+      async function syncWeatherFromDefaultLocation(showFeedback) {
+        const info = resolveDefaultLocationInfo(state.defaultLocation);
+        let lat = info.lat;
+        let lon = info.lon;
+        let cityFallbackUsed = info.cityFallbackUsed;
+
+        // If custom district was typed, try geocoding district + city; if unavailable, fall back cleanly to city coordinates
+        if (info.cityFallbackUsed && info.districtName) {
+          try {
+            const hits = await window.searchWeatherCities(`${info.districtName} ${info.cityName}`, state.lang);
+            if (hits && hits.length && Math.abs(hits[0].lat - info.lat) < 1.5 && Math.abs(hits[0].lon - info.lon) < 1.5) {
+              lat = hits[0].lat;
+              lon = hits[0].lon;
+              cityFallbackUsed = false;
+            }
+          } catch (_e) {
+            cityFallbackUsed = true;
+          }
+        }
+
+        state.weatherCity = {
+          name: info.fullLabel,
+          nameEn: info.fullLabel,
+          fullLabel: info.fullLabel,
+          country: info.countryCode,
+          lat,
+          lon,
+          cityFallbackUsed
+        };
+        saveState();
+        await loadWeatherForCity(state.weatherCity);
+        if (showFeedback) {
+          showToast(cityFallbackUsed ? `📍 ${info.fullLabel}（${t().locCityFallbackNote}）` : `📍 ${info.fullLabel}`);
+        }
+      }
       async function loadWeatherForCity(cityObj) {
         weatherState.loading = true;
         weatherState.error = null;
@@ -4799,7 +5211,8 @@
           : null;
 
         const targetDateForForm = state.calendarAddMode === 'tomorrow' ? tomorrowStr : todayStr;
-        const cityLabel = (state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name;
+        const locInfo = resolveDefaultLocationInfo(state.defaultLocation);
+        const cityLabel = city.fullLabel || ((state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name) || locInfo.fullLabel;
         const liveCardObj = wData && wData.current ? {
           city: cityLabel,
           temp: wData.current.temp,
@@ -4817,9 +5230,17 @@
             <p class="text-[11.5px] leading-relaxed" style="color: var(--muted);">${esc(L.calPrivacySub)}</p>
           </div>
 
-          <!-- Open-Meteo Global Live Forecast Mini-Card & City Switcher -->
+          <!-- Open-Meteo Global Live Forecast Mini-Card & 3-Level Location Linkage -->
           <div class="card-subtle p-3.5 space-y-3">
-            <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">${esc(L.calWeatherTitle)}</div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">${esc(L.calWeatherTitle)}</div>
+              <span class="text-[10.5px] px-2 py-0.5 rounded-full border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">📍 ${esc(cityLabel)}</span>
+            </div>
+            ${
+              city.cityFallbackUsed
+                ? `<div class="text-[10.5px] px-2.5 py-1 rounded-lg border" style="background: rgba(214,178,116,0.10); border-color: rgba(214,178,116,0.32); color: #ebd1a7;">ℹ️ ${esc(L.locCityFallbackNote)}</div>`
+                : ''
+            }
 
             ${liveCardObj ? renderWeatherMiniCard(liveCardObj, false) : ''}
 
@@ -5149,23 +5570,11 @@
         const defaultThemes = window.THEMES.filter((th) => th.tier === 'free');
         const proThemes = window.THEMES.filter((th) => th.tier === 'pro').map((th) => getThemeById(th.id));
         const customThemeObjs = getAllCustomThemeObjects();
-        const nowYm = getCurrentMonthKey();
-        const journalMonths = [
-          nowYm,
-          shiftMonthKey(nowYm, -1),
-          shiftMonthKey(nowYm, -2),
-          shiftMonthKey(nowYm, -3)
-        ];
-
-        const selYm = state.selectedJournalMonth;
-        const lockedByTime = isMonthLockedByWindow(selYm);
-        const isJournalUnlocked =
-          !lockedByTime ||
-          state.plan === 'lite' ||
-          state.plan === 'pro' ||
-          state.unlockedJournalMonths.includes(selYm);
-
-        const monthLogs = state.calendarLogs.filter((l) => l.date.startsWith(selYm));
+        const loc = state.defaultLocation || { countryCode: 'TW', cityId: 'tw-ntpc', districtId: 'zhonghe', customDistrict: '' };
+        const hierarchy = window.LOCATION_HIERARCHY || [];
+        const selCountryObj = hierarchy.find((c) => c.code === loc.countryCode) || hierarchy[0];
+        const selCityObj = (selCountryObj && selCountryObj.cities.find((ct) => ct.id === loc.cityId)) || (selCountryObj && selCountryObj.cities[0]);
+        const locSummary = resolveDefaultLocationInfo(loc);
 
         return `
         <!-- 1. Profile: Unlimited Nickname + @ID Rename Limit (3rd+ Ad) -->
@@ -5310,7 +5719,54 @@
           </div>
         </section>
 
-        <!-- 4. 52-Country & City Filter (Plain Description + Popular Quick Bar) -->
+        <!-- 4. Default Location (3-Level Cascading: Country → City → District + Open-Meteo Calendar Sync) -->
+        <section class="card-darkroom p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">📍 ${esc(L.locSection)}</h2>
+              <p class="text-[11px] mt-0.5" style="color: var(--muted);">${esc(L.locSub)}</p>
+            </div>
+            <span class="text-[10.5px] px-2 py-0.5 rounded-full border shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">${esc(locSummary.fullLabel)}</span>
+          </div>
+
+          <form id="default-location-form" class="space-y-2.5">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locCountry)}</label>
+                <select id="loc-country-select" class="input-darkroom w-full px-2 py-2 text-xs">
+                  ${hierarchy
+                    .map((c) => `<option value="${esc(c.code)}" ${c.code === selCountryObj.code ? 'selected' : ''}>${esc(c.name[state.lang] || c.name.en)}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locCity)}</label>
+                <select id="loc-city-select" class="input-darkroom w-full px-2 py-2 text-xs">
+                  ${(selCountryObj ? selCountryObj.cities : [])
+                    .map((ct) => `<option value="${esc(ct.id)}" ${selCityObj && ct.id === selCityObj.id ? 'selected' : ''}>${esc(ct.name[state.lang] || ct.name.en)}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locDistrict)}</label>
+                <select id="loc-district-select" class="input-darkroom w-full px-2 py-2 text-xs">
+                  ${(selCityObj ? selCityObj.districts : [])
+                    .map((d) => `<option value="${esc(d.id)}" ${loc.districtId === d.id ? 'selected' : ''}>${esc(d.name[state.lang] || d.name.en)}</option>`)
+                    .join('')}
+                  <option value="__custom__" ${loc.districtId === '__custom__' ? 'selected' : ''}>${esc(L.locCustomOption)}</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="loc-custom-wrap" class="${loc.districtId === '__custom__' ? '' : 'hidden'}">
+              <input id="loc-custom-district-input" type="text" value="${esc(loc.customDistrict || '')}" placeholder="${esc(L.locCustomPh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-2 text-xs font-semibold">${esc(L.locSyncBtn)}</button>
+          </form>
+        </section>
+
+        <!-- 5. 52-Country & City Feed Filter (Plain Description + Popular Quick Bar) -->
         <section id="settings-country-section" class="card-darkroom p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-semibold">🌐 ${esc(L.countrySection)}</h2>
@@ -5339,55 +5795,7 @@
           }
         </section>
 
-        <!-- 5. Private Monthly Scent Journal Generator -->
-        <section class="card-darkroom p-4 space-y-3">
-          <div>
-            <h2 class="text-sm font-semibold">✦ ${esc(L.journalSection)}</h2>
-            <p class="text-[11px] mt-0.5" style="color: var(--muted);">${esc(L.journalRule)}</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            ${journalMonths
-              .map((ym) => {
-                const locked = isMonthLockedByWindow(ym) && state.plan === 'free' && !state.unlockedJournalMonths.includes(ym);
-                const active = selYm === ym;
-                return `<button type="button" data-journal-month="${ym}" class="p-2.5 rounded-xl border text-left transition-all" style="background: ${active ? 'var(--accent-soft)' : 'var(--surface-2)'}; border-color: ${active ? 'var(--border-strong)' : 'var(--border)'};">
-                  <div class="text-xs font-mono font-semibold">${ym}</div>
-                  <div class="text-[10px] mt-0.5" style="color: ${locked ? '#e4c589' : 'var(--muted)'};">${locked ? esc(L.journalLockedTag) : esc(L.journalOpenTag)}</div>
-                </button>`;
-              })
-              .join('')}
-          </div>
-
-          ${
-            isJournalUnlocked
-              ? `<div class="p-4 rounded-2xl border space-y-3" style="background: var(--surface-2); border-color: var(--border-strong);">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <div class="text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">PRIVATE SCENT ALMANAC</div>
-                      <div class="font-editorial text-xl font-semibold">${esc(L.journalAlmanacTitle(selYm))}</div>
-                    </div>
-                    <span class="text-xs font-mono px-2 py-0.5 rounded" style="background: var(--accent-soft);">${esc(L.journalCount(monthLogs.length))}</span>
-                  </div>
-                  ${
-                    monthLogs.length
-                      ? `<div class="space-y-1.5 text-xs">
-                          <div>${esc(L.journalMostWorn)}<span class="font-semibold">${esc(monthLogs[0].fragrance)}</span></div>
-                          <div style="color: var(--muted);">${esc(L.journalIncluded)}${esc(monthLogs.map((m) => m.fragrance).join(' · '))}</div>
-                        </div>`
-                      : `<div class="text-xs" style="color: var(--muted);">${esc(L.journalNoLogs)}</div>`
-                  }
-                  <button type="button" id="copy-journal-btn" class="btn-ghost w-full py-2 text-xs font-medium">${esc(L.journalCopyBtn)}</button>
-                </div>`
-              : `<div class="p-4 rounded-2xl border text-center space-y-2.5" style="background: var(--surface-2); border-color: var(--border);">
-                  <div class="text-xs font-medium">${esc(L.journalPastWindow(selYm))}</div>
-                  <p class="text-[11px]" style="color: var(--muted);">${esc(L.journalPastDesc)}</p>
-                  <button type="button" id="unlock-journal-ad-btn" class="btn-primary px-4 py-2 text-xs">${esc(L.journalLockedBtn)}</button>
-                </div>`
-          }
-        </section>
-
-        <!-- 6. Brand Philosophy Card (No duplicate notification switches here — centralized in ✉️ 訊息) -->
+        <!-- 6. Brand Philosophy Card (Monthly Almanac removed; notifications centralized in ✉️ 訊息) -->
         <section class="card-darkroom p-4 text-center space-y-1.5">
           <div class="text-[10px] uppercase tracking-[0.24em]" style="color: var(--muted);">KODO SCENT FORUM · ${esc(L.brandSub)}</div>
           <p class="font-editorial text-[14.5px] leading-relaxed" style="color: var(--text-soft);">「${esc(L.brandPhilosophy)}」</p>
@@ -5467,8 +5875,13 @@
          13. Modals (DM/Announcements, Create Post, SOTD Publish, Ad Unlock, Report/Block)
          ====================================================================== */
       function openModal(modalObj) {
-        activeModal = modalObj;
-        renderModal();
+        try {
+          activeModal = modalObj;
+          renderModal();
+        } catch (err) {
+          console.error('Modal open error:', err);
+          showToast('彈窗載入發生異常，請重試');
+        }
       }
 
       function closeModal() {
@@ -6438,26 +6851,58 @@
           });
         });
 
-        // 1-Click Translation Toggle (Posts, Comments, SOTD — original preserved by default)
+        // 1-Click Translation Toggle (Posts, Comments, SOTD — Pre-cached + Live API + Glossary Fallback)
         main.querySelectorAll('[data-toggle-post-translate]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const pid = btn.getAttribute('data-toggle-post-translate');
-            state.postLangMap[pid] = !state.postLangMap[pid];
+            const nextOn = !state.postLangMap[pid];
+            state.postLangMap[pid] = nextOn;
             renderApp();
+            if (nextOn) {
+              const p = state.posts.find((x) => x.id === pid);
+              if (p && !(p.translations && p.translations[state.lang])) {
+                requestLiveTranslation(`post:${pid}:t`, p.title, state.lang);
+                requestLiveTranslation(`post:${pid}:b`, p.body, state.lang);
+              }
+            }
           });
         });
         main.querySelectorAll('[data-toggle-comment-translate]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cid = btn.getAttribute('data-toggle-comment-translate');
-            state.commentLangMap[cid] = !state.commentLangMap[cid];
+            const nextOn = !state.commentLangMap[cid];
+            state.commentLangMap[cid] = nextOn;
             renderApp();
+            if (nextOn) {
+              let foundCm = null;
+              state.posts.forEach((p) => {
+                const hit = (p.comments || []).find((c) => c.id === cid);
+                if (hit) foundCm = hit;
+              });
+              if (foundCm && !(foundCm.translations && foundCm.translations[state.lang])) {
+                requestLiveTranslation(`cm:${cid}`, foundCm.text, state.lang);
+              }
+            }
           });
         });
         main.querySelectorAll('[data-toggle-sotd-translate]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const sid = btn.getAttribute('data-toggle-sotd-translate');
-            state.sotdLangMap[sid] = !state.sotdLangMap[sid];
+            const nextOn = !state.sotdLangMap[sid];
+            state.sotdLangMap[sid] = nextOn;
             renderApp();
+            if (nextOn) {
+              const item = state.sotdPosts.find((s) => s.id === sid);
+              if (item) {
+                const srcLang = item.origLang || detectTextLangSimple(item.note);
+                const effLang = srcLang === state.lang ? (state.lang === 'en' ? 'zh-TW' : 'en') : state.lang;
+                if (item.translations && item.translations[effLang]) {
+                  showToast('🌐 已切換譯文');
+                } else {
+                  requestLiveTranslation(`sotd:${sid}`, item.note, state.lang);
+                }
+              }
+            }
           });
         });
 
@@ -6584,19 +7029,78 @@
           });
         });
 
-        // Batch decoder events
-        const batchBrandSel = document.getElementById('batch-brand-select');
-        if (batchBrandSel) {
-          batchBrandSel.addEventListener('change', (e) => {
-            state.batchSelectedBrand = e.target.value;
-            state.batchLastError = null;
-            renderApp();
+        // Batch decoder events (Live Keystroke Autocomplete + 6-Group 58-Brand Engine + Unlisted Report)
+        const batchBrandInp = document.getElementById('batch-brand-input');
+        const batchDropdown = document.getElementById('batch-brand-dropdown');
+        const batchBrandClear = document.getElementById('batch-brand-clear');
+
+        function bindBatchDropdownItems() {
+          if (!batchDropdown) return;
+          batchDropdown.querySelectorAll('[data-pick-batch-brand]').forEach((btn) => {
+            btn.addEventListener('mousedown', (e) => {
+              e.preventDefault();
+              const bid = btn.getAttribute('data-pick-batch-brand');
+              const bObj = (window.BATCH_BRANDS || []).find((x) => x.id === bid);
+              if (!bObj) return;
+              state.batchSelectedBrand = bObj.id;
+              state.batchBrandQuery = bObj.name;
+              state.batchLastError = null;
+              state.batchUnlistedInfo = null;
+              batchDropdown.classList.add('hidden');
+              saveState();
+              renderApp();
+              document.getElementById('batch-code-input')?.focus();
+            });
+          });
+        }
+        if (batchBrandInp && batchDropdown) {
+          bindBatchDropdownItems();
+          batchBrandInp.addEventListener('focus', () => {
+            batchDropdown.innerHTML = renderBatchAutocompleteItems(batchBrandInp.value);
+            bindBatchDropdownItems();
+            batchDropdown.classList.remove('hidden');
+          });
+          batchBrandInp.addEventListener('input', (e) => {
+            const val = e.target.value;
+            state.batchBrandQuery = val;
+            const exact = (window.BATCH_BRANDS || []).find((b) => b.name.toLowerCase() === val.trim().toLowerCase());
+            state.batchSelectedBrand = exact ? exact.id : '';
+            batchDropdown.innerHTML = renderBatchAutocompleteItems(val);
+            bindBatchDropdownItems();
+            batchDropdown.classList.remove('hidden');
+            // Live update hint & sample button without losing input focus
+            const hintEl = document.getElementById('batch-brand-hint');
+            const sampleBtn = document.getElementById('batch-fill-sample');
+            const sampleVal = document.getElementById('batch-sample-val');
+            if (exact) {
+              if (hintEl) { hintEl.textContent = '💡 ' + getBatchBrandHint(exact); hintEl.classList.remove('hidden'); }
+              if (sampleBtn && sampleVal) { sampleVal.textContent = exact.sample; sampleBtn.classList.remove('hidden'); }
+            } else {
+              if (hintEl) hintEl.classList.add('hidden');
+              if (sampleBtn) sampleBtn.classList.add('hidden');
+            }
+          });
+          batchBrandInp.addEventListener('blur', () => {
+            setTimeout(() => batchDropdown.classList.add('hidden'), 140);
+          });
+        }
+        if (batchBrandClear && batchBrandInp) {
+          batchBrandClear.addEventListener('click', () => {
+            state.batchSelectedBrand = '';
+            state.batchBrandQuery = '';
+            batchBrandInp.value = '';
+            if (batchDropdown) {
+              batchDropdown.innerHTML = renderBatchAutocompleteItems('');
+              bindBatchDropdownItems();
+              batchDropdown.classList.remove('hidden');
+            }
+            batchBrandInp.focus();
           });
         }
         const batchSampleBtn = document.getElementById('batch-fill-sample');
         if (batchSampleBtn) {
           batchSampleBtn.addEventListener('click', () => {
-            const b = window.BATCH_BRANDS.find((x) => x.id === state.batchSelectedBrand);
+            const b = (window.BATCH_BRANDS || []).find((x) => x.id === state.batchSelectedBrand);
             const inp = document.getElementById('batch-code-input');
             if (b && inp) {
               inp.value = b.sample;
@@ -6609,6 +7113,7 @@
           batchForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const code = document.getElementById('batch-code-input').value.trim();
+            const rawBrand = (document.getElementById('batch-brand-input')?.value || '').trim();
             const remaining = getBatchRemaining();
             if (remaining <= 0) {
               openModal({
@@ -6624,18 +7129,60 @@
               });
               return;
             }
-            const decoded = window.decodePerfumeBatch(state.batchSelectedBrand, code);
+            const targetKey = state.batchSelectedBrand || rawBrand;
+            const decoded = window.decodePerfumeBatch(targetKey, code);
             if (!decoded.ok) {
               state.batchLastResult = null;
-              state.batchLastError = t()[decoded.errorKey === 'batch_err_short' ? 'batchErrShort' : 'batchErrFormat'];
+              if (decoded.unlisted) {
+                state.batchUnlistedInfo = { brand: rawBrand, code };
+                state.batchLastError = null;
+              } else {
+                state.batchUnlistedInfo = { brand: rawBrand, code };
+                state.batchLastError = t()[decoded.errorKey === 'batch_err_short' ? 'batchErrShort' : 'batchErrFormat'];
+              }
               renderApp();
               return;
             }
             state.batchUsage.used += 1;
             state.batchLastResult = decoded;
             state.batchLastError = null;
+            state.batchUnlistedInfo = null;
             saveState();
             renderApp();
+          });
+        }
+        const batchReportForm = document.getElementById('batch-report-form');
+        if (batchReportForm) {
+          batchReportForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rep = {
+              id: genUuid(),
+              brand: batchReportForm.brand.value.trim(),
+              code: batchReportForm.code.value.trim().toUpperCase(),
+              labelDate: batchReportForm.labelDate.value.trim(),
+              handle: state.profile.handle,
+              createdAt: new Date().toISOString()
+            };
+            try {
+              const arr = JSON.parse(localStorage.getItem('kodo_batch_reports_v1') || '[]');
+              arr.unshift(rep);
+              localStorage.setItem('kodo_batch_reports_v1', JSON.stringify(arr.slice(0, 60)));
+            } catch (_e) {}
+            if (supabaseClient) {
+              try {
+                await supabaseClient.from('messages').insert({
+                  id: genUuid(),
+                  sender_handle: state.profile.handle,
+                  sender_name: state.profile.nickname,
+                  receiver_handle: '@kodo_forum',
+                  content: `【📮 未收錄批號回報】品牌：${rep.brand} · 批號：${rep.code} · 中文標製造日期：${rep.labelDate}`,
+                  is_official: false,
+                  created_at: rep.createdAt
+                });
+              } catch (_e) {}
+            }
+            showToast('✓ 已提交批號與中文標日期回報給 @kodo_forum！');
+            batchReportForm.reset();
           });
         }
 
@@ -6694,9 +7241,8 @@
             const date = calAddForm.date.value;
             const dayW = weatherState.data?.days?.find((d) => d.date === date);
             const curW = weatherState.data?.current;
-            const cityLabel = (state.lang === 'en' || state.lang === 'ja')
-              ? (state.weatherCity.nameEn || state.weatherCity.name)
-              : state.weatherCity.name;
+            const locInfo = resolveDefaultLocationInfo(state.defaultLocation);
+            const cityLabel = state.weatherCity.fullLabel || locInfo.fullLabel;
             const weatherSnap = dayW
               ? {
                   city: cityLabel,
@@ -7097,40 +7643,56 @@
         const cGrid = document.getElementById('country-list-grid');
         if (cGrid) bindCountryToggleButtons(cGrid);
 
-        // Private Monthly Scent Journal events
-        main.querySelectorAll('[data-journal-month]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.selectedJournalMonth = btn.getAttribute('data-journal-month');
+        // 3-Level Default Location Cascading Selector (Country → City → District + Calendar Open-Meteo Sync)
+        const locCountrySel = document.getElementById('loc-country-select');
+        const locCitySel = document.getElementById('loc-city-select');
+        const locDistSel = document.getElementById('loc-district-select');
+        const locForm = document.getElementById('default-location-form');
+        if (locCountrySel) {
+          locCountrySel.addEventListener('change', (e) => {
+            const cObj = (window.LOCATION_HIERARCHY || []).find((c) => c.code === e.target.value) || window.LOCATION_HIERARCHY[0];
+            const firstCity = cObj.cities[0];
+            const firstDist = firstCity && firstCity.districts[0];
+            state.defaultLocation = {
+              countryCode: cObj.code,
+              cityId: firstCity ? firstCity.id : '',
+              districtId: firstDist ? firstDist.id : '__custom__',
+              customDistrict: ''
+            };
+            saveState();
             renderApp();
           });
-        });
-        const unlockJournalBtn = document.getElementById('unlock-journal-ad-btn');
-        if (unlockJournalBtn) {
-          unlockJournalBtn.addEventListener('click', () => {
-            const ym = state.selectedJournalMonth;
-            openModal({
-              type: 'ad-unlock',
-              title: `解鎖 ${ym} 私人用香月鑑`,
-              desc: '此月份已超過次月開放期限。觀看 3 秒贊助廣告即可永久解鎖該月月鑑。',
-              onUnlock: () => {
-                if (!state.unlockedJournalMonths.includes(ym)) {
-                  state.unlockedJournalMonths.push(ym);
-                }
-                saveState();
-                showToast(`已解鎖 ${ym} 私人用香月鑑！`);
-                renderApp();
-              }
-            });
+        }
+        if (locCitySel) {
+          locCitySel.addEventListener('change', (e) => {
+            const cObj = (window.LOCATION_HIERARCHY || []).find((c) => c.code === state.defaultLocation.countryCode) || window.LOCATION_HIERARCHY[0];
+            const ctObj = cObj.cities.find((ct) => ct.id === e.target.value) || cObj.cities[0];
+            const firstDist = ctObj && ctObj.districts[0];
+            state.defaultLocation.cityId = ctObj.id;
+            state.defaultLocation.districtId = firstDist ? firstDist.id : '__custom__';
+            state.defaultLocation.customDistrict = '';
+            saveState();
+            renderApp();
           });
         }
-        const copyJournalBtn = document.getElementById('copy-journal-btn');
-        if (copyJournalBtn) {
-          copyJournalBtn.addEventListener('click', () => {
-            const ym = state.selectedJournalMonth;
-            const logs = state.calendarLogs.filter((l) => l.date.startsWith(ym));
-            const summary = `Kodo Scent Forum（香道氣味論壇）私人用香月鑑 (${ym}) · 共 ${logs.length} 筆：${logs.map((l) => l.fragrance).join(' / ') || '尚無紀錄'}`;
-            navigator.clipboard?.writeText(summary).catch(() => {});
-            showToast('已複製月鑑摘要！');
+        if (locDistSel) {
+          locDistSel.addEventListener('change', (e) => {
+            state.defaultLocation.districtId = e.target.value;
+            const wrap = document.getElementById('loc-custom-wrap');
+            if (wrap) wrap.classList.toggle('hidden', e.target.value !== '__custom__');
+            saveState();
+          });
+        }
+        if (locForm) {
+          locForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (state.defaultLocation.districtId === '__custom__') {
+              const custInp = document.getElementById('loc-custom-district-input');
+              state.defaultLocation.customDistrict = custInp ? custInp.value.trim() : '';
+            }
+            saveState();
+            await syncWeatherFromDefaultLocation(true);
+            renderApp();
           });
         }
       }
@@ -8007,6 +8569,28 @@
         renderApp();
       });
 
+      // Delegated safety fallback ensuring "+ 發文" and "+ 發布今日 SOTD" ALWAYS open reliably
+      document.addEventListener('click', (e) => {
+        const postBtn = e.target.closest('#open-new-post-btn');
+        if (postBtn && !activeModal) {
+          openModal({
+            type: 'new-post',
+            board: state.board === 'secondhand' ? 'secondhand' : 'review',
+            uploadedPhotos: [],
+            effectMeta: { texture: 'damask', color: '#d6b27c' }
+          });
+          return;
+        }
+        const sotdBtn = e.target.closest('#open-sotd-modal-btn');
+        if (sotdBtn && !activeModal) {
+          openModal({
+            type: 'new-sotd',
+            uploadedPhotos: [],
+            effectMeta: { texture: 'damask', color: '#d6b27c' }
+          });
+        }
+      });
+
       /* ======================================================================
          17. Boot + 24/7 Supabase Realtime Subscription & Background Reconnect
          ====================================================================== */
@@ -8024,8 +8608,8 @@
       window.addEventListener('online', () => {
         cloudSync.hydrateAll(true);
       });
-      // Pre-fetch default Zhonghe 7-day Open-Meteo weather quietly in background
-      loadWeatherForCity(state.weatherCity);
+      // Pre-fetch default 3-level location Open-Meteo weather quietly in background
+      syncWeatherFromDefaultLocation(false);
     })();
   </script>
 </body>
