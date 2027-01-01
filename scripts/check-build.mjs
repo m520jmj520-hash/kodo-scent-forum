@@ -109,12 +109,12 @@ try {
   check('config.js Pro 特效／奢華紋理／配色資料結構 4 語系完整（防彈窗 undefined 報錯）', fxOk && texOk && colOk);
 
   const expectedThemes = [
-    ['arashiyama-hinoki', '#031709', '#141d18', '#bdd0c6', 'forest-mist'],
-    ['kyoto-incense', '#0d0d0f', '#211b1f', '#c7c9d1', 'incense-rise'],
-    ['smoked-iris', '#0e0c12', '#1c1826', '#cac2e0', 'twilight-dust'],
-    ['sandalwood-amber', '#210000', '#4d4646', '#a68771', 'hearth-ember'],
-    ['glacier-white-tea', '#fff7eb', '#ebebeb', '#545050', 'sunbeam-glide'],
-    ['sea-mist-celadon', '#102329', '#233d2e', '#47baa1', 'celadon-tide']
+    ['arashiyama-hinoki', '#031709', '#141d18', '#bdd0c6', 'forest-aurora'],
+    ['smoked-iris', '#0e0c12', '#1c1826', '#cac2e0', 'iris-nebula'],
+    ['sandalwood-amber', '#210000', '#3b2727', '#507558', 'amber-embers'],
+    ['sea-mist-celadon', '#102329', '#324b63', '#58a6b8', 'celadon-aurora'],
+    ['glacier-white-tea', '#ffffff', '#fff2fe', '#82b3ac', 'glacier-prism'],
+    ['nocturne-rose', '#210000', '#421c2e', '#68755e', 'nocturne-rose']
   ];
   const themesOk = expectedThemes.every(([id, bg, surf, acc, fxId]) => {
     const th = (w.THEMES || []).find((x) => x.id === id);
@@ -127,10 +127,41 @@ try {
       langs.every((lg) => th.name[lg] && th.desc[lg] && th.fxName[lg] && th.fxDesc[lg])
     );
   });
-  check('6 套精選主題色票、介紹與專屬主題動態特效 (Theme FX) 完整', themesOk && indexHtml.includes('id="toggle-theme-fx"') && indexHtml.includes('prefers-reduced-motion'));
+  check(
+    '6 套最新定案主題色票、Canvas 動態粒子特效與 10 秒一鍵預覽完整',
+    themesOk &&
+      indexHtml.includes('id="theme-fx-canvas"') &&
+      indexHtml.includes('function startThemeFxCanvas(') &&
+      indexHtml.includes('function startThemeFxPreview(') &&
+      indexHtml.includes('data-preview-fx-theme=') &&
+      indexHtml.includes('id="toggle-theme-fx"') &&
+      indexHtml.includes('prefers-reduced-motion')
+  );
 } catch (err) {
   check('config.js 執行期資料結構驗證', false, err.message);
 }
+
+check(
+  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與日語發音按鈕',
+  indexHtml.includes('>Kōdō Scent Forum</h1>') &&
+    indexHtml.includes('<title>Kodo Scent Forum — 香道氣味論壇</title>') &&
+    indexHtml.includes('id="kodo-brand-manifesto-card"') &&
+    indexHtml.includes('Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道') &&
+    indexHtml.includes('id="kodo-pronounce-btn"') &&
+    indexHtml.includes("utter.lang = 'ja-JP'")
+);
+
+check(
+  '前台 4 處暗房廣告版位（僅 Free 顯示）與後台「📢 原生廣告版位管理」雙向同步完整',
+  indexHtml.includes('SHARED_AD_CONFIG_KEY') &&
+    indexHtml.includes('id="global-bottom-ad-root"') &&
+    indexHtml.includes('function renderGlobalBottomAdStrip()') &&
+    indexHtml.includes('id="dismiss-global-bottom-ad"') &&
+    adminHtml.includes('📢 原生廣告版位管理') &&
+    adminHtml.includes('id="admin-toggle-ads-master"') &&
+    adminHtml.includes('id="admin-ad-config-form"') &&
+    adminHtml.includes("kodo_ad_config_v1")
+);
 
 // Check item 2, 3, 4, 5, 6, 7 regressions
 const settingsFnStart = indexHtml.indexOf('function renderSettingsTab()');

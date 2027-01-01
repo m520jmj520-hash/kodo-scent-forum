@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270102a"></script>
+  <script src="./config.js?v=20270102b"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -56,7 +56,7 @@
       letter-spacing: 0.03em;
     }
 
-    /* Signature Ambient Theme FX Stage (GPU-friendly, pointer-events:none, respects prefers-reduced-motion) */
+    /* Opulent Multi-Layer Ambient Theme FX Stage + Canvas Particle Layer (pointer-events:none, prefers-reduced-motion) */
     #theme-fx-stage {
       position: fixed;
       inset: 0;
@@ -64,176 +64,271 @@
       pointer-events: none;
       overflow: hidden;
     }
+    #theme-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
     #theme-tab-veil {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at 50% 42%, rgba(202, 194, 224, 0.22), rgba(14, 12, 18, 0.36) 72%);
+      background: radial-gradient(circle at 50% 42%, rgba(202, 194, 224, 0.28), rgba(14, 12, 18, 0.42) 72%);
       transition: opacity 0.42s ease;
     }
     #theme-tab-veil.is-flashing {
       opacity: 1;
     }
 
-    /* 1) Arashiyama Hinoki — Forest Mist Drift */
-    @keyframes kodoMistDriftA {
-      0%, 100% { transform: translate3d(-6%, -3%, 0) scale(1); opacity: 0.55; }
-      50% { transform: translate3d(7%, 4%, 0) scale(1.08); opacity: 0.85; }
+    /* (1) Arashiyama Hinoki — Aurora Hinoki Canopy */
+    @keyframes kodoAuroraCurtainA {
+      0%, 100% { transform: translate3d(-12%, -6%, 0) skewX(-12deg) scale(1); opacity: 0.68; }
+      50% { transform: translate3d(10%, 6%, 0) skewX(8deg) scale(1.12); opacity: 0.96; }
     }
-    @keyframes kodoMistDriftB {
-      0%, 100% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.45; }
-      50% { transform: translate3d(-8%, -4%, 0) scale(0.96); opacity: 0.78; }
+    @keyframes kodoAuroraCurtainB {
+      0%, 100% { transform: translate3d(10%, 8%, 0) skewX(10deg) scale(1.06); opacity: 0.52; }
+      50% { transform: translate3d(-10%, -5%, 0) skewX(-10deg) scale(0.96); opacity: 0.86; }
     }
     @keyframes kodoHinokiBorderBreathe {
-      0%, 100% { border-color: rgba(189, 208, 198, 0.16); box-shadow: 0 0 0 0 rgba(189, 208, 198, 0); }
-      50% { border-color: rgba(189, 208, 198, 0.34); box-shadow: 0 0 18px -6px rgba(130, 196, 158, 0.24); }
+      0%, 100% { border-color: rgba(189, 208, 198, 0.20); box-shadow: 0 0 0 0 rgba(74, 222, 162, 0); }
+      50% { border-color: rgba(140, 226, 184, 0.46); box-shadow: 0 0 24px -6px rgba(74, 222, 162, 0.28); }
     }
-    .tfx-mist-blob-a {
+    .tfx-aurora-veil-a {
       position: absolute;
-      top: -15%;
-      left: -20%;
-      width: 78vw;
-      height: 62vh;
+      top: -20%;
+      left: -22%;
+      width: 115vw;
+      height: 68vh;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(189, 208, 198, 0.11) 0%, rgba(44, 96, 66, 0.06) 48%, transparent 72%);
+      background:
+        radial-gradient(ellipse at 32% 40%, rgba(56, 204, 136, 0.28) 0%, rgba(28, 128, 86, 0.16) 44%, transparent 72%),
+        radial-gradient(ellipse at 74% 35%, rgba(164, 232, 198, 0.22) 0%, transparent 62%);
+      filter: blur(26px);
       will-change: transform, opacity;
-      animation: kodoMistDriftA 22s ease-in-out infinite;
+      animation: kodoAuroraCurtainA 15s ease-in-out infinite;
     }
-    .tfx-mist-blob-b {
+    .tfx-aurora-veil-b {
       position: absolute;
-      bottom: -18%;
+      bottom: -22%;
       right: -18%;
-      width: 82vw;
+      width: 105vw;
+      height: 66vh;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 60% 50%, rgba(40, 178, 122, 0.24) 0%, rgba(16, 78, 52, 0.14) 50%, transparent 74%);
+      filter: blur(30px);
+      will-change: transform, opacity;
+      animation: kodoAuroraCurtainB 20s ease-in-out infinite;
+    }
+    body.theme-fx-forest-aurora .card-darkroom {
+      animation: kodoHinokiBorderBreathe 6.5s ease-in-out infinite;
+    }
+
+    /* (2) Smoked Iris — Amethyst Stardust Hall */
+    @keyframes kodoNebulaFlow {
+      0%, 100% { transform: translate3d(-8%, -4%, 0) rotate(0deg) scale(1); opacity: 0.72; }
+      50% { transform: translate3d(8%, 6%, 0) rotate(6deg) scale(1.12); opacity: 0.96; }
+    }
+    .tfx-iris-nebula-a {
+      position: absolute;
+      top: -18%;
+      left: -16%;
+      width: 112vw;
+      height: 74vh;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 28% 36%, rgba(166, 120, 245, 0.28) 0%, rgba(102, 68, 178, 0.15) 45%, transparent 72%),
+        radial-gradient(ellipse at 78% 58%, rgba(212, 184, 255, 0.20) 0%, transparent 64%);
+      filter: blur(28px);
+      will-change: transform, opacity;
+      animation: kodoNebulaFlow 17s ease-in-out infinite;
+    }
+    .tfx-iris-nebula-b {
+      position: absolute;
+      bottom: -24%;
+      right: -14%;
+      width: 96vw;
       height: 64vh;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(114, 173, 140, 0.09) 0%, rgba(20, 48, 32, 0.05) 52%, transparent 75%);
+      background: radial-gradient(circle, rgba(144, 96, 224, 0.24) 0%, rgba(64, 42, 118, 0.12) 52%, transparent 74%);
+      filter: blur(32px);
       will-change: transform, opacity;
-      animation: kodoMistDriftB 28s ease-in-out infinite;
-    }
-    body.theme-fx-forest-mist .card-darkroom {
-      animation: kodoHinokiBorderBreathe 7.5s ease-in-out infinite;
+      animation: kodoNebulaFlow 22s ease-in-out -8s infinite reverse;
     }
 
-    /* 2) Kyoto Incense — Rising Edge Wisps */
-    @keyframes kodoIncenseEdgeRise {
-      0% { transform: translate3d(0, 16px, 0) scaleY(0.95); opacity: 0.14; }
-      50% { transform: translate3d(6px, -18px, 0) scaleY(1.04); opacity: 0.34; }
-      100% { transform: translate3d(-4px, -48px, 0) scaleY(1.08); opacity: 0.08; }
+    /* (3) Sandalwood Amber — Gilded Ember Sanctuary */
+    @keyframes kodoEmberSanctuary {
+      0%, 100% { opacity: 0.62; transform: translate3d(0, 2%, 0) scale(1); }
+      50% { opacity: 0.95; transform: translate3d(0, -4%, 0) scale(1.08); }
     }
-    .tfx-incense-edge {
+    @keyframes kodoAmberBorderFlow {
+      0%, 100% { border-color: rgba(216, 162, 98, 0.30); box-shadow: inset 0 1px 0 rgba(255, 212, 146, 0.32), 0 0 18px -8px rgba(224, 134, 64, 0.26); }
+      50% { border-color: rgba(246, 194, 122, 0.56); box-shadow: inset 0 1px 0 rgba(255, 228, 174, 0.56), 0 0 26px -6px rgba(235, 142, 66, 0.42); }
+    }
+    .tfx-ember-sanctuary-a {
       position: absolute;
-      top: 0;
-      width: 110px;
-      height: 58vh;
-      opacity: 0.25;
+      inset-x: -10%;
+      bottom: -22%;
+      height: 70vh;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(235, 132, 54, 0.34) 0%, rgba(168, 52, 26, 0.20) 42%, transparent 74%),
+        radial-gradient(ellipse at 20% 80%, rgba(246, 194, 108, 0.20) 0%, transparent 56%);
+      filter: blur(22px);
       will-change: transform, opacity;
-      animation: kodoIncenseEdgeRise 17s ease-in-out infinite;
+      animation: kodoEmberSanctuary 9s ease-in-out infinite;
     }
-    .tfx-incense-edge.is-left { left: -12px; }
-    .tfx-incense-edge.is-right { right: -12px; animation-duration: 21s; animation-delay: -7s; }
-
-    /* 3) Smoked Iris — Twilight Violet Dust Motes */
-    @keyframes kodoVioletMoteFloat {
-      0% { transform: translate3d(0, 0, 0); opacity: 0.12; }
-      45% { transform: translate3d(var(--dx, 12px), var(--dy, -22px), 0); opacity: 0.58; }
-      100% { transform: translate3d(calc(var(--dx, 12px) * -0.5), calc(var(--dy, -22px) * 1.6), 0); opacity: 0.08; }
-    }
-    .tfx-iris-mote {
+    .tfx-ember-sanctuary-b {
       position: absolute;
-      border-radius: 999px;
-      background: radial-gradient(circle, rgba(226, 218, 252, 0.92), rgba(186, 170, 232, 0.2) 70%, transparent);
-      box-shadow: 0 0 8px rgba(202, 194, 224, 0.36);
+      top: -14%;
+      right: -14%;
+      width: 78vw;
+      height: 52vh;
+      background: radial-gradient(circle, rgba(228, 168, 92, 0.18) 0%, rgba(118, 30, 18, 0.10) 52%, transparent 74%);
+      filter: blur(28px);
       will-change: transform, opacity;
-      animation: kodoVioletMoteFloat var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+      animation: kodoEmberSanctuary 14s ease-in-out -4s infinite;
+    }
+    body.theme-fx-amber-embers .card-darkroom {
+      animation: kodoAmberBorderFlow 5.8s ease-in-out infinite;
     }
 
-    /* 4) Sandalwood Amber — Hearth Ember Rim Pulse */
-    @keyframes kodoEmberBreathe {
-      0%, 100% { opacity: 0.28; transform: translate3d(0, 0, 0) scale(1); }
-      50% { opacity: 0.58; transform: translate3d(0, -4px, 0) scale(1.04); }
-    }
-    @keyframes kodoEmberCardRim {
-      0%, 100% { box-shadow: inset 0 1px 0 rgba(214, 152, 108, 0.16), 0 0 0 0 rgba(196, 122, 82, 0); }
-      50% { box-shadow: inset 0 1px 0 rgba(235, 172, 124, 0.44), 0 -4px 16px -8px rgba(205, 118, 72, 0.34); }
-    }
-    @keyframes kodoEmberBtnGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(196, 134, 96, 0.14); }
-      50% { box-shadow: 0 0 16px -2px rgba(214, 144, 100, 0.46); }
-    }
-    .tfx-ember-hearth {
-      position: absolute;
-      inset-x: 0;
-      bottom: -20%;
-      height: 55vh;
-      background: radial-gradient(ellipse at 50% 100%, rgba(192, 92, 54, 0.22) 0%, rgba(120, 32, 18, 0.08) 46%, transparent 72%);
-      will-change: transform, opacity;
-      animation: kodoEmberBreathe 9s ease-in-out infinite;
-    }
-    body.theme-fx-hearth-ember .card-darkroom {
-      animation: kodoEmberCardRim 6.5s ease-in-out infinite;
-    }
-    body.theme-fx-hearth-ember .btn-primary {
-      animation: kodoEmberBtnGlow 5.5s ease-in-out infinite;
-    }
-
-    /* 5) Glacier White Tea — Diagonal Sunbeam Glide */
-    @keyframes kodoSunbeamGlide {
-      0% { transform: translate3d(-34%, -8%, 0) rotate(-18deg); opacity: 0.36; }
-      50% { transform: translate3d(28%, 6%, 0) rotate(-18deg); opacity: 0.62; }
-      100% { transform: translate3d(-34%, -8%, 0) rotate(-18deg); opacity: 0.36; }
-    }
-    .tfx-sunbeam {
-      position: absolute;
-      top: -28%;
-      left: -10%;
-      width: 58vw;
-      height: 155vh;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 48%, rgba(255, 245, 224, 0.38) 65%, transparent 100%);
-      will-change: transform, opacity;
-      animation: kodoSunbeamGlide 24s ease-in-out infinite;
-    }
-
-    /* 6) Sea Mist Celadon — Tidal Ripple & Card Glaze Sheen */
-    @keyframes kodoTideWave {
-      0%, 100% { transform: translate3d(-5%, 2%, 0) scale(1); opacity: 0.52; }
-      50% { transform: translate3d(6%, -4%, 0) scale(1.07); opacity: 0.82; }
+    /* (4) Sea Mist Celadon — Abyssal Celadon Tide */
+    @keyframes kodoAbyssalWave {
+      0%, 100% { transform: translate3d(-8%, 3%, 0) scale(1); opacity: 0.68; }
+      50% { transform: translate3d(8%, -5%, 0) scale(1.10); opacity: 0.96; }
     }
     @keyframes kodoGlazeSweep {
       0% { transform: translate3d(-120%, 0, 0) skewX(-20deg); opacity: 0; }
-      25% { opacity: 0.45; }
+      25% { opacity: 0.50; }
       100% { transform: translate3d(220%, 0, 0) skewX(-20deg); opacity: 0; }
     }
-    .tfx-tide-layer {
+    .tfx-celadon-caustic-a {
       position: absolute;
-      inset: -12%;
+      inset: -16%;
       background:
-        radial-gradient(ellipse 68% 42% at 24% 26%, rgba(71, 186, 161, 0.14), transparent 68%),
-        radial-gradient(ellipse 74% 48% at 78% 76%, rgba(44, 134, 118, 0.15), transparent 70%);
+        radial-gradient(ellipse 72% 46% at 22% 24%, rgba(88, 198, 218, 0.30), transparent 66%),
+        radial-gradient(ellipse 78% 52% at 78% 72%, rgba(56, 178, 166, 0.28), transparent 68%),
+        radial-gradient(ellipse 54% 34% at 54% 48%, rgba(146, 226, 240, 0.18), transparent 62%);
+      filter: blur(22px);
       will-change: transform, opacity;
-      animation: kodoTideWave 20s ease-in-out infinite;
+      animation: kodoAbyssalWave 14s ease-in-out infinite;
     }
-    body.theme-fx-celadon-tide .card-darkroom {
+    .tfx-celadon-caustic-b {
+      position: absolute;
+      top: -12%;
+      left: -20%;
+      width: 140vw;
+      height: 55vh;
+      background: repeating-linear-gradient(118deg, transparent 0 46px, rgba(142, 228, 240, 0.10) 46px 68px, transparent 68px 124px);
+      filter: blur(12px);
+      will-change: transform, opacity;
+      animation: kodoAbyssalWave 19s ease-in-out -6s infinite reverse;
+    }
+    body.theme-fx-celadon-aurora .card-darkroom {
       position: relative;
       overflow: hidden;
     }
-    body.theme-fx-celadon-tide .card-darkroom.celadon-glaze-flash::after {
+    body.theme-fx-celadon-aurora .card-darkroom.celadon-glaze-flash::after {
       content: '';
       position: absolute;
       inset: 0;
       width: 48%;
       pointer-events: none;
-      background: linear-gradient(90deg, transparent, rgba(164, 240, 224, 0.24), transparent);
+      background: linear-gradient(90deg, transparent, rgba(164, 240, 244, 0.32), transparent);
       animation: kodoGlazeSweep 0.68s ease-out forwards;
+    }
+
+    /* (5) Glacier White Tea — Crystal Prism Daylight */
+    @keyframes kodoPrismBeam {
+      0% { transform: translate3d(-32%, -6%, 0) rotate(-20deg); opacity: 0.62; }
+      50% { transform: translate3d(26%, 6%, 0) rotate(-20deg); opacity: 0.94; }
+      100% { transform: translate3d(-32%, -6%, 0) rotate(-20deg); opacity: 0.62; }
+    }
+    .tfx-prism-beam-a {
+      position: absolute;
+      top: -28%;
+      left: -14%;
+      width: 68vw;
+      height: 160vh;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(130, 179, 172, 0.24) 30%,
+        rgba(220, 244, 242, 0.44) 50%,
+        rgba(246, 206, 238, 0.26) 72%,
+        transparent 100%
+      );
+      filter: blur(18px);
+      will-change: transform, opacity;
+      animation: kodoPrismBeam 18s ease-in-out infinite;
+    }
+    .tfx-prism-beam-b {
+      position: absolute;
+      top: -20%;
+      right: -12%;
+      width: 58vw;
+      height: 148vh;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(142, 204, 198, 0.20) 44%,
+        rgba(255, 224, 248, 0.26) 66%,
+        transparent 100%
+      );
+      filter: blur(22px);
+      will-change: transform, opacity;
+      animation: kodoPrismBeam 23s ease-in-out -9s infinite reverse;
+    }
+
+    /* (6) Nocturne Rose — Velvet Rose Stardust */
+    @keyframes kodoVelvetRoseWave {
+      0%, 100% { transform: translate3d(-8%, -4%, 0) scale(1); opacity: 0.70; }
+      50% { transform: translate3d(9%, 6%, 0) scale(1.10); opacity: 0.96; }
+    }
+    @keyframes kodoRoseBorderShimmer {
+      0%, 100% { border-color: rgba(214, 128, 158, 0.26); box-shadow: 0 0 0 0 rgba(196, 62, 108, 0); }
+      50% { border-color: rgba(242, 172, 192, 0.48); box-shadow: 0 0 24px -6px rgba(196, 54, 104, 0.34); }
+    }
+    .tfx-rose-velvet-a {
+      position: absolute;
+      top: -18%;
+      left: -18%;
+      width: 118vw;
+      height: 76vh;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 32% 38%, rgba(194, 46, 98, 0.34) 0%, rgba(124, 24, 62, 0.20) 46%, transparent 74%),
+        radial-gradient(ellipse at 76% 42%, rgba(235, 168, 134, 0.18) 0%, transparent 62%);
+      filter: blur(26px);
+      will-change: transform, opacity;
+      animation: kodoVelvetRoseWave 16s ease-in-out infinite;
+    }
+    .tfx-rose-velvet-b {
+      position: absolute;
+      bottom: -22%;
+      right: -16%;
+      width: 102vw;
+      height: 66vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(164, 34, 86, 0.30) 0%, rgba(84, 16, 44, 0.16) 52%, transparent 74%);
+      filter: blur(30px);
+      will-change: transform, opacity;
+      animation: kodoVelvetRoseWave 21s ease-in-out -7s infinite reverse;
+    }
+    body.theme-fx-nocturne-rose .card-darkroom {
+      animation: kodoRoseBorderShimmer 6.8s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
       #theme-fx-stage *,
-      body.theme-fx-forest-mist .card-darkroom,
-      body.theme-fx-hearth-ember .card-darkroom,
-      body.theme-fx-hearth-ember .btn-primary,
-      body.theme-fx-celadon-tide .card-darkroom.celadon-glaze-flash::after {
+      body.theme-fx-forest-aurora .card-darkroom,
+      body.theme-fx-amber-embers .card-darkroom,
+      body.theme-fx-nocturne-rose .card-darkroom,
+      body.theme-fx-celadon-aurora .card-darkroom.celadon-glaze-flash::after {
         animation: none !important;
         transition: none !important;
       }
@@ -259,11 +354,11 @@
     }
 
     .card-darkroom {
-      background: var(--surface);
+      background: var(--surface-glass, var(--surface));
       border: 1px solid var(--border);
       border-radius: 16px;
-      backdrop-filter: var(--card-backdrop, none);
-      -webkit-backdrop-filter: var(--card-backdrop, none);
+      backdrop-filter: var(--card-backdrop, blur(8px));
+      -webkit-backdrop-filter: var(--card-backdrop, blur(8px));
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
@@ -868,19 +963,25 @@
       color: #254038;
     }
 
-    /* Collapsible Slim Bottom Ad Strip (Calendar tab, Free only) */
-    .calendar-slim-ad {
+    /* Global Collapsible Slim Bottom Ad Banner (~46px above Bottom Nav, Free only) */
+    .global-bottom-ad-strip {
       position: fixed;
       left: 50%;
-      bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(62px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 480px;
+      width: calc(100% - 16px);
+      max-width: 484px;
+      height: 46px;
       z-index: 38;
-      background: var(--surface-elevated);
+      background: var(--surface-glass, var(--surface-elevated));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+    body.has-global-bottom-ad .app-shell {
+      padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
     }
   </style>
 </head>
@@ -895,23 +996,25 @@
       </linearGradient>
     </defs>
   </svg>
-  <!-- Signature Ambient Theme FX Stage (GPU-friendly, pointer-events: none) -->
+  <!-- Opulent Ambient Theme FX Stage + Lightweight Full-Screen Canvas Particle Layer -->
   <div id="theme-fx-stage" aria-hidden="true"></div>
+  <canvas id="theme-fx-canvas" aria-hidden="true"></canvas>
   <div id="theme-tab-veil" aria-hidden="true"></div>
 
-  <!-- Theme Full-Page Preview Sticky Control Bar -->
-  <div id="theme-preview-bar" class="hidden sticky top-0 z-50 w-full" style="background: var(--accent); color: var(--accent-ink);">
+  <!-- Theme Full-Page & 10-Second FX Preview Sticky Control Bar -->
+  <div id="theme-preview-bar" class="hidden sticky top-0 z-50 w-full shadow-lg" style="background: var(--accent); color: var(--accent-ink);">
     <div class="max-w-[500px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-sm">👁</span>
+        <span id="preview-bar-icon" class="text-sm shrink-0">👁</span>
         <div class="truncate">
           <span class="font-semibold" id="preview-bar-label"></span>
+          <span id="preview-countdown-pill" class="hidden ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold" style="background: rgba(0,0,0,0.22);">10s</span>
           <span class="opacity-75 ml-1 hidden sm:inline" id="preview-bar-hint"></span>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="preview-apply-btn" class="px-2.5 py-1 rounded-full font-medium text-[11px]" style="background: var(--accent-ink); color: var(--accent);"></button>
-        <button id="preview-exit-btn" class="px-2.5 py-1 rounded-full font-medium text-[11px] border" style="border-color: currentColor;"></button>
+        <button id="preview-apply-btn" class="px-2.5 py-1 rounded-full font-medium text-[11px] whitespace-nowrap" style="background: var(--accent-ink); color: var(--accent);"></button>
+        <button id="preview-exit-btn" class="px-2.5 py-1 rounded-full font-medium text-[11px] border whitespace-nowrap" style="border-color: currentColor;"></button>
       </div>
     </div>
   </div>
@@ -924,8 +1027,8 @@
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-7 h-7 rounded-full flex items-center justify-center border text-xs font-editorial font-semibold shrink-0" style="border-color: var(--border-strong); background: var(--surface-2);">K</div>
           <div class="min-w-0">
-            <h1 class="font-editorial text-[17px] leading-none font-semibold tracking-wide truncate">Kodo Scent Forum</h1>
-            <div id="header-brand-sub" class="text-[9.5px] tracking-[0.14em] mt-0.5 truncate" style="color: var(--muted);">香道氣味論壇</div>
+            <h1 class="font-editorial text-[17.5px] leading-none font-semibold tracking-wide truncate">Kōdō Scent Forum</h1>
+            <div id="header-brand-sub" class="text-[9.5px] tracking-[0.10em] mt-0.5 truncate" style="color: var(--muted);">香道氣味論壇 · 聽香的冷調暗房</div>
           </div>
         </div>
 
@@ -960,6 +1063,9 @@
       <p id="footer-brand-philosophy" class="text-[11px] leading-relaxed" style="color: var(--muted); opacity: 0.82;">源自香道『聽香』精神——在冷調靜謐中記錄每一支香水的年份與靈魂。</p>
     </footer>
   </div>
+
+  <!-- Global Collapsible Slim Bottom Ad Strip (Free ONLY; auto-hidden for Lite/Pro or when Admin disables ads) -->
+  <div id="global-bottom-ad-root" class="ad-slot-container"></div>
 
   <!-- Fixed Bottom 5-Tab Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-40">
@@ -1004,8 +1110,13 @@
          ====================================================================== */
       const I18N = {
         'zh-TW': {
-          brandSub: '香道氣味論壇',
-          brandPhilosophy: '源自香道『聽香』精神——在冷調靜謐中記錄每一支香水的年份與靈魂。',
+          brandSub: '香道氣味論壇 · 聽香的冷調暗房',
+          brandPhilosophy: '源自日本古典藝道『香道（Kōdō）』——在靜謐之中，不言聞香，而謂聽香。我們以此為名，構築一座遠離喧囂的冷調氣味暗房，記錄每一支香水與時間、氣候交織的軌跡。',
+          kodoAboutHeader: '關於 Kōdō · 品牌宣言',
+          kodoPronounceBtn: '🔊 聆聽發音',
+          previewFxBtn: '✨ 預覽動態特效',
+          fxPreviewUpgradeBtn: '升級 Pro 永久解鎖',
+          fxPreviewEndedToast: '✨ 10 秒動態特效預覽已結束 · 升級 Pro 即可永久解鎖全 6 套華麗主題特效',
           navMessages: '訊息',
           tabs: { forum: '論壇', sotd: 'SOTD', messages: '訊息', calendar: '用香日曆', settings: '個人設定' },
           allCountries: '全部 52 國',
@@ -1270,10 +1381,11 @@
           locGlobalCurrent: '目前常用地點',
           locQuickLabel: '熱門地點快捷點選',
           translatingBtn: '⏳ 翻譯中…',
-          adSponsoredLabel: 'Sponsored · 品牌贊助',
-          adUpgradeCta: '升級 Lite/Pro 去除廣告',
-          adCardTitle: 'Atelier Noir · 暗房精選香氛',
-          adCardSub: '升級 Lite（NT$ 40/月）或 Pro（NT$ 100/月）即可全站無廣告',
+          adSponsoredLabel: '贊助推薦 · Sponsored',
+          adUpgradeCta: '升級無廣告',
+          adCardTitle: 'Kōdō 暗房香氛選品合作位',
+          adCardSub: '升級 Lite / Pro 享全站無廣告純淨暗房閱讀體驗與 6 套華麗主題動態特效',
+          adCardCta: '了解 Pro 特權',
           adModalTitle: '贊助商短廣告解鎖',
           adModalDesc: '觀看 3 秒品牌形象短片即可免費解鎖本次額度，或升級 Lite / Pro 免廣告。',
           adWatchBtn: '開始觀看（3 秒）',
@@ -1293,8 +1405,13 @@
           confirmDeleteBtn: '確認永久刪除'
         },
         'zh-CN': {
-          brandSub: '香道气味论坛',
-          brandPhilosophy: '源自香道『听香』精神——在冷调静谧中记录每一支香水的年份与灵魂。',
+          brandSub: '香道气味论坛 · 听香的冷调暗房',
+          brandPhilosophy: '源自日本古典艺道『香道（Kōdō）』——在静谧之中，不言闻香，而谓听香。我们以此为名，构筑一座远离喧嚣的冷调气味暗室，记录每一支香水与时间、气候交织的轨迹。',
+          kodoAboutHeader: '关于 Kōdō · 品牌宣言',
+          kodoPronounceBtn: '🔊 聆听发音',
+          previewFxBtn: '✨ 预览动态特效',
+          fxPreviewUpgradeBtn: '升级 Pro 永久解锁',
+          fxPreviewEndedToast: '✨ 10 秒动态特效预览已结束 · 升级 Pro 即可永久解锁全 6 套华丽主题特效',
           navMessages: '消息',
           tabs: { forum: '论坛', sotd: 'SOTD', messages: '消息', calendar: '用香日历', settings: '个人设置' },
           allCountries: '全部 52 国',
@@ -1559,10 +1676,11 @@
           locGlobalCurrent: '当前常用地点',
           locQuickLabel: '热门地点快捷点选',
           translatingBtn: '⏳ 翻译中…',
-          adSponsoredLabel: 'Sponsored · 品牌赞助',
-          adUpgradeCta: '升级 Lite/Pro 去除广告',
-          adCardTitle: 'Atelier Noir · 暗房精选香氛',
-          adCardSub: '升级 Lite（NT$ 40/月）或 Pro（NT$ 100/月）即可全站无广告',
+          adSponsoredLabel: '赞助推荐 · Sponsored',
+          adUpgradeCta: '升级无广告',
+          adCardTitle: 'Kōdō 暗房香氛选品合作位',
+          adCardSub: '升级 Lite / Pro 享全站无广告纯净暗房阅读体验与 6 套华丽主题动态特效',
+          adCardCta: '了解 Pro 特权',
           adModalTitle: '赞助商短广告解锁',
           adModalDesc: '观看 3 秒品牌形象短片即可免费解锁本次额度，或升级 Lite / Pro 免广告。',
           adWatchBtn: '开始观看（3 秒）',
@@ -1582,8 +1700,13 @@
           confirmDeleteBtn: '确认永久删除'
         },
         en: {
-          brandSub: 'Kodo Fragrance Community',
-          brandPhilosophy: 'Inspired by Kodo’s spirit of “listening to scent” — archiving every fragrance’s vintage and soul in cool stillness.',
+          brandSub: 'The Cold Darkroom for Listening to Scent',
+          brandPhilosophy: 'Named after Kōdō—the classical Japanese art of incense appreciation where one does not merely smell a fragrance, but listens to it. We built this quiet, cool-toned darkroom to archive how every scent evolves with time, weather, and skin.',
+          kodoAboutHeader: 'About Kōdō · Brand Manifesto',
+          kodoPronounceBtn: '🔊 Listen',
+          previewFxBtn: '✨ Preview Theme FX',
+          fxPreviewUpgradeBtn: 'Upgrade to Pro',
+          fxPreviewEndedToast: '✨ 10-second Theme FX preview ended · Upgrade to Pro to keep all 6 opulent Theme FX permanently',
           navMessages: 'Inbox',
           tabs: { forum: 'Forum', sotd: 'SOTD', messages: 'Inbox', calendar: 'Calendar', settings: 'Profile & Settings' },
           allCountries: 'All 52 Regions',
@@ -1848,10 +1971,11 @@
           locGlobalCurrent: 'Active Default Location',
           locQuickLabel: 'Popular Spots',
           translatingBtn: '⏳ Translating…',
-          adSponsoredLabel: 'Sponsored · Native Placement',
-          adUpgradeCta: 'Go Ad-Free (Lite/Pro)',
-          adCardTitle: 'Atelier Noir · Curated Darkroom House',
-          adCardSub: 'Upgrade to Lite (NT$ 40/mo) or Pro (NT$ 100/mo) for zero ads site-wide',
+          adSponsoredLabel: 'Sponsored · Curated Partner',
+          adUpgradeCta: 'Remove Ads',
+          adCardTitle: 'Kōdō Darkroom Curated Partner Slot',
+          adCardSub: 'Upgrade to Lite / Pro for an ad-free darkroom and all 6 opulent Theme FX',
+          adCardCta: 'Explore Pro Perks',
           adModalTitle: 'Short Sponsor Ad Unlock',
           adModalDesc: 'Watch a 3-second sponsor spot to unlock for free, or switch to Lite / Pro.',
           adWatchBtn: 'Watch Ad (3s)',
@@ -1871,8 +1995,13 @@
           confirmDeleteBtn: 'Delete Permanently'
         },
         ja: {
-          brandSub: '香道フレグランス・フォーラム',
-          brandPhilosophy: '香道の「聞香」の精神にならい——静謐な暗室で一本の香水の年号と魂を記録する。',
+          brandSub: '香道フレグランス・フォーラム · 香りを聞く暗室',
+          brandPhilosophy: '静寂の中で香りを嗅ぐのではなく『聞く』と表現する日本の古典芸道・香道（Kōdō）に由来します。喧騒から離れた冷ややかな暗室のように、時間や気候とともに移ろう香りの記憶を静かに記録する場です。',
+          kodoAboutHeader: 'Kōdō について · ブランド宣言',
+          kodoPronounceBtn: '🔊 発音を聞く',
+          previewFxBtn: '✨ 環境FXを10秒試す',
+          fxPreviewUpgradeBtn: 'Proで永久解放',
+          fxPreviewEndedToast: '✨ 10秒間の環境FXプレビューが終了しました · Proへアップグレードして全6種のFXを永久解放',
           navMessages: 'メッセージ',
           tabs: { forum: 'フォーラム', sotd: 'SOTD', messages: 'メッセージ', calendar: '香り日記', settings: '個人設定' },
           allCountries: '全52地域',
@@ -2137,10 +2266,11 @@
           locGlobalCurrent: '設定中の地域',
           locQuickLabel: '人気エリア',
           translatingBtn: '⏳ 翻訳中…',
-          adSponsoredLabel: 'Sponsored · スポンサー枠',
-          adUpgradeCta: 'Lite/Proで広告非表示',
-          adCardTitle: 'Atelier Noir · 暗室セレクトフレグランス',
-          adCardSub: 'Lite（NT$ 40/月）またはPro（NT$ 100/月）で全ページ広告なし',
+          adSponsoredLabel: 'スポンサー推薦 · Sponsored',
+          adUpgradeCta: '広告を非表示',
+          adCardTitle: 'Kōdō 暗室セレクト香氛パートナー枠',
+          adCardSub: 'Lite / Pro プランで全ページ広告非表示＆6種の華麗な環境テーマFXを解放',
+          adCardCta: 'Pro特典を見る',
           adModalTitle: 'スポンサー広告で解放',
           adModalDesc: '3秒のブランド動画視聴で無料解放、またはLite / Proで広告なし。',
           adWatchBtn: '視聴開始（3秒）',
@@ -2892,6 +3022,29 @@
       const SHARED_ANNOUNCEMENTS_KEY = 'kodo_official_announcements_v1';
       const SHARED_ADMIN_DMS_KEY = 'kodo_admin_dms_v1';
       const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
+      const SHARED_AD_CONFIG_KEY = 'kodo_ad_config_v1';
+
+      function getActiveAdConfig() {
+        const defaults = {
+          adsEnabled: true,
+          mode: 'native', // 'native' | 'script'
+          title: '',
+          subtitle: '',
+          imageUrl: '',
+          linkUrl: '',
+          ctaText: '',
+          scriptHtml: ''
+        };
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SHARED_AD_CONFIG_KEY) || 'null');
+          if (parsed && typeof parsed === 'object') {
+            return { ...defaults, ...parsed };
+          }
+        } catch (_e) {}
+        return defaults;
+      }
+
+      let globalBottomAdDismissed = false;
 
       function encodeEffectForCloud(effect, effectMeta) {
         if (effect === 'luxury-texture') {
@@ -3829,6 +3982,7 @@
           const merged = { ...defaults, ...parsed };
           if (merged.activeTab === 'batch') merged.activeTab = 'forum';
           if (merged.themeId === 'aged-oud' || merged.themeId === 'cognac-amber') merged.themeId = 'sandalwood-amber';
+          if (merged.themeId === 'kyoto-incense') merged.themeId = 'nocturne-rose';
           if (typeof merged.themeFxEnabled !== 'boolean') merged.themeFxEnabled = true;
           merged.readDmMeta = parsed.readDmMeta && typeof parsed.readDmMeta === 'object' ? parsed.readDmMeta : {};
           merged.readAnnouncementIds = Array.isArray(parsed.readAnnouncementIds) ? parsed.readAnnouncementIds : defaults.readAnnouncementIds;
@@ -4020,20 +4174,23 @@
         const accLight = isHexLight(accentHex);
         const { r: ar, g: ag, b: ab } = hexToRgb(accentHex);
         const { r: br, g: bgc, b: bb } = hexToRgb(bgHex);
+        const { r: sr, g: sgc, b: sb } = hexToRgb(surfaceHex);
         return {
           ...(baseVars || window.THEMES[0].vars),
           '--bg': bgHex,
           '--surface': surfaceHex,
+          '--surface-glass': `rgba(${sr},${sgc},${sb},0.87)`,
           '--surface-2': mixHex(surfaceHex, light ? -10 : 12),
           '--surface-elevated': mixHex(surfaceHex, light ? -18 : 22),
-          '--border': light ? 'rgba(15,18,22,0.11)' : `rgba(${ar},${ag},${ab},0.18)`,
-          '--border-strong': light ? 'rgba(15,18,22,0.22)' : `rgba(${ar},${ag},${ab},0.34)`,
-          '--text': light ? '#14171d' : '#f1f3f6',
-          '--text-soft': light ? '#343b46' : '#ccd2dc',
-          '--muted': light ? '#67707d' : '#8d96a4',
+          '--card-backdrop': 'blur(8px)',
+          '--border': light ? 'rgba(15,18,22,0.14)' : `rgba(${ar},${ag},${ab},0.20)`,
+          '--border-strong': light ? 'rgba(15,18,22,0.26)' : `rgba(${ar},${ag},${ab},0.36)`,
+          '--text': light ? '#1b2323' : '#f1f3f6',
+          '--text-soft': light ? '#344140' : '#ccd2dc',
+          '--muted': light ? '#5b6b6a' : '#8d96a4',
           '--accent': accentHex,
           '--accent-ink': accLight ? '#0d0f12' : '#f7f8fa',
-          '--accent-soft': `rgba(${ar},${ag},${ab},${light ? 0.11 : 0.15})`,
+          '--accent-soft': `rgba(${ar},${ag},${ab},${light ? 0.14 : 0.18})`,
           '--nav-bg': `rgba(${br},${bgc},${bb},0.90)`
         };
       }
@@ -4071,7 +4228,12 @@
       }
 
       function getThemeById(id) {
-        const mappedId = id === 'aged-oud' || id === 'cognac-amber' ? 'sandalwood-amber' : id;
+        const mappedId =
+          id === 'aged-oud' || id === 'cognac-amber'
+            ? 'sandalwood-amber'
+            : id === 'kyoto-incense'
+            ? 'nocturne-rose'
+            : id;
         const custom = getAllCustomThemeObjects().find((th) => th.id === mappedId);
         if (custom) return custom;
         const base = window.THEMES.find((th) => th.id === mappedId) || window.THEMES[0];
@@ -4333,14 +4495,159 @@
       }
 
       const THEME_FX_CLASSES = [
-        'theme-fx-forest-mist',
-        'theme-fx-incense-rise',
-        'theme-fx-twilight-dust',
-        'theme-fx-hearth-ember',
-        'theme-fx-sunbeam-glide',
-        'theme-fx-celadon-tide'
+        'theme-fx-forest-aurora',
+        'theme-fx-iris-nebula',
+        'theme-fx-amber-embers',
+        'theme-fx-celadon-aurora',
+        'theme-fx-glacier-prism',
+        'theme-fx-nocturne-rose'
       ];
       let activeRenderedThemeFx = '';
+      let fxCanvasRafId = null;
+      let fxCanvasParticles = [];
+      let fxCanvasActiveMode = '';
+      let fxPreviewSession = null; // { themeId, remaining, timerId }
+
+      function stopThemeFxCanvas() {
+        if (fxCanvasRafId) {
+          cancelAnimationFrame(fxCanvasRafId);
+          fxCanvasRafId = null;
+        }
+        fxCanvasActiveMode = '';
+        fxCanvasParticles = [];
+        const canvas = document.getElementById('theme-fx-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function createParticlesForFx(fxId, w, h) {
+        const count = 48;
+        const arr = [];
+        for (let i = 0; i < count; i++) {
+          const base = {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: 0.015 + Math.random() * 0.03
+          };
+          if (fxId === 'forest-aurora') {
+            arr.push({ ...base, r: 1.4 + Math.random() * 2.6, vx: (Math.random() - 0.5) * 0.25, vy: 0.22 + Math.random() * 0.45, color: i % 3 === 0 ? '189,238,208' : '96,222,158' });
+          } else if (fxId === 'iris-nebula') {
+            arr.push({ ...base, r: 1.2 + Math.random() * 2.4, vx: (Math.random() - 0.5) * 0.2, vy: -0.15 - Math.random() * 0.28, star: i % 3 === 0, color: i % 2 === 0 ? '218,202,255' : '168,128,242' });
+          } else if (fxId === 'amber-embers') {
+            arr.push({ ...base, r: 1.3 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 0.42, vy: -0.45 - Math.random() * 0.85, color: i % 3 === 0 ? '255,222,138' : i % 2 === 0 ? '248,158,72' : '226,98,54' });
+          } else if (fxId === 'celadon-aurora') {
+            arr.push({ ...base, r: 2.2 + Math.random() * 4.4, vx: (Math.random() - 0.5) * 0.22, vy: -0.30 - Math.random() * 0.52, bubble: true, color: i % 2 === 0 ? '164,236,246' : '94,200,214' });
+          } else if (fxId === 'glacier-prism') {
+            arr.push({ ...base, r: 2.2 + Math.random() * 3.4, vx: 0.24 + Math.random() * 0.34, vy: 0.32 + Math.random() * 0.50, petal: i % 2 === 0, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.025, color: i % 2 === 0 ? '130,179,172' : '232,172,216' });
+          } else {
+            // nocturne-rose
+            arr.push({ ...base, r: 1.4 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 0.30, vy: 0.34 + Math.random() * 0.62, star: i % 4 === 0, color: i % 2 === 0 ? '248,202,134' : '232,84,132' });
+          }
+        }
+        return arr;
+      }
+
+      function startThemeFxCanvas(fxId) {
+        if (!fxId) {
+          stopThemeFxCanvas();
+          return;
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          stopThemeFxCanvas();
+          return;
+        }
+        const canvas = document.getElementById('theme-fx-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        if (fxCanvasActiveMode === fxId && fxCanvasRafId) return;
+        stopThemeFxCanvas();
+        fxCanvasActiveMode = fxId;
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        fxCanvasParticles = createParticlesForFx(fxId, window.innerWidth, window.innerHeight);
+
+        const tick = () => {
+          if (fxCanvasActiveMode !== fxId) return;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          if (Math.abs(canvas.width / Math.min(window.devicePixelRatio || 1, 2) - w) > 8) {
+            resize();
+          }
+          ctx.clearRect(0, 0, w, h);
+
+          for (let i = 0; i < fxCanvasParticles.length; i++) {
+            const p = fxCanvasParticles[i];
+            p.phase += p.twinkle;
+            p.x += p.vx + Math.sin(p.phase) * 0.18;
+            p.y += p.vy;
+            if (p.y < -16) { p.y = h + 12; p.x = Math.random() * w; }
+            if (p.y > h + 16) { p.y = -12; p.x = Math.random() * w; }
+            if (p.x < -16) p.x = w + 12;
+            if (p.x > w + 16) p.x = -12;
+
+            const alpha = 0.28 + 0.54 * (0.5 + 0.5 * Math.sin(p.phase));
+            if (p.bubble) {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(${p.color},${(alpha * 0.78).toFixed(2)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = `rgba(${p.color},${(alpha * 0.20).toFixed(2)})`;
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(p.x - p.r * 0.32, p.y - p.r * 0.32, Math.max(0.7, p.r * 0.24), 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.85).toFixed(2)})`;
+              ctx.fill();
+            } else if (p.petal) {
+              p.rot += p.vrot;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${p.color},${(alpha * 0.55).toFixed(2)})`;
+              ctx.fill();
+              ctx.restore();
+            } else if (p.star) {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.strokeStyle = `rgba(${p.color},${alpha.toFixed(2)})`;
+              ctx.lineWidth = 1;
+              const len = p.r * 2.1;
+              ctx.beginPath();
+              ctx.moveTo(-len, 0); ctx.lineTo(len, 0);
+              ctx.moveTo(0, -len); ctx.lineTo(0, len);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(0, 0, p.r * 0.65, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255,255,255,${Math.min(1, alpha + 0.15).toFixed(2)})`;
+              ctx.fill();
+              ctx.restore();
+            } else {
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.6);
+              grad.addColorStop(0, `rgba(${p.color},${alpha.toFixed(2)})`);
+              grad.addColorStop(1, `rgba(${p.color},0)`);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+              ctx.fillStyle = grad;
+              ctx.fill();
+            }
+          }
+          fxCanvasRafId = requestAnimationFrame(tick);
+        };
+        fxCanvasRafId = requestAnimationFrame(tick);
+      }
 
       function renderThemeFxStage(fxId) {
         const stage = document.getElementById('theme-fx-stage');
@@ -4351,53 +4658,73 @@
             stage.innerHTML = '';
             activeRenderedThemeFx = '';
           }
+          stopThemeFxCanvas();
           return;
         }
         document.body.classList.add(`theme-fx-${fxId}`);
-        if (activeRenderedThemeFx === fxId) return;
-        activeRenderedThemeFx = fxId;
+        if (activeRenderedThemeFx !== fxId) {
+          activeRenderedThemeFx = fxId;
+          if (fxId === 'forest-aurora') {
+            stage.innerHTML = `<div class="tfx-aurora-veil-a"></div><div class="tfx-aurora-veil-b"></div>`;
+          } else if (fxId === 'iris-nebula') {
+            stage.innerHTML = `<div class="tfx-iris-nebula-a"></div><div class="tfx-iris-nebula-b"></div>`;
+          } else if (fxId === 'amber-embers') {
+            stage.innerHTML = `<div class="tfx-ember-sanctuary-a"></div><div class="tfx-ember-sanctuary-b"></div>`;
+          } else if (fxId === 'celadon-aurora') {
+            stage.innerHTML = `<div class="tfx-celadon-caustic-a"></div><div class="tfx-celadon-caustic-b"></div>`;
+          } else if (fxId === 'glacier-prism') {
+            stage.innerHTML = `<div class="tfx-prism-beam-a"></div><div class="tfx-prism-beam-b"></div>`;
+          } else if (fxId === 'nocturne-rose') {
+            stage.innerHTML = `<div class="tfx-rose-velvet-a"></div><div class="tfx-rose-velvet-b"></div>`;
+          } else {
+            stage.innerHTML = '';
+          }
+        }
+        startThemeFxCanvas(fxId);
+      }
 
-        if (fxId === 'forest-mist') {
-          stage.innerHTML = `<div class="tfx-mist-blob-a"></div><div class="tfx-mist-blob-b"></div>`;
-        } else if (fxId === 'incense-rise') {
-          stage.innerHTML = `
-            <svg class="tfx-incense-edge is-left" viewBox="0 0 110 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M26 375 C14 310 46 262 22 198 C4 142 42 88 18 14" stroke="#d5d7df" stroke-width="2.2" stroke-linecap="round" opacity="0.48"/>
-              <path d="M36 375 C24 322 52 276 32 214 C18 164 46 110 28 32" stroke="#c7c9d1" stroke-width="1.1" stroke-linecap="round" opacity="0.34"/>
-            </svg>
-            <svg class="tfx-incense-edge is-right" viewBox="0 0 110 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M84 375 C96 312 64 260 88 194 C104 138 68 86 90 12" stroke="#d5d7df" stroke-width="2.2" stroke-linecap="round" opacity="0.44"/>
-              <path d="M72 375 C84 320 58 272 78 212 C92 162 64 108 82 30" stroke="#c7c9d1" stroke-width="1.1" stroke-linecap="round" opacity="0.30"/>
-            </svg>`;
-        } else if (fxId === 'twilight-dust') {
-          const motes = [
-            { l: '8%', t: '18%', s: 2.6, dur: '16s', d: '-2s', dx: '12px', dy: '-24px' },
-            { l: '22%', t: '62%', s: 2.1, dur: '20s', d: '-8s', dx: '-10px', dy: '-18px' },
-            { l: '36%', t: '28%', s: 1.9, dur: '18s', d: '-5s', dx: '14px', dy: '-26px' },
-            { l: '52%', t: '76%', s: 2.4, dur: '22s', d: '-11s', dx: '-12px', dy: '-20px' },
-            { l: '68%', t: '20%', s: 2.2, dur: '17s', d: '-4s', dx: '9px', dy: '-22px' },
-            { l: '84%', t: '44%', s: 2.8, dur: '19s', d: '-9s', dx: '-14px', dy: '-28px' },
-            { l: '91%', t: '72%', s: 2.0, dur: '21s', d: '-13s', dx: '-8px', dy: '-18px' },
-            { l: '14%', t: '84%', s: 2.3, dur: '23s', d: '-6s', dx: '11px', dy: '-24px' },
-            { l: '74%', t: '86%', s: 1.8, dur: '18s', d: '-15s', dx: '-9px', dy: '-21px' },
-            { l: '46%', t: '12%', s: 2.0, dur: '20s', d: '-3s', dx: '10px', dy: '-16px' }
-          ];
-          stage.innerHTML = motes
-            .map(
-              (m) =>
-                `<span class="tfx-iris-mote" style="left:${m.l};top:${m.t};width:${m.s}px;height:${m.s}px;--dur:${m.dur};--delay:${m.d};--dx:${m.dx};--dy:${m.dy};"></span>`
-            )
-            .join('');
-        } else if (fxId === 'hearth-ember') {
-          stage.innerHTML = `<div class="tfx-ember-hearth"></div>`;
-        } else if (fxId === 'sunbeam-glide') {
-          stage.innerHTML = `<div class="tfx-sunbeam"></div>`;
-        } else if (fxId === 'celadon-tide') {
-          stage.innerHTML = `<div class="tfx-tide-layer"></div>`;
-        } else {
-          stage.innerHTML = '';
+      function stopThemeFxPreview(showEndedNotice) {
+        if (fxPreviewSession && fxPreviewSession.timerId) {
+          clearInterval(fxPreviewSession.timerId);
+        }
+        const wasNonPro = state.plan !== 'pro';
+        fxPreviewSession = null;
+        if (wasNonPro) {
+          state.previewThemeId = null;
+        }
+        applyActiveTheme();
+        renderApp();
+        if (showEndedNotice && wasNonPro) {
+          showToast(t().fxPreviewEndedToast);
         }
       }
+
+      function startThemeFxPreview(themeId) {
+        if (fxPreviewSession && fxPreviewSession.timerId) {
+          clearInterval(fxPreviewSession.timerId);
+        }
+        state.previewThemeId = themeId;
+        fxPreviewSession = {
+          themeId,
+          remaining: 10,
+          timerId: null
+        };
+        applyActiveTheme();
+        renderApp();
+        const th = getThemeById(themeId);
+        showToast(`✨ ${getThemeLabel(th)} · ${getThemeFxLabel(th)}（10s）`);
+        fxPreviewSession.timerId = setInterval(() => {
+          if (!fxPreviewSession) return;
+          fxPreviewSession.remaining -= 1;
+          if (fxPreviewSession.remaining <= 0) {
+            stopThemeFxPreview(true);
+            return;
+          }
+          const pill = document.getElementById('preview-countdown-pill');
+          if (pill) pill.textContent = `${fxPreviewSession.remaining}s`;
+        }, 1000);
+      }
+      window.startThemeFxPreview = startThemeFxPreview;
 
       function applyActiveTheme() {
         const effectiveId = state.previewThemeId || state.themeId;
@@ -4408,27 +4735,44 @@
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', theme.vars['--bg']);
 
-        // Signature Theme Ambient FX (Pro unlocked when toggle ON; also live-previewable during full-page preview)
+        // Opulent Theme Ambient FX (always ON during 10s FX preview; permanent for Pro when toggle ON)
+        const inFxPreview = Boolean(fxPreviewSession && state.previewThemeId === fxPreviewSession.themeId);
         const shouldShowFx = Boolean(
           theme.fxId &&
-          state.themeFxEnabled !== false &&
-          (state.previewThemeId || state.plan === 'pro')
+          (inFxPreview || (state.previewThemeId && state.themeFxEnabled !== false) || (state.plan === 'pro' && state.themeFxEnabled !== false))
         );
         renderThemeFxStage(shouldShowFx ? theme.fxId : '');
 
-        // Theme Preview Control Bar
+        // Theme Preview / 10-Second FX Preview Sticky Control Bar
         const bar = document.getElementById('theme-preview-bar');
+        const countPill = document.getElementById('preview-countdown-pill');
+        const barIcon = document.getElementById('preview-bar-icon');
         if (state.previewThemeId) {
           const pTh = getThemeById(state.previewThemeId);
           const L = t();
           bar.classList.remove('hidden');
-          document.getElementById('preview-bar-label').textContent = L.previewing(getThemeLabel(pTh));
-          document.getElementById('preview-bar-hint').textContent = '· ' + L.previewHint;
-          const canApply = canUseTheme(pTh);
-          document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.themeUpgradeGuide;
-          document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+          if (inFxPreview) {
+            if (barIcon) barIcon.textContent = '✨';
+            document.getElementById('preview-bar-label').textContent = `${getThemeLabel(pTh)} · ${getThemeFxLabel(pTh)}`;
+            if (countPill) {
+              countPill.classList.remove('hidden');
+              countPill.textContent = `${fxPreviewSession.remaining}s`;
+            }
+            document.getElementById('preview-bar-hint').textContent = '';
+            document.getElementById('preview-apply-btn').textContent = state.plan === 'pro' ? L.applyTheme : L.fxPreviewUpgradeBtn;
+            document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+          } else {
+            if (barIcon) barIcon.textContent = '👁';
+            if (countPill) countPill.classList.add('hidden');
+            document.getElementById('preview-bar-label').textContent = L.previewing(getThemeLabel(pTh));
+            document.getElementById('preview-bar-hint').textContent = '· ' + L.previewHint;
+            const canApply = canUseTheme(pTh);
+            document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.themeUpgradeGuide;
+            document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+          }
         } else {
           bar.classList.add('hidden');
+          if (countPill) countPill.classList.add('hidden');
         }
       }
 
@@ -4625,7 +4969,7 @@
         const brandSubEl = document.getElementById('header-brand-sub');
         if (brandSubEl) brandSubEl.textContent = L.brandSub;
         const fTitle = document.getElementById('footer-brand-title');
-        if (fTitle) fTitle.textContent = `Kodo Scent Forum · ${L.brandSub}`;
+        if (fTitle) fTitle.textContent = `Kōdō Scent Forum · ${L.brandSub}`;
         const fPhil = document.getElementById('footer-brand-philosophy');
         if (fPhil) fPhil.textContent = L.brandPhilosophy;
 
@@ -4654,8 +4998,11 @@
         const hasAnnUnread = Boolean(state.notifications.officialAnnouncements && state.hasUnreadAnnouncement);
         const showNavDot = hasOfficialDmUnread || hasMemberDmUnread || hasAnnUnread;
 
-        // Toggle ad-free class on body for Lite & Pro plans
-        document.body.classList.toggle('plan-ad-free', state.plan === 'lite' || state.plan === 'pro');
+        // Toggle ad-free class on body for Lite & Pro plans (or when Admin globally pauses ads)
+        const adCfg = getActiveAdConfig();
+        const hideAllAds = state.plan === 'lite' || state.plan === 'pro' || !adCfg.adsEnabled;
+        document.body.classList.toggle('plan-ad-free', hideAllAds);
+        renderGlobalBottomAdStrip();
 
         // Bottom 5 tabs — Center 3rd Slot is ✉️ 訊息 (with unread red dot)
         const tabs = [
@@ -4715,23 +5062,74 @@
       }
 
       function renderAdSlot(variant) {
+        const adCfg = getActiveAdConfig();
+        if (state.plan !== 'free' || !adCfg.adsEnabled) return '';
         const L = t();
-        const isFree = state.plan === 'free';
-        const isRect = variant === '300x250';
-        const isNative = variant === 'native-card';
-        const dimLabel = isRect ? '300 × 250' : isNative ? 'NATIVE · 320 × 100' : '320 × 100';
+        const isCalendar = variant === 'calendar-card';
+        const title = (adCfg.title || '').trim() || L.adCardTitle;
+        const subtitle = (adCfg.subtitle || '').trim() || L.adCardSub;
+        const ctaText = (adCfg.ctaText || '').trim() || L.adCardCta || L.adUpgradeCta;
+        const linkUrl = (adCfg.linkUrl || '').trim();
+        const imgUrl = (adCfg.imageUrl || '').trim();
+
+        if (adCfg.mode === 'script' && (adCfg.scriptHtml || '').trim()) {
+          return `
+          <aside class="ad-slot-container card-darkroom p-3.5" data-ad-variant="${esc(variant)}">
+            <div class="flex items-center justify-between gap-2 text-[10px] mb-2" style="color: var(--muted);">
+              <span class="tracking-wide">${esc(L.adSponsoredLabel)}</span>
+              <button type="button" data-upgrade-ad-free class="underline hover:opacity-100 opacity-85 shrink-0" style="color: var(--accent);">${esc(L.adUpgradeCta)}</button>
+            </div>
+            <div class="rounded-xl border p-2 overflow-hidden" style="background: var(--surface-2); border-color: var(--border);">${adCfg.scriptHtml}</div>
+          </aside>`;
+        }
+
+        const actionBtnHtml = linkUrl
+          ? `<a href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full text-[11px] font-medium border shrink-0 transition-opacity hover:opacity-90" style="background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">${esc(ctaText)}</a>`
+          : `<button type="button" data-upgrade-ad-free class="px-3 py-1 rounded-full text-[11px] font-medium border shrink-0 transition-opacity hover:opacity-90" style="background: var(--accent-soft); border-color: var(--border-strong); color: var(--accent);">${esc(ctaText)}</button>`;
+
         return `
-        <aside class="ad-slot-container card-darkroom p-3.5" style="display: ${isFree ? 'block' : 'none'};" data-ad-size="${dimLabel}">
+        <aside class="ad-slot-container card-darkroom ${isCalendar ? 'p-3' : 'p-3.5'}" data-ad-variant="${esc(variant)}">
           <div class="flex items-center justify-between gap-2 text-[10px] mb-2" style="color: var(--muted);">
-            <span class="uppercase tracking-wider">${esc(L.adSponsoredLabel)} · ${dimLabel}</span>
+            <span class="tracking-wide">${esc(L.adSponsoredLabel)}</span>
             <button type="button" data-upgrade-ad-free class="underline hover:opacity-100 opacity-85 shrink-0" style="color: var(--accent);">${esc(L.adUpgradeCta)}</button>
           </div>
-          <div class="mx-auto rounded-xl border border-dashed flex flex-col items-center justify-center text-center px-4 ${isRect ? 'py-8 min-h-[210px]' : 'py-4 min-h-[92px]'}" style="background: var(--surface-2); border-color: var(--border-strong);">
-            <div class="text-[9.5px] uppercase tracking-[0.24em]" style="color: var(--muted);">AD SLOT · ${dimLabel}</div>
-            <div class="font-editorial text-base mt-1" style="color: var(--text-soft);">${esc(L.adCardTitle)}</div>
-            <div class="text-[10.5px] mt-1 leading-snug" style="color: var(--muted);">${esc(L.adCardSub)}</div>
+          <div class="rounded-xl border p-3 flex items-center gap-3" style="background: var(--surface-2); border-color: var(--border);">
+            ${
+              imgUrl
+                ? `<img src="${esc(imgUrl)}" alt="${esc(title)}" class="w-12 h-12 rounded-lg object-cover border shrink-0" style="border-color: var(--border);" loading="lazy" />`
+                : `<div class="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 font-editorial text-sm" style="background: var(--surface); border-color: var(--border-strong); color: var(--accent);">K</div>`
+            }
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-semibold truncate" style="color: var(--text);">${esc(title)}</div>
+              <div class="text-[11px] mt-0.5 line-clamp-2 leading-snug" style="color: var(--muted);">${esc(subtitle)}</div>
+            </div>
+            ${actionBtnHtml}
           </div>
         </aside>`;
+      }
+
+      function renderGlobalBottomAdStrip() {
+        const root = document.getElementById('global-bottom-ad-root');
+        if (!root) return;
+        const adCfg = getActiveAdConfig();
+        const shouldShow = state.plan === 'free' && adCfg.adsEnabled && !globalBottomAdDismissed;
+        document.body.classList.toggle('has-global-bottom-ad', shouldShow);
+        if (!shouldShow) {
+          root.innerHTML = '';
+          return;
+        }
+        const L = t();
+        const title = (adCfg.title || '').trim() || L.adCardTitle;
+        const linkUrl = (adCfg.linkUrl || '').trim();
+        const textHtml = linkUrl
+          ? `<a href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 flex items-center gap-2 text-left truncate"><span class="text-[9.5px] px-1.5 py-0.5 rounded border shrink-0" style="border-color: var(--border-strong); color: var(--accent);">AD</span><span class="text-[11px] truncate" style="color: var(--text-soft);">${esc(title)}</span></a>`
+          : `<button type="button" data-upgrade-ad-free class="flex-1 min-w-0 flex items-center gap-2 text-left truncate"><span class="text-[9.5px] px-1.5 py-0.5 rounded border shrink-0" style="border-color: var(--border-strong); color: var(--accent);">AD</span><span class="text-[11px] truncate" style="color: var(--text-soft);">${esc(title)} · ${esc(L.adUpgradeCta)}</span></button>`;
+
+        root.innerHTML = `
+        <div id="global-bottom-ad-bar" class="global-bottom-ad-strip px-3 flex items-center justify-between gap-2">
+          ${textHtml}
+          <button type="button" id="dismiss-global-bottom-ad" class="w-6 h-6 rounded-full border text-[10px] flex items-center justify-center shrink-0 hover:opacity-100 opacity-80" style="border-color: var(--border); color: var(--muted);" aria-label="Close">✕</button>
+        </div>`;
       }
 
       function renderForumTab() {
@@ -5536,17 +5934,7 @@
                 : `<div class="card-subtle p-4 text-center text-xs" style="color: var(--muted);">${esc(L.calNoRecords)}</div>`
             }
           </div>
-        </section>
-
-        <!-- Collapsible Slim Bottom Ad Strip (Calendar tab, Free only) -->
-        ${
-          state.plan === 'free' && !state.calendarSlimAdDismissed
-            ? `<div id="calendar-slim-ad" class="ad-slot-container calendar-slim-ad px-3 py-2 flex items-center justify-between gap-2">
-                <button type="button" data-upgrade-ad-free class="text-[11px] truncate text-left flex-1" style="color: var(--text-soft);">${esc(L.calSlimAdText)}</button>
-                <button type="button" id="dismiss-calendar-slim-ad" class="w-6 h-6 rounded-full border text-[10px] flex items-center justify-center shrink-0" style="border-color: var(--border); color: var(--muted);" aria-label="Close">✕</button>
-              </div>`
-            : ''
-        }`;
+        </section>`;
       }
 
       /* ======================================================================
@@ -5932,16 +6320,21 @@
           }
         </section>
 
-        <!-- 7. Brand Philosophy Card -->
-        <section class="card-darkroom p-4 text-center space-y-1.5">
-          <div class="text-[10px] uppercase tracking-[0.24em]" style="color: var(--muted);">KODO SCENT FORUM · ${esc(L.brandSub)}</div>
-          <p class="font-editorial text-[14.5px] leading-relaxed" style="color: var(--text-soft);">「${esc(L.brandPhilosophy)}」</p>
+        <!-- 7. About Kōdō · Brand Manifesto Darkroom Card (with ja-JP Pronunciation Synthesis) -->
+        <section id="kodo-brand-manifesto-card" class="card-darkroom p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] uppercase tracking-[0.22em]" style="color: var(--muted);">${esc(L.kodoAboutHeader)}</span>
+            <button type="button" id="kodo-pronounce-btn" class="px-2.5 py-1 rounded-full text-[11px] font-medium border inline-flex items-center gap-1 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">${esc(L.kodoPronounceBtn)}</button>
+          </div>
+          <div class="font-editorial text-lg font-semibold tracking-wide" style="color: var(--text);">Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道</div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-soft);">「${esc(L.brandPhilosophy)}」</p>
         </section>`;
       }
 
       function renderThemeCard(th, L) {
         const isCurrent = state.themeId === th.id;
         const isPreviewing = state.previewThemeId === th.id;
+        const isFxPreviewing = Boolean(fxPreviewSession && fxPreviewSession.themeId === th.id);
         const locked = !canUseTheme(th);
         const fxLabel = getThemeFxLabel(th);
 
@@ -5979,7 +6372,14 @@
           </div>
 
           <div class="flex flex-col gap-1.5 pt-1">
-            <button type="button" data-preview-theme="${th.id}" class="w-full py-1.5 rounded-lg text-[11px] font-medium border" style="background: ${isPreviewing ? 'var(--accent)' : 'var(--surface)'}; color: ${isPreviewing ? 'var(--accent-ink)' : 'var(--text)'}; border-color: var(--border-strong);">
+            ${
+              th.fxId
+                ? `<button type="button" data-preview-fx-theme="${th.id}" class="w-full py-1.5 rounded-lg text-[11px] font-semibold border transition-all" style="background: ${isFxPreviewing ? 'var(--accent)' : 'var(--accent-soft)'}; color: ${isFxPreviewing ? 'var(--accent-ink)' : 'var(--text)'}; border-color: var(--accent);">
+                    ${isFxPreviewing ? `✨ ${fxPreviewSession.remaining}s` : esc(L.previewFxBtn)}
+                  </button>`
+                : ''
+            }
+            <button type="button" data-preview-theme="${th.id}" class="w-full py-1.5 rounded-lg text-[11px] font-medium border" style="background: ${isPreviewing && !isFxPreviewing ? 'var(--accent)' : 'var(--surface)'}; color: ${isPreviewing && !isFxPreviewing ? 'var(--accent-ink)' : 'var(--text)'}; border-color: var(--border-strong);">
               ${esc(L.previewBtn)}
             </button>
             ${
@@ -7640,9 +8040,19 @@
           });
         }
 
-        // Theme live full-page preview, apply, Palette Tuner & Create Custom Theme
+        // Theme live full-page preview, 10s FX preview, apply, Palette Tuner & Create Custom Theme
+        main.querySelectorAll('[data-preview-fx-theme]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tid = btn.getAttribute('data-preview-fx-theme');
+            startThemeFxPreview(tid);
+          });
+        });
         main.querySelectorAll('[data-preview-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (fxPreviewSession && fxPreviewSession.timerId) {
+              clearInterval(fxPreviewSession.timerId);
+              fxPreviewSession = null;
+            }
             const tid = btn.getAttribute('data-preview-theme');
             state.previewThemeId = tid;
             applyActiveTheme();
@@ -7650,6 +8060,22 @@
             showToast(t().previewing(getThemeLabel(getThemeById(tid))));
           });
         });
+
+        // About Kōdō Pronunciation (Japanese SpeechSynthesis ja-JP 'こうどう', silent fallback)
+        const pronounceBtn = document.getElementById('kodo-pronounce-btn');
+        if (pronounceBtn) {
+          pronounceBtn.addEventListener('click', () => {
+            try {
+              if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance('こうどう');
+                utter.lang = 'ja-JP';
+                utter.rate = 0.88;
+                window.speechSynthesis.speak(utter);
+              }
+            } catch (_e) {}
+          });
+        }
         main.querySelectorAll('[data-apply-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-apply-theme');
@@ -8654,17 +9080,20 @@
             }
           } catch (_err) {}
         }
+        if (e.key === SHARED_AD_CONFIG_KEY) {
+          renderApp();
+        }
       });
 
       document.getElementById('bottom-nav-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-tab]');
         if (!btn) return;
         const nextTab = btn.getAttribute('data-tab');
-        if (nextTab !== state.activeTab && document.body.classList.contains('theme-fx-twilight-dust')) {
+        if (nextTab !== state.activeTab && document.body.classList.contains('theme-fx-iris-nebula')) {
           const veil = document.getElementById('theme-tab-veil');
           if (veil) {
             veil.classList.add('is-flashing');
-            setTimeout(() => veil.classList.remove('is-flashing'), 260);
+            setTimeout(() => veil.classList.remove('is-flashing'), 280);
           }
         }
         state.activeTab = nextTab;
@@ -8680,27 +9109,49 @@
         }
       });
 
-      // Sea Mist Celadon glaze shimmer micro-interaction on card click
+      // Global delegated listeners: Celadon glaze flash, Global Bottom Ad Dismiss, Ad-Free Upgrade CTA
       document.addEventListener('click', (e) => {
-        if (!document.body.classList.contains('theme-fx-celadon-tide')) return;
-        const card = e.target.closest('.card-darkroom');
-        if (!card) return;
-        card.classList.remove('celadon-glaze-flash');
-        void card.offsetWidth;
-        card.classList.add('celadon-glaze-flash');
-        setTimeout(() => card.classList.remove('celadon-glaze-flash'), 720);
+        if (e.target.closest('#dismiss-global-bottom-ad')) {
+          globalBottomAdDismissed = true;
+          renderGlobalBottomAdStrip();
+          return;
+        }
+        if (e.target.closest('#global-bottom-ad-root [data-upgrade-ad-free]')) {
+          state.activeTab = 'settings';
+          saveState();
+          renderApp();
+          setTimeout(() => {
+            const planSec = document.getElementById('settings-plan-section');
+            if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+          return;
+        }
+        if (document.body.classList.contains('theme-fx-celadon-aurora')) {
+          const card = e.target.closest('.card-darkroom');
+          if (card) {
+            card.classList.remove('celadon-glaze-flash');
+            void card.offsetWidth;
+            card.classList.add('celadon-glaze-flash');
+            setTimeout(() => card.classList.remove('celadon-glaze-flash'), 720);
+          }
+        }
       });
 
-      // Sticky Theme Preview Bar controls
+      // Sticky Theme Preview / 10-Second FX Preview Bar controls
       document.getElementById('preview-apply-btn').addEventListener('click', () => {
         if (!state.previewThemeId) return;
         const th = getThemeById(state.previewThemeId);
-        if (!canUseTheme(th)) {
+        const inFxPreview = Boolean(fxPreviewSession && fxPreviewSession.themeId === state.previewThemeId);
+        if (fxPreviewSession && fxPreviewSession.timerId) {
+          clearInterval(fxPreviewSession.timerId);
+          fxPreviewSession = null;
+        }
+        if ((inFxPreview && state.plan !== 'pro') || !canUseTheme(th)) {
           state.previewThemeId = null;
           state.activeTab = 'settings';
           applyActiveTheme();
           renderApp();
-          showToast(t().themeLiteLockHint);
+          showToast(inFxPreview ? t().themeFxProLockHint : t().themeLiteLockHint);
           setTimeout(() => {
             const planSec = document.getElementById('settings-plan-section');
             if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8715,6 +9166,10 @@
       });
 
       document.getElementById('preview-exit-btn').addEventListener('click', () => {
+        if (fxPreviewSession && fxPreviewSession.timerId) {
+          clearInterval(fxPreviewSession.timerId);
+          fxPreviewSession = null;
+        }
         state.previewThemeId = null;
         applyActiveTheme();
         renderApp();

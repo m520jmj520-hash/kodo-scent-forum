@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270102a"></script>
+  <script src="./config.js?v=20270102b"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -214,6 +214,35 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .toggle-track {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      transition: background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle-track.is-on {
+      background: rgba(56, 189, 248, 0.30);
+      border-color: rgba(56, 189, 248, 0.72);
+    }
+    .toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--muted);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .toggle-track.is-on .toggle-knob {
+      transform: translateX(18px);
+      background: #7dd3fc;
+    }
   </style>
 </head>
 <body>
@@ -248,10 +277,10 @@
     <main id="admin-main" class="flex-1 px-3.5 pt-3.5 pb-4 space-y-3.5"></main>
   </div>
 
-  <!-- Fixed Bottom 3-Tab Single-Hand Bar -->
+  <!-- Fixed Bottom 4-Tab Single-Hand Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-40">
-    <div class="max-w-md mx-auto glass-nav border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" style="border-color: var(--border);">
-      <div id="admin-bottom-tabs" class="grid grid-cols-3 gap-1.5"></div>
+    <div class="max-w-md mx-auto glass-nav border-t px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" style="border-color: var(--border);">
+      <div id="admin-bottom-tabs" class="grid grid-cols-4 gap-1"></div>
     </div>
   </nav>
 
@@ -274,6 +303,46 @@
       const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
       const ADMIN_USERS_KEY = 'kodo_admin_users_v2';
       const ADMIN_READ_STATE_KEY = 'kodo_admin_read_state_v1';
+      const SHARED_AD_CONFIG_KEY = 'kodo_ad_config_v1';
+
+      const DEFAULT_AD_CONFIG = {
+        adsEnabled: true,
+        mode: 'native',
+        title: 'Kōdō 暗房香氛選品合作位',
+        subtitle: '升級 Lite / Pro 享全站無廣告純淨暗房閱讀體驗與 6 套華麗主題動態特效',
+        imageUrl: '',
+        linkUrl: '',
+        ctaText: '了解 Pro 特權',
+        scriptHtml: ''
+      };
+
+      function loadAdConfig() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(SHARED_AD_CONFIG_KEY) || 'null');
+          if (parsed && typeof parsed === 'object') {
+            return { ...DEFAULT_AD_CONFIG, ...parsed };
+          }
+        } catch (_e) {}
+        return { ...DEFAULT_AD_CONFIG };
+      }
+
+      let adConfig = loadAdConfig();
+
+      function saveAdConfig(cfg) {
+        adConfig = { ...DEFAULT_AD_CONFIG, ...cfg };
+        try {
+          localStorage.setItem(SHARED_AD_CONFIG_KEY, JSON.stringify(adConfig));
+        } catch (_e) {}
+        if (supabaseClient) {
+          try {
+            supabaseClient
+              .from('site_settings')
+              .upsert({ key: 'ad_config', value: adConfig, updated_at: new Date().toISOString() }, { onConflict: 'key' })
+              .then(() => {})
+              .catch(() => {});
+          } catch (_e) {}
+        }
+      }
 
       function loadAdminReadState() {
         try {
@@ -1003,7 +1072,8 @@
         const tabs = [
           { id: 'dm', icon: '✉️', label: '官方私訊', badge: pendingReplies },
           { id: 'members', icon: '⚖️', label: '會員與棄單', badge: unreadDisputes },
-          { id: 'announce', icon: '📢', label: '發布公告', badge: 0 }
+          { id: 'announce', icon: '📢', label: '發布公告', badge: 0 },
+          { id: 'ads', icon: '🪧', label: '廣告管理', badge: 0 }
         ];
 
         document.getElementById('admin-bottom-tabs').innerHTML = tabs
@@ -1011,8 +1081,8 @@
             const active = activeTab === tb.id;
             return `<button type="button" data-admin-tab="${tb.id}" class="relative flex flex-col items-center justify-center py-2 rounded-xl transition-all" style="background: ${active ? 'var(--accent-soft)' : 'transparent'}; color: ${active ? 'var(--text)' : 'var(--muted)'};">
               <span class="text-base leading-none mb-1">${tb.icon}</span>
-              <span class="text-[11px] font-medium">${esc(tb.label)}</span>
-              ${tb.badge > 0 ? `<span class="absolute top-1.5 right-5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-semibold inline-flex items-center justify-center">${tb.badge}</span>` : ''}
+              <span class="text-[10.5px] font-medium truncate max-w-full px-0.5">${esc(tb.label)}</span>
+              ${tb.badge > 0 ? `<span class="absolute top-1 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-semibold inline-flex items-center justify-center">${tb.badge}</span>` : ''}
             </button>`;
           })
           .join('');
@@ -1541,6 +1611,112 @@
       }
 
       /* ----------------------------------------------------------------------
+         Tab 4: 【📢 原生廣告版位管理】 Global Ad Switch + Native Card / AdSense Script
+         ---------------------------------------------------------------------- */
+      function renderAdsTab() {
+        const previewTitle = (adConfig.title || '').trim() || DEFAULT_AD_CONFIG.title;
+        const previewSub = (adConfig.subtitle || '').trim() || DEFAULT_AD_CONFIG.subtitle;
+        const previewCta = (adConfig.ctaText || '').trim() || DEFAULT_AD_CONFIG.ctaText;
+        const previewImg = (adConfig.imageUrl || '').trim();
+
+        return `
+        <section class="card-darkroom p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border);">
+            <div>
+              <h2 class="font-editorial text-lg font-semibold">📢 原生廣告版位管理</h2>
+              <p class="text-[11px] mt-0.5" style="color: var(--muted);">僅對 Free 免費會員顯示；Lite / Pro 全站自動隱藏</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${
+              adConfig.adsEnabled ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' : 'bg-slate-500/15 text-slate-300 border-slate-400/30'
+            }">${adConfig.adsEnabled ? '廣告投放中' : '全站已暫停'}</span>
+          </div>
+
+          <!-- Global Master Switch -->
+          <div class="card-subtle p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold">全站廣告總開關</div>
+              <div class="text-[11px] mt-0.5 leading-snug" style="color: var(--muted);">
+                ${adConfig.adsEnabled ? '目前開啟（論壇／SOTD 每 8 則、用香日曆下方、全站底部細條）' : '已暫時關閉全站 4 處廣告版位（適合初期衝刺人氣階段）'}
+              </div>
+            </div>
+            <button type="button" id="admin-toggle-ads-master" role="switch" aria-checked="${adConfig.adsEnabled ? 'true' : 'false'}" class="toggle-track ${adConfig.adsEnabled ? 'is-on' : ''}">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
+
+          <!-- Ad Mode Selector -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-ad-mode="native" class="py-2 rounded-xl text-xs font-medium border transition-all" style="background: ${adConfig.mode === 'native' ? 'var(--accent)' : 'var(--surface-2)'}; color: ${adConfig.mode === 'native' ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${adConfig.mode === 'native' ? 'var(--accent)' : 'var(--border)'};">原生暗房贊助卡片</button>
+            <button type="button" data-ad-mode="script" class="py-2 rounded-xl text-xs font-medium border transition-all" style="background: ${adConfig.mode === 'script' ? 'var(--accent)' : 'var(--surface-2)'}; color: ${adConfig.mode === 'script' ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${adConfig.mode === 'script' ? 'var(--accent)' : 'var(--border)'};">第三方廣告腳本 (AdSense)</button>
+          </div>
+
+          <!-- Form -->
+          <form id="admin-ad-config-form" class="space-y-3">
+            ${
+              adConfig.mode === 'native'
+                ? `<div class="space-y-2.5">
+                    <div>
+                      <label class="block text-[11px] mb-1" style="color: var(--muted);">贊助卡片標題</label>
+                      <input id="ad-cfg-title" type="text" value="${esc(adConfig.title || '')}" placeholder="${esc(DEFAULT_AD_CONFIG.title)}" class="input-darkroom w-full px-3 py-2 text-xs" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] mb-1" style="color: var(--muted);">副標文案</label>
+                      <textarea id="ad-cfg-subtitle" rows="2" placeholder="${esc(DEFAULT_AD_CONFIG.subtitle)}" class="input-darkroom w-full px-3 py-2 text-xs">${esc(adConfig.subtitle || '')}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] mb-1" style="color: var(--muted);">圖片網址（選填，留空顯示 Kōdō 暗房徽章）</label>
+                      <input id="ad-cfg-img" type="url" value="${esc(adConfig.imageUrl || '')}" placeholder="https://example.com/perfume-banner.jpg" class="input-darkroom w-full px-3 py-2 text-xs font-mono" />
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div>
+                        <label class="block text-[11px] mb-1" style="color: var(--muted);">跳轉連結（選填）</label>
+                        <input id="ad-cfg-link" type="url" value="${esc(adConfig.linkUrl || '')}" placeholder="留空導向升級頁" class="input-darkroom w-full px-3 py-2 text-xs font-mono" />
+                      </div>
+                      <div>
+                        <label class="block text-[11px] mb-1" style="color: var(--muted);">按鈕文字</label>
+                        <input id="ad-cfg-cta" type="text" value="${esc(adConfig.ctaText || '')}" placeholder="${esc(DEFAULT_AD_CONFIG.ctaText)}" class="input-darkroom w-full px-3 py-2 text-xs" />
+                      </div>
+                    </div>
+
+                    <!-- Live Darkroom Preview -->
+                    <div class="pt-2 space-y-1.5">
+                      <div class="text-[10.5px]" style="color: var(--muted);">前台原生暗房卡片即時預覽</div>
+                      <div class="rounded-2xl border p-3 space-y-2" style="background: var(--surface); border-color: var(--border-strong);">
+                        <div class="flex items-center justify-between text-[10px]" style="color: var(--muted);">
+                          <span>贊助推薦 · Sponsored</span>
+                          <span class="underline" style="color: var(--accent);">升級無廣告</span>
+                        </div>
+                        <div class="rounded-xl border p-2.5 flex items-center gap-2.5" style="background: var(--surface-2); border-color: var(--border);">
+                          ${
+                            previewImg
+                              ? `<img src="${esc(previewImg)}" alt="Preview" class="w-11 h-11 rounded-lg object-cover border shrink-0" style="border-color: var(--border);" />`
+                              : `<div class="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 font-editorial text-sm" style="background: var(--surface); border-color: var(--border-strong);">K</div>`
+                          }
+                          <div class="flex-1 min-w-0">
+                            <div class="text-xs font-semibold truncate">${esc(previewTitle)}</div>
+                            <div class="text-[10.5px] mt-0.5 line-clamp-2" style="color: var(--muted);">${esc(previewSub)}</div>
+                          </div>
+                          <span class="px-2.5 py-1 rounded-full text-[10.5px] border shrink-0" style="background: var(--accent-soft); border-color: var(--border-strong);">${esc(previewCta)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>`
+                : `<div class="space-y-2">
+                    <label class="block text-[11px]" style="color: var(--muted);">第三方廣告腳本／HTML 掛載區（例如 Google AdSense 區塊代碼）</label>
+                    <textarea id="ad-cfg-script" rows="6" placeholder="<!-- 貼上 Google AdSense <ins class='adsbygoogle'>... 或合作夥伴廣告 HTML -->" class="input-darkroom w-full px-3 py-2 text-xs font-mono">${esc(adConfig.scriptHtml || '')}</textarea>
+                    <p class="text-[10.5px] leading-relaxed" style="color: var(--muted);">提示：掛載後僅會於 Free 會員的原生廣告版位渲染，Lite 與 Pro 會員一律完全隱藏。</p>
+                  </div>`
+            }
+
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="admin-ad-reset-btn" class="btn-ghost px-3.5 py-2.5 text-xs shrink-0">重設預設</button>
+              <button type="submit" class="btn-primary flex-1 py-2.5 text-xs font-semibold">儲存並即時同步至前台</button>
+            </div>
+          </form>
+        </section>`;
+      }
+
+      /* ----------------------------------------------------------------------
          Master Render & Tab Event Binding
          ---------------------------------------------------------------------- */
       function renderAll() {
@@ -1549,6 +1725,7 @@
         if (activeTab === 'dm') main.innerHTML = renderDmListTab();
         else if (activeTab === 'members') main.innerHTML = renderMembersTab();
         else if (activeTab === 'announce') main.innerHTML = renderAnnounceTab();
+        else if (activeTab === 'ads') main.innerHTML = renderAdsTab();
         bindMainEvents();
       }
 
@@ -1681,6 +1858,53 @@
             renderAll();
           });
         });
+
+        // Tab 4: Native Ad Placement Manager
+        const adsMasterToggle = document.getElementById('admin-toggle-ads-master');
+        if (adsMasterToggle) {
+          adsMasterToggle.addEventListener('click', () => {
+            saveAdConfig({ ...adConfig, adsEnabled: !adConfig.adsEnabled });
+            showToast(adConfig.adsEnabled ? '✓ 已開啟全站廣告版位（僅對 Free 顯示）' : '✓ 已一鍵暫停全站廣告版位');
+            renderAll();
+          });
+        }
+        main.querySelectorAll('[data-ad-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            saveAdConfig({ ...adConfig, mode: btn.getAttribute('data-ad-mode') });
+            renderAll();
+          });
+        });
+        const adResetBtn = document.getElementById('admin-ad-reset-btn');
+        if (adResetBtn) {
+          adResetBtn.addEventListener('click', () => {
+            saveAdConfig({ ...DEFAULT_AD_CONFIG });
+            showToast('✓ 已重設為預設暗房香氛選品合作位');
+            renderAll();
+          });
+        }
+        const adCfgForm = document.getElementById('admin-ad-config-form');
+        if (adCfgForm) {
+          adCfgForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (adConfig.mode === 'native') {
+              saveAdConfig({
+                ...adConfig,
+                title: (document.getElementById('ad-cfg-title')?.value || '').trim(),
+                subtitle: (document.getElementById('ad-cfg-subtitle')?.value || '').trim(),
+                imageUrl: (document.getElementById('ad-cfg-img')?.value || '').trim(),
+                linkUrl: (document.getElementById('ad-cfg-link')?.value || '').trim(),
+                ctaText: (document.getElementById('ad-cfg-cta')?.value || '').trim()
+              });
+            } else {
+              saveAdConfig({
+                ...adConfig,
+                scriptHtml: (document.getElementById('ad-cfg-script')?.value || '').trim()
+              });
+            }
+            showToast('✓ 廣告版位設定已儲存並即時同步至前台！');
+            renderAll();
+          });
+        }
       }
 
       const refreshBtn = document.getElementById('admin-refresh-btn');
