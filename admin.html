@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0f12" />
+  <title>Kodo Scent Forum Admin · 香道氣味論壇官方藍勾 ✓ 後台</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #14171c;
+      --surface-2: #1b2028;
+      --surface-elevated: #222833;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f2f4f7;
+      --text-soft: #c6cdd6;
+      --muted: #848e9c;
+      --accent: #e6eaf0;
+      --accent-ink: #0d0f12;
+      --accent-soft: rgba(230, 234, 240, 0.10);
+      --nav-bg: rgba(13, 15, 18, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      min-height: 100dvh;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* Mobile-First Single-Column App Shell (max-w-md mx-auto) */
+    .admin-shell {
+      min-height: 100dvh;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (max-width: 460px) {
+      .admin-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    .card-darkroom {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .card-subtle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .input-darkroom {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+    .input-darkroom:focus { border-color: var(--border-strong); }
+    .input-darkroom::placeholder { color: var(--muted); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 999px;
+      font-weight: 500;
+      transition: opacity 0.18s ease, transform 0.12s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color 0.18s ease;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #2f8cff;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .glass-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Full-Screen Layer 2 LINE-Style Official Chat Room */
+    .chat-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(5, 7, 10, 0.88);
+      display: flex;
+      justify-content: center;
+    }
+    .chat-room-shell {
+      width: 100%;
+      max-width: 28rem; /* Tailwind max-w-md */
+      height: 100dvh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideInRight 0.18s ease-out;
+    }
+    @media (max-width: 460px) {
+      .chat-room-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(18px); opacity: 0.72; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(5, 7, 10, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 480px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 28rem;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px 20px 0 0;
+      color: var(--text);
+      overflow: hidden;
+    }
+    @media (min-width: 480px) {
+      .modal-sheet { border-radius: 20px; }
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%);
+      z-index: 90;
+      max-width: 410px;
+      width: calc(100% - 32px);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+  <!-- Mobile-First Single-Column Admin App Shell -->
+  <div class="admin-shell max-w-md mx-auto flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-40 glass-nav border-b" style="border-color: var(--border);">
+      <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-full flex items-center justify-center border text-xs font-editorial font-semibold shrink-0" style="border-color: var(--border-strong); background: var(--surface-2);">K</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[13px] font-semibold tracking-wide truncate">Kodo Scent Forum Admin</h1>
+              <span class="verified-tick" title="官方認證">✓</span>
+            </div>
+            <div class="text-[10.5px] truncate" style="color: var(--muted);">
+              香道氣味論壇 · <span id="admin-cloud-status">☁ 雲端連線中</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="admin-refresh-btn" class="px-2.5 py-1 rounded-full text-[11px] border transition-opacity opacity-75 hover:opacity-100" style="background: transparent; border-color: var(--border); color: var(--muted);" title="強制從 Supabase 重新拉取會員、公告與私訊">↻ 刷新</button>
+          <a href="./index.html" class="btn-ghost px-2.5 py-1 text-[11px]">← 前台</a>
+        </div>
+      </div>
+
+      <!-- Compact Single-Row KPI Strip -->
+      <div id="kpi-strip" class="grid grid-cols-4 gap-1.5 px-3.5 pb-2.5"></div>
+    </header>
+
+    <!-- Active Tab Body -->
+    <main id="admin-main" class="flex-1 px-3.5 pt-3.5 pb-4 space-y-3.5"></main>
+  </div>
+
+  <!-- Fixed Bottom 3-Tab Single-Hand Bar -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40">
+    <div class="max-w-md mx-auto glass-nav border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" style="border-color: var(--border);">
+      <div id="admin-bottom-tabs" class="grid grid-cols-3 gap-1.5"></div>
+    </div>
+  </nav>
+
+  <!-- Layer 2 LINE-Style Official Blue-Check ✓ Chat Room Overlay -->
+  <div id="chat-room-root" class="hidden"></div>
+
+  <!-- Two-Step Permanent Ban Confirmation Modal -->
+  <div id="ban-modal-root" class="hidden"></div>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FRONTEND_STATE_KEY = 'sillage_forum_state_v1';
+      const SHARED_ANNOUNCEMENTS_KEY = 'sillage_official_announcements_v1';
+      const SHARED_ADMIN_DMS_KEY = 'sillage_admin_dms_v1';
+      const SHARED_BANNED_KEY = 'sillage_banned_handles_v1';
+      const ADMIN_USERS_KEY = 'sillage_admin_users_v2';
+
+      /* ----------------------------------------------------------------------
+         Official Supabase Client & Admin Cloud Sync (Graceful Fallback)
+         ---------------------------------------------------------------------- */
+      const supabaseClient =
+        window.supabase && window.SILLAGE_CONFIG && window.SILLAGE_CONFIG.SUPABASE_URL
+          ? window.supabase.createClient(
+              window.SILLAGE_CONFIG.SUPABASE_URL,
+              window.SILLAGE_CONFIG.SUPABASE_ANON_KEY
+            )
+          : null;
+
+      let adminCloudStatus = supabaseClient ? 'connecting' : 'offline';
+
+      function genUuid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+          const r = (Math.random() * 16) | 0;
+          return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+        });
+      }
+
+      function updateCloudStatusPill() {
+        const el = document.getElementById('admin-cloud-status');
+        if (!el) return;
+        if (adminCloudStatus === 'online') {
+          el.textContent = '☁ Supabase 已連線';
+          el.style.color = '#6ee7b7';
+        } else if (adminCloudStatus === 'connecting') {
+          el.textContent = '☁ 連線中…';
+          el.style.color = 'var(--muted)';
+        } else {
+          el.textContent = '⚡ 本地快取模式';
+          el.style.color = 'var(--muted)';
+        }
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function nowDateStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function nowHmStr() {
+        const d = new Date();
+        return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      function nowFullStr() {
+        return `${nowDateStr()} ${nowHmStr()}`;
+      }
+
+      function deadline120hStr() {
+        const d = new Date(Date.now() + 120 * 3600 * 1000);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      /* ----------------------------------------------------------------------
+         Seed Announcements & Members (with bidirectional LINE messages + handle_history)
+         ---------------------------------------------------------------------- */
+      const DEFAULT_ANNOUNCEMENTS = [
+        {
+          id: 'ann-1',
+          date: '2027-01-01',
+          tag: '交易安全',
+          author: 'Kodo Scent Forum 官方',
+          title: '二手香買賣防棄單公約正式施行（120 小時舉證機制）',
+          body: '為維護藏家交易信任，所有二手板貼文皆須填寫完整規格與上傳實拍縮圖。強烈推薦面交或貨到付款；若發生棄單並經舉證成立，當事人於 120 小時內未回覆處理者將永久封帳。'
+        },
+        {
+          id: 'ann-2',
+          date: '2026-12-26',
+          tag: '系統公告',
+          author: 'Kodo Scent Forum 官方',
+          title: '「用香日曆」與「SOTD」資料完全隔離說明',
+          body: '您的私人用香日曆與 Open-Meteo 城市氣象偏好僅儲存在本人端私密空間，絕不會出現在公開 SOTD 牆或任何論壇動態。'
+        },
+        {
+          id: 'ann-3',
+          date: '2026-12-18',
+          tag: '質感更新',
+          author: 'Kodo Scent Forum 官方',
+          title: '6 款 Pro 暗房主題開放免費「👁 整頁預覽」實機體驗',
+          body: '冷霧黑曜、暗金琉璃、京都苔寺、銀箔星塵、煙燻雪松、極地冰川現已支援全站 5 分頁即時預覽，歡迎至「我的與設定」體驗。'
+        }
+      ];
+
+      const DEFAULT_MEMBERS = [
+        {
+          id: 'u-102',
+          nickname: '許凱文',
+          handle: '@kevin_cedar99',
+          country: 'TW',
+          plan: 'Free',
+          isOfficial: false,
+          banned: false,
+          banInfo: null,
+          pendingReply: true,
+          dispute: {
+            status: 'pending',
+            caseId: 'SF-2027-0104',
+            item: 'Diptyque Orphéon EDP 75ml（NT$ 4,280）',
+            reporter: '@mubai_scents',
+            summary: '賣家舉證約定景安站面交並保留 3 天後無故失聯棄單，且買家於事發後 24 小時內更換 @ID。',
+            remainingHours: 86
+          },
+          handle_history: [
+            { from: '@kvn_noir', to: '@kevin_cedar99', changedAt: '2026-12-31 22:18', method: '看廣告解鎖（第 3 次）' },
+            { from: '@kevin_scent88', to: '@kvn_noir', changedAt: '2026-12-14 15:42', method: '免費額度（第 2 次）' },
+            { from: '@kevin_tw01', to: '@kevin_scent88', changedAt: '2026-11-05 11:09', method: '免費額度（第 1 次）' }
+          ],
+          messages: [
+            { id: 'm-102-1', from: 'official', time: '昨天 23:05', text: '【Kodo Scent Forum 官方二手棄單舉證通知】系統已立案 #KF-2027-0104，請於 120 小時內回覆說明景安站面交聯繫情形。', read: true },
+            { id: 'm-102-2', from: 'member', time: '09:12', text: '不好意思我前兩天出差忘記看訊息，請問還可以補聯繫賣家嗎？' }
+          ]
+        },
+        {
+          id: 'u-103',
+          nickname: '張子軒',
+          handle: '@xuan_oud_lab',
+          country: 'HK',
+          plan: 'Free',
+          isOfficial: false,
+          banned: false,
+          banInfo: null,
+          pendingReply: true,
+          dispute: {
+            status: 'overdue',
+            caseId: 'SF-2026-1289',
+            item: 'MFK Gentle Fluidity Silver 70ml（NT$ 4,950）',
+            reporter: '@jihuai_hk',
+            summary: '貨到付款未取件退回且已超過 120 小時未回覆官方私訊，符合公約永久封帳條件。',
+            remainingHours: 0
+          },
+          handle_history: [
+            { from: '@zixuan_hk', to: '@xuan_oud_lab', changedAt: '2026-12-25 19:30', method: '免費額度（第 1 次）' }
+          ],
+          messages: [
+            { id: 'm-103-1', from: 'official', time: '12/26 12:00', text: '【Kodo Scent Forum 官方二手棄單舉證通知】案件 #KF-2026-1289 已通知，請於 120 小時內回覆說明貨到付款未取件原因，逾期將依公約永久封鎖帳號。', read: false }
+          ]
+        },
+        {
+          id: 'u-founder',
+          nickname: 'Kodo 創辦人',
+          handle: '@kodo_forum',
+          country: 'TW',
+          plan: 'Pro',
+          isOfficial: true,
+          banned: false,
+          banInfo: null,
+          pendingReply: false,
+          dispute: {
+            status: 'clean',
+            caseId: null,
+            summary: '官方創辦測試帳號（發送給此帳號的藍勾私訊會即時同步到前台 ✉️ 私人訊息）',
+            remainingHours: null
+          },
+          handle_history: [
+            { from: '@kodo_forum', to: '@kodo_forum', changedAt: '2026-10-01 09:00', method: '系統創辦帳號（保留字鎖定）' }
+          ],
+          messages: [
+            { id: 'm-f-1', from: 'official', time: '10:00', text: '歡迎使用 Kodo Scent Forum（香道氣味論壇）手機版官方藍勾 ✓ 聊天室！在此發送給 @kodo_forum 的訊息會同步至前台 ✉️ 訊息列表。', read: true }
+          ]
+        },
+        {
+          id: 'u-104',
+          nickname: '林硯青',
+          handle: '@yanqing_noir',
+          country: 'TW',
+          plan: 'Pro',
+          isOfficial: false,
+          banned: false,
+          banInfo: null,
+          pendingReply: true,
+          dispute: {
+            status: 'clean',
+            caseId: null,
+            summary: '優良交易紀錄（完成 8 筆二手香交易，0 棄單）',
+            remainingHours: null
+          },
+          handle_history: [
+            { from: '@yanqing_tea', to: '@yanqing_noir', changedAt: '2026-11-19 20:15', method: '免費額度（第 1 次）' }
+          ],
+          messages: [
+            { id: 'm-104-1', from: 'member', time: '昨天 18:40', text: '官方您好，想請問下個月會再新增小眾沙龍品牌的批號年份解碼嗎？' }
+          ]
+        },
+        {
+          id: 'u-105',
+          nickname: '陳暮白',
+          handle: '@mubai_scents',
+          country: 'TW',
+          plan: 'Lite',
+          isOfficial: false,
+          banned: false,
+          banInfo: null,
+          pendingReply: false,
+          dispute: {
+            status: 'clean',
+            caseId: null,
+            summary: '無異常紀錄（目前為案件 #SF-2027-0104 舉證賣家）',
+            remainingHours: null
+          },
+          handle_history: [],
+          messages: [
+            { id: 'm-105-1', from: 'member', time: '12/31 22:40', text: '您好，已提交買家失聯棄單截圖，麻煩官方協助立案通知。' },
+            { id: 'm-105-2', from: 'official', time: '12/31 23:08', text: '已為您立案 #SF-2027-0104 並通知對方於 120 小時內回覆，後續進度我們將主動回報給您。', read: true }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         Shared Storage Sync Helpers
+         ---------------------------------------------------------------------- */
+      function sanitizeLegacyBrandText(str) {
+        if (typeof str !== 'string') return str;
+        return str
+          .replace(/Sillage Forum 官方團隊/g, 'Kodo Scent Forum 官方')
+          .replace(/Sillage Forum 官方/g, 'Kodo Scent Forum 官方')
+          .replace(/Sillage Forum/g, 'Kodo Scent Forum')
+          .replace(/Sillage 創辦人/g, 'Kodo 創辦人')
+          .replace(/@sillage_official/gi, '@kodo_forum')
+          .replace(/@sillage_forum/gi, '@kodo_forum');
+      }
+
+      function loadAnnouncements() {
+        let list = [...DEFAULT_ANNOUNCEMENTS];
+        try {
+          const raw = localStorage.getItem(SHARED_ANNOUNCEMENTS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) list = parsed;
+          }
+        } catch (_e) {}
+        return list.map((a) => ({
+          ...a,
+          author: sanitizeLegacyBrandText(a.author || 'Kodo Scent Forum 官方'),
+          title: sanitizeLegacyBrandText(a.title || ''),
+          body: sanitizeLegacyBrandText(a.body || '')
+        }));
+      }
+
+      function saveAnnouncements(list) {
+        localStorage.setItem(SHARED_ANNOUNCEMENTS_KEY, JSON.stringify(list));
+      }
+
+      function loadMembers() {
+        let list;
+        try {
+          const raw = localStorage.getItem(ADMIN_USERS_KEY);
+          list = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+        } catch (_e) {
+          list = JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
+        }
+
+        // Migrate cached brand text & founder entry seamlessly to Kodo Scent Forum (@kodo_forum)
+        list.forEach((m) => {
+          if (m.handle === '@sillage_forum') m.handle = '@kodo_forum';
+          if (m.nickname === 'Sillage 創辦人') m.nickname = 'Kodo 創辦人';
+          if (m.dispute && m.dispute.summary) m.dispute.summary = sanitizeLegacyBrandText(m.dispute.summary);
+          (m.handle_history || []).forEach((h) => {
+            if (h.from === '@sillage_forum') h.from = '@kodo_forum';
+            if (h.to === '@sillage_forum') h.to = '@kodo_forum';
+          });
+          (m.messages || []).forEach((msg) => {
+            if (msg.text) msg.text = sanitizeLegacyBrandText(msg.text);
+          });
+        });
+
+        // Pull live foreground user profile & handle_history if updated in index.html
+        try {
+          const frontRaw = localStorage.getItem(FRONTEND_STATE_KEY);
+          if (frontRaw) {
+            const front = JSON.parse(frontRaw);
+            if (front && front.profile) {
+              const founder = list.find((m) => m.id === 'u-founder');
+              if (founder) {
+                founder.nickname = front.profile.nickname || founder.nickname;
+                founder.handle = front.profile.handle || founder.handle;
+                if (Array.isArray(front.profile.handle_history) && front.profile.handle_history.length) {
+                  const base = founder.handle_history.filter((h) => h.method && h.method.includes('系統創辦'));
+                  founder.handle_history = [...front.profile.handle_history, ...base];
+                }
+              }
+            }
+          }
+        } catch (_e) {}
+        return list;
+      }
+
+      function saveMembers(list) {
+        localStorage.setItem(ADMIN_USERS_KEY, JSON.stringify(list));
+        const bannedHandles = list.filter((m) => m.banned).map((m) => m.handle);
+        localStorage.setItem(SHARED_BANNED_KEY, JSON.stringify(bannedHandles));
+      }
+
+      function pushSharedOfficialDm(handle, msgObj) {
+        try {
+          const map = JSON.parse(localStorage.getItem(SHARED_ADMIN_DMS_KEY) || '{}');
+          const key = handle.toLowerCase();
+          if (!Array.isArray(map[key])) map[key] = [];
+          map[key].push({ id: msgObj.id, time: msgObj.time, text: msgObj.text });
+          localStorage.setItem(SHARED_ADMIN_DMS_KEY, JSON.stringify(map));
+        } catch (_e) {}
+      }
+
+      const adminCloudSync = {
+        async hydrateAll(silent) {
+          if (!supabaseClient) {
+            adminCloudStatus = 'offline';
+            updateCloudStatusPill();
+            return;
+          }
+          try {
+            const [profRes, msgRes, annRes] = await Promise.allSettled([
+              supabaseClient.from('profiles').select('*').order('updated_at', { ascending: false }).limit(200),
+              supabaseClient.from('messages').select('*').order('created_at', { ascending: true }).limit(300),
+              supabaseClient.from('announcements').select('*').order('created_at', { ascending: false }).limit(40)
+            ]);
+
+            let anyOk = false;
+
+            // 1) Profiles
+            if (profRes.status === 'fulfilled' && !profRes.value.error) {
+              anyOk = true;
+              const rows = profRes.value.data || [];
+              rows.forEach((pr) => {
+                if (!pr.handle) return;
+                const existing = members.find((m) => m.handle.toLowerCase() === pr.handle.toLowerCase());
+                if (existing) {
+                  existing.nickname = pr.nickname || existing.nickname;
+                  if (pr.plan) existing.plan = pr.plan.charAt(0).toUpperCase() + pr.plan.slice(1);
+                  if (Array.isArray(pr.handle_history) && pr.handle_history.length) {
+                    existing.handle_history = pr.handle_history;
+                  }
+                  if (typeof pr.is_banned === 'boolean') {
+                    existing.banned = pr.is_banned;
+                    if (pr.is_banned) {
+                      existing.dispute.status = 'banned';
+                      existing.banInfo = {
+                        reason: pr.ban_reason || '違反社群公約（雲端同步）',
+                        bannedAt: pr.banned_at ? String(pr.banned_at).slice(0, 16).replace('T', ' ') : nowFullStr()
+                      };
+                    }
+                  }
+                } else {
+                  members.push({
+                    id: String(pr.id || genUuid()),
+                    nickname: pr.nickname || pr.handle,
+                    handle: pr.handle,
+                    country: pr.country || 'TW',
+                    plan: pr.plan ? pr.plan.charAt(0).toUpperCase() + pr.plan.slice(1) : 'Free',
+                    isOfficial: pr.handle.toLowerCase() === '@kodo_forum',
+                    banned: Boolean(pr.is_banned),
+                    banInfo: pr.is_banned
+                      ? { reason: pr.ban_reason || '永久封鎖', bannedAt: pr.banned_at || nowFullStr() }
+                      : null,
+                    pendingReply: false,
+                    dispute: {
+                      status: pr.is_banned ? 'banned' : (pr.dispute_status || 'clean'),
+                      caseId: pr.dispute_case_id || null,
+                      summary: pr.dispute_summary || '來自 Supabase 雲端會員檔案',
+                      remainingHours: typeof pr.dispute_remaining_hours === 'number' ? pr.dispute_remaining_hours : null
+                    },
+                    handle_history: Array.isArray(pr.handle_history) ? pr.handle_history : [],
+                    messages: []
+                  });
+                }
+              });
+            }
+
+            // 2) Messages (LINE Official <-> Member)
+            if (msgRes.status === 'fulfilled' && !msgRes.value.error) {
+              anyOk = true;
+              const mRows = msgRes.value.data || [];
+              mRows.forEach((row) => {
+                const isOfficial = Boolean(
+                  row.is_official ||
+                  (row.sender_handle || '').toLowerCase() === '@kodo_forum' ||
+                  (row.sender_handle || '').toLowerCase() === '@sillage_official'
+                );
+                const targetHandle = isOfficial ? (row.receiver_handle || '') : (row.sender_handle || '');
+                if (!targetHandle) return;
+                let mem = members.find((m) => m.handle.toLowerCase() === targetHandle.toLowerCase());
+                if (!mem) {
+                  mem = {
+                    id: 'u-' + targetHandle.replace(/[^a-z0-9]/gi, ''),
+                    nickname: row.sender_name || targetHandle,
+                    handle: targetHandle,
+                    country: 'TW',
+                    plan: 'Free',
+                    isOfficial: false,
+                    banned: false,
+                    banInfo: null,
+                    pendingReply: !isOfficial,
+                    dispute: { status: 'clean', caseId: null, summary: '雲端私訊會員', remainingHours: null },
+                    handle_history: [],
+                    messages: []
+                  };
+                  members.unshift(mem);
+                }
+                if (!mem.messages.some((ex) => String(ex.id) === String(row.id))) {
+                  const dt = row.created_at ? new Date(row.created_at) : new Date();
+                  mem.messages.push({
+                    id: String(row.id),
+                    from: isOfficial ? 'official' : 'member',
+                    time: `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`,
+                    text: row.content || row.text || '',
+                    read: true
+                  });
+                  if (!isOfficial) mem.pendingReply = true;
+                }
+              });
+            }
+
+            // 3) Announcements
+            if (annRes.status === 'fulfilled' && !annRes.value.error) {
+              anyOk = true;
+              const aRows = annRes.value.data || [];
+              if (aRows.length > 0) {
+                announcements = aRows.map((a) => ({
+                  id: String(a.id),
+                  date: a.date || (a.created_at ? String(a.created_at).slice(0, 10) : nowDateStr()),
+                  tag: a.tag || '系統公告',
+                  author: a.author || 'Kodo Scent Forum 官方',
+                  title: a.title || '',
+                  body: a.body || a.content || ''
+                }));
+                saveAnnouncements(announcements);
+              }
+            }
+
+            adminCloudStatus = anyOk ? 'online' : 'fallback';
+            saveMembers(members);
+            updateCloudStatusPill();
+            renderAll();
+            if (activeChatMemberId) renderChatRoomOverlay();
+            if (!silent && anyOk) showToast('☁ 已從 Supabase 同步最新會員、私訊與公告');
+          } catch (_e) {
+            adminCloudStatus = 'fallback';
+            updateCloudStatusPill();
+          }
+        },
+
+        async sendOfficialMessage(member, msgObj) {
+          if (!supabaseClient) return;
+          try {
+            await supabaseClient.from('messages').insert({
+              id: msgObj.id,
+              sender_handle: '@kodo_forum',
+              sender_name: 'Kodo Scent Forum 官方',
+              receiver_handle: member.handle,
+              content: msgObj.text,
+              is_official: true,
+              created_at: new Date().toISOString()
+            });
+          } catch (_e) {}
+        },
+
+        async syncMemberProfile(member) {
+          if (!supabaseClient) return;
+          try {
+            await supabaseClient.from('profiles').upsert(
+              {
+                handle: member.handle,
+                nickname: member.nickname,
+                plan: (member.plan || 'free').toLowerCase(),
+                handle_history: member.handle_history || [],
+                is_banned: Boolean(member.banned),
+                ban_reason: member.banInfo ? member.banInfo.reason : null,
+                banned_at: member.banInfo ? new Date().toISOString() : null,
+                dispute_status: member.dispute.status || 'clean',
+                updated_at: new Date().toISOString()
+              },
+              { onConflict: 'handle' }
+            );
+          } catch (_e) {}
+        },
+
+        async insertAnnouncement(ann) {
+          if (!supabaseClient) return;
+          try {
+            await supabaseClient.from('announcements').insert({
+              id: ann.id,
+              tag: ann.tag,
+              author: ann.author,
+              title: ann.title,
+              body: ann.body,
+              date: ann.date,
+              created_at: new Date().toISOString()
+            });
+          } catch (_e) {}
+        },
+
+        async deleteAnnouncement(id) {
+          if (!supabaseClient) return;
+          try {
+            await supabaseClient.from('announcements').delete().eq('id', id);
+          } catch (_e) {}
+        },
+
+        realtimeChannel: null,
+        subscribeRealtime() {
+          if (!supabaseClient || this.realtimeChannel) return;
+          try {
+            this.realtimeChannel = supabaseClient
+              .channel('kodo-admin-realtime')
+              .on(
+                'postgres_changes',
+                { event: 'INSERT', schema: 'public', table: 'messages' },
+                (payload) => {
+                  const row = payload && payload.new;
+                  if (!row) return;
+                  const isOfficial = Boolean(
+                    row.is_official ||
+                    (row.sender_handle || '').toLowerCase() === '@kodo_forum' ||
+                    (row.sender_handle || '').toLowerCase() === '@sillage_official'
+                  );
+                  const targetHandle = isOfficial ? (row.receiver_handle || '') : (row.sender_handle || '');
+                  if (!targetHandle) return;
+
+                  let mem = members.find((m) => m.handle.toLowerCase() === targetHandle.toLowerCase());
+                  if (!mem) {
+                    mem = {
+                      id: 'u-' + targetHandle.replace(/[^a-z0-9]/gi, ''),
+                      nickname: row.sender_name || targetHandle,
+                      handle: targetHandle,
+                      country: 'TW',
+                      plan: 'Free',
+                      isOfficial: targetHandle.toLowerCase() === '@kodo_forum',
+                      banned: false,
+                      banInfo: null,
+                      pendingReply: !isOfficial,
+                      dispute: { status: 'clean', caseId: null, summary: '即時雲端私訊會員', remainingHours: null },
+                      handle_history: [],
+                      messages: []
+                    };
+                    members.unshift(mem);
+                  }
+                  if (mem.messages.some((ex) => String(ex.id) === String(row.id))) return;
+
+                  const dt = row.created_at ? new Date(row.created_at) : new Date();
+                  const txt = row.content || row.text || '';
+                  mem.messages.push({
+                    id: String(row.id),
+                    from: isOfficial ? 'official' : 'member',
+                    time: `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`,
+                    text: txt,
+                    read: true
+                  });
+                  if (!isOfficial) {
+                    mem.pendingReply = true;
+                    showToast(`✉️ ${mem.nickname}（${mem.handle}）傳來新私訊`);
+                  }
+                  saveMembers(members);
+                  renderAll();
+                  if (activeChatMemberId === mem.id) renderChatRoomOverlay();
+                }
+              )
+              .on(
+                'postgres_changes',
+                { event: 'INSERT', schema: 'public', table: 'announcements' },
+                (payload) => {
+                  const a = payload && payload.new;
+                  if (!a) return;
+                  if (announcements.some((ex) => String(ex.id) === String(a.id))) return;
+                  announcements.unshift({
+                    id: String(a.id),
+                    date: a.date || (a.created_at ? String(a.created_at).slice(0, 10) : nowDateStr()),
+                    tag: a.tag || '系統公告',
+                    author: a.author || 'Kodo Scent Forum 官方',
+                    title: a.title || '',
+                    body: a.body || a.content || ''
+                  });
+                  saveAnnouncements(announcements);
+                  renderAll();
+                }
+              )
+              .subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                  adminCloudStatus = 'online';
+                  updateCloudStatusPill();
+                }
+              });
+          } catch (_e) {}
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         UI State
+         ---------------------------------------------------------------------- */
+      let announcements = loadAnnouncements();
+      let members = loadMembers();
+      let activeTab = 'dm'; // 'dm' | 'members' | 'announce'
+      let dmSearch = '';
+      let activeChatMemberId = null; // null = Layer 1 list, memberId = Layer 2 chat room
+      let memberSearch = '';
+      let memberFilter = 'all'; // 'all' | 'overdue' | 'pending' | 'banned'
+      let expandedMemberId = 'u-103';
+      let annTag = '交易安全';
+      let banModalState = null;
+
+      function getCountryFlag(code) {
+        const hit = (window.COUNTRIES_52 || []).find((c) => c.code === code);
+        return hit ? hit.flag : '🌐';
+      }
+
+      function getStatusPill(m) {
+        if (m.banned) return `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/20 text-rose-300 border border-rose-500/35">已永久封鎖</span>`;
+        if (m.dispute.status === 'overdue') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">逾 120h 未回覆</span>`;
+        if (m.dispute.status === 'pending') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">倒數 ${m.dispute.remainingHours}h</span>`;
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] border" style="background: var(--surface-2); border-color: var(--border); color: var(--muted);">正常</span>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Header KPI Strip & Fixed Bottom 3-Tab Navigation
+         ---------------------------------------------------------------------- */
+      function renderChrome() {
+        const pendingReplies = members.filter((m) => m.pendingReply && !m.banned).length;
+        const overdueCount = members.filter((m) => !m.banned && (m.dispute.status === 'overdue' || m.dispute.status === 'pending')).length;
+        const bannedCount = members.filter((m) => m.banned).length;
+
+        const kpis = [
+          { label: '待回覆', val: pendingReplies, highlight: pendingReplies > 0 ? '#38bdf8' : 'var(--text)' },
+          { label: '棄單舉證', val: overdueCount, highlight: overdueCount > 0 ? '#fbbf24' : 'var(--text)' },
+          { label: '已封鎖', val: bannedCount, highlight: bannedCount > 0 ? '#fb7185' : 'var(--text)' },
+          { label: '全站公告', val: announcements.length, highlight: 'var(--text)' }
+        ];
+        document.getElementById('kpi-strip').innerHTML = kpis
+          .map(
+            (k) => `<div class="rounded-xl px-2 py-1.5 text-center border" style="background: var(--surface); border-color: var(--border);">
+              <div class="text-[9.5px]" style="color: var(--muted);">${esc(k.label)}</div>
+              <div class="text-sm font-semibold leading-tight mt-0.5" style="color: ${k.highlight};">${k.val}</div>
+            </div>`
+          )
+          .join('');
+
+        const tabs = [
+          { id: 'dm', icon: '✉️', label: '官方私訊', badge: pendingReplies },
+          { id: 'members', icon: '⚖️', label: '會員與棄單', badge: overdueCount },
+          { id: 'announce', icon: '📢', label: '發布公告', badge: 0 }
+        ];
+
+        document.getElementById('admin-bottom-tabs').innerHTML = tabs
+          .map((tb) => {
+            const active = activeTab === tb.id;
+            return `<button type="button" data-admin-tab="${tb.id}" class="relative flex flex-col items-center justify-center py-2 rounded-xl transition-all" style="background: ${active ? 'var(--accent-soft)' : 'transparent'}; color: ${active ? 'var(--text)' : 'var(--muted)'};">
+              <span class="text-base leading-none mb-1">${tb.icon}</span>
+              <span class="text-[11px] font-medium">${esc(tb.label)}</span>
+              ${tb.badge > 0 ? `<span class="absolute top-1.5 right-5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[9.5px] font-semibold inline-flex items-center justify-center">${tb.badge}</span>` : ''}
+            </button>`;
+          })
+          .join('');
+
+        document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.getAttribute('data-admin-tab');
+            activeChatMemberId = null;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         Tab 1: 【官方私訊】 Layer 1 (LINE-Style Member Conversation List)
+         ---------------------------------------------------------------------- */
+      function renderDmListTab() {
+        const q = dmSearch.trim().toLowerCase();
+        const list = members.filter((m) => {
+          if (!q) return true;
+          const histStr = (m.handle_history || []).map((h) => `${h.from} ${h.to}`).join(' ');
+          const lastTxt = m.messages.length ? m.messages[m.messages.length - 1].text : '';
+          return `${m.nickname} ${m.handle} ${histStr} ${lastTxt}`.toLowerCase().includes(q);
+        });
+
+        return `
+        <div class="space-y-3">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+            <input id="dm-member-search" type="search" value="${esc(dmSearch)}" placeholder="搜尋會員暱稱、目前 @ID 或歷史 @ID…" class="input-darkroom w-full pl-9 pr-3 py-2.5 text-xs rounded-full" />
+          </div>
+
+          <div class="card-darkroom overflow-hidden divide-y" style="border-color: var(--border);">
+            ${
+              list.length
+                ? list
+                    .map((m) => {
+                      const lastMsg = m.messages.length ? m.messages[m.messages.length - 1] : null;
+                      return `<button type="button" data-open-chat="${m.id}" class="w-full text-left px-3.5 py-3.5 flex items-center gap-3 transition-colors hover:bg-white/[0.03]" style="border-color: var(--border);">
+                        <div class="relative shrink-0">
+                          <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-semibold border" style="background: var(--surface-2); border-color: ${m.banned ? 'rgba(244,63,94,0.45)' : 'var(--border-strong)'};">${esc(m.nickname.slice(0, 1))}</div>
+                          ${m.pendingReply && !m.banned ? `<span class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-rose-500 border-2" style="border-color: var(--surface);"></span>` : ''}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                              <span class="text-[13.5px] font-semibold truncate">${esc(m.nickname)}</span>
+                              ${m.isOfficial ? `<span class="verified-tick">✓</span>` : ''}
+                              <span class="text-[11px] font-mono truncate" style="color: var(--muted);">${esc(m.handle)}</span>
+                            </div>
+                            <span class="text-[10px] shrink-0" style="color: var(--muted);">${esc(lastMsg ? lastMsg.time : '')}</span>
+                          </div>
+                          <div class="flex items-center justify-between gap-2 mt-1">
+                            <p class="text-xs truncate" style="color: var(--muted);">${esc(lastMsg ? lastMsg.text : '點擊開啟官方藍勾 ✓ 一對一對話')}</p>
+                            ${
+                              m.banned
+                                ? `<span class="px-1.5 py-0.5 rounded text-[9.5px] bg-rose-500/20 text-rose-300 shrink-0">已封鎖</span>`
+                                : m.pendingReply
+                                ? `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-semibold bg-rose-500 text-white shrink-0">待回覆</span>`
+                                : ''
+                            }
+                          </div>
+                        </div>
+                      </button>`;
+                    })
+                    .join('')
+                : `<div class="p-8 text-center text-xs" style="color: var(--muted);">找不到符合條件的會員或歷史 @ID</div>`
+            }
+          </div>
+        </div>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Tab 1 Layer 2: LINE-Style Official Blue-Check ✓ Chat Room
+         ---------------------------------------------------------------------- */
+      function renderChatRoomOverlay() {
+        const root = document.getElementById('chat-room-root');
+        if (!activeChatMemberId) {
+          root.classList.add('hidden');
+          root.innerHTML = '';
+          return;
+        }
+        const m = members.find((x) => x.id === activeChatMemberId);
+        if (!m) {
+          activeChatMemberId = null;
+          root.classList.add('hidden');
+          return;
+        }
+
+        root.innerHTML = `
+        <div class="chat-overlay">
+          <div class="chat-room-shell">
+            <!-- Fixed Top Header -->
+            <div class="shrink-0 px-3 py-3 border-b flex items-center justify-between gap-2 glass-nav" style="border-color: var(--border);">
+              <div class="flex items-center gap-2 min-w-0">
+                <button type="button" id="chat-back-btn" class="px-2.5 py-1.5 rounded-full text-xs font-medium border shrink-0" style="background: var(--surface-2); border-color: var(--border);">← 返回列表</button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[13.5px] font-semibold truncate">${esc(m.nickname)}</span>
+                    ${m.banned ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">封鎖</span>` : ''}
+                  </div>
+                  <div class="text-[10.5px] font-mono truncate" style="color: var(--muted);">${esc(m.handle)}</div>
+                </div>
+              </div>
+              <button type="button" id="chat-inspect-audit-btn" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium border shrink-0" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">查看改名軌跡 / 封鎖</button>
+            </div>
+
+            <!-- Scrollable Left/Right Bubbles -->
+            <div id="admin-chat-scroll" class="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5">
+              ${
+                m.messages.length
+                  ? m.messages
+                      .map((msg) => {
+                        if (msg.from === 'official') {
+                          return `<div class="flex items-end justify-end gap-1.5">
+                            <div class="text-[10px] text-right leading-tight shrink-0 pb-0.5" style="color: var(--muted);">
+                              <div>${msg.read ? '已讀' : '已送出'}</div>
+                              <div>${esc(msg.time)}</div>
+                            </div>
+                            <div class="max-w-[78%] space-y-1">
+                              <div class="flex items-center justify-end gap-1 text-[10px] font-medium text-sky-300">
+                                <span>Kodo Scent Forum 官方</span>
+                                <span class="verified-tick" style="width:13px;height:13px;font-size:8px;">✓</span>
+                              </div>
+                              <div class="px-3.5 py-2.5 rounded-2xl rounded-br-sm text-[13px] leading-relaxed whitespace-pre-line" style="background: var(--accent); color: var(--accent-ink);">
+                                ${esc(msg.text)}
+                              </div>
+                            </div>
+                          </div>`;
+                        }
+                        return `<div class="flex items-end justify-start gap-2">
+                          <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold border shrink-0 self-start" style="background: var(--surface-2); border-color: var(--border-strong);">${esc(m.nickname.slice(0, 1))}</div>
+                          <div class="flex items-end gap-1.5 max-w-[78%]">
+                            <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm text-[13px] leading-relaxed whitespace-pre-line border" style="background: var(--surface-2); border-color: var(--border); color: var(--text);">
+                              ${esc(msg.text)}
+                            </div>
+                            <span class="text-[10px] shrink-0 pb-0.5" style="color: var(--muted);">${esc(msg.time)}</span>
+                          </div>
+                        </div>`;
+                      })
+                      .join('')
+                  : `<div class="py-10 text-center text-xs" style="color: var(--muted);">尚無對話紀錄，可直接以 Kodo Scent Forum 官方 ✓ 身分發送第一則私訊。</div>`
+              }
+            </div>
+
+            <!-- Quick 120h Abandonment Warning Capsule + Fixed Bottom Composer -->
+            <div class="shrink-0 border-t glass-nav px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2" style="border-color: var(--border);">
+              <div class="flex items-center overflow-x-auto no-scrollbar">
+                <button type="button" id="chat-quick-120h-btn" class="px-3 py-1.5 rounded-full text-[11px] font-medium border shrink-0" style="background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.4); color: #fcd34d;">
+                  ⚠️ 一鍵帶入 120 小時棄單舉證通知
+                </button>
+              </div>
+              <form id="chat-send-form" class="flex items-end gap-2">
+                <textarea id="chat-send-input" rows="1" required placeholder="以 Kodo Scent Forum 官方 ✓ 回覆…" class="input-darkroom flex-1 px-3.5 py-2.5 text-xs resize-none max-h-28"></textarea>
+                <button type="submit" class="btn-primary px-4 py-2.5 text-xs font-semibold shrink-0">送出</button>
+              </form>
+            </div>
+          </div>
+        </div>`;
+
+        root.classList.remove('hidden');
+
+        const scrollEl = document.getElementById('admin-chat-scroll');
+        if (scrollEl) scrollEl.scrollTop = scrollEl.scrollHeight;
+
+        document.getElementById('chat-back-btn').addEventListener('click', () => {
+          activeChatMemberId = null;
+          renderChatRoomOverlay();
+          renderAll();
+        });
+
+        document.getElementById('chat-inspect-audit-btn').addEventListener('click', () => {
+          expandedMemberId = m.id;
+          activeChatMemberId = null;
+          activeTab = 'members';
+          renderChatRoomOverlay();
+          renderAll();
+          showToast(`已切換至 ${m.handle} 的改名軌跡與封鎖審核頁`);
+        });
+
+        const inputEl = document.getElementById('chat-send-input');
+        document.getElementById('chat-quick-120h-btn').addEventListener('click', () => {
+          const caseId = m.dispute.caseId || `SF-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+          const dl = deadline120hStr();
+          inputEl.value =
+            `【Kodo Scent Forum 官方二手棄單舉證通知】\n` +
+            `您好 ${m.nickname}（${m.handle}），系統已立案您的二手香棄單舉證案件（案號 #${caseId}）。\n` +
+            `請於本通知發送起 120 小時內（期限：${dl}）回覆說明並提供交易聯繫紀錄；逾期未回覆將依公約永久封鎖帳號。`;
+          inputEl.rows = 4;
+          inputEl.focus();
+          showToast('已帶入 120 小時棄單舉證倒數警告文案');
+        });
+
+        document.getElementById('chat-send-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const txt = inputEl.value.trim();
+          if (!txt) return;
+          const msgObj = {
+            id: genUuid(),
+            from: 'official',
+            time: nowHmStr(),
+            text: txt,
+            read: true
+          };
+          m.messages.push(msgObj);
+          m.pendingReply = false;
+          if (txt.includes('120 小時') && m.dispute.status === 'clean') {
+            m.dispute.status = 'pending';
+            m.dispute.caseId = m.dispute.caseId || `SF-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+            m.dispute.remainingHours = 120;
+            m.dispute.summary = '已透過官方藍勾私訊發出 120 小時棄單舉證回覆警告。';
+          }
+          saveMembers(members);
+          pushSharedOfficialDm(m.handle, msgObj);
+          adminCloudSync.sendOfficialMessage(m, msgObj);
+          adminCloudSync.syncMemberProfile(m);
+          renderChrome();
+          renderChatRoomOverlay();
+          showToast(`已以「Kodo Scent Forum 官方 ✓」發送給 ${m.handle}`);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         Tab 2: 【會員與棄單】 Single-Column Expandable Cards + handle_history + 2-Step Ban
+         ---------------------------------------------------------------------- */
+      function renderMembersTab() {
+        const filters = [
+          { id: 'all', label: '全部會員' },
+          { id: 'overdue', label: '逾 120h 未回覆' },
+          { id: 'pending', label: '舉證進行中' },
+          { id: 'banned', label: '已永久封鎖' }
+        ];
+
+        const q = memberSearch.trim().toLowerCase();
+        const list = members.filter((m) => {
+          if (memberFilter === 'overdue' && (m.banned || m.dispute.status !== 'overdue')) return false;
+          if (memberFilter === 'pending' && (m.banned || m.dispute.status !== 'pending')) return false;
+          if (memberFilter === 'banned' && !m.banned) return false;
+          if (q) {
+            const histStr = (m.handle_history || []).map((h) => `${h.from} ${h.to}`).join(' ');
+            return `${m.nickname} ${m.handle} ${histStr} ${m.dispute.caseId || ''}`.toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        return `
+        <div class="space-y-3">
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+            <input id="audit-member-search" type="search" value="${esc(memberSearch)}" placeholder="搜尋會員、案號或歷史 @ID 軌跡…" class="input-darkroom w-full pl-9 pr-3 py-2.5 text-xs rounded-full" />
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${filters
+              .map((f) => {
+                const active = memberFilter === f.id;
+                return `<button type="button" data-audit-filter="${f.id}" class="px-3 py-1.5 rounded-full text-xs border shrink-0 transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">${esc(f.label)}</button>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="space-y-2.5">
+            ${
+              list.length
+                ? list
+                    .map((m) => {
+                      const isOpen = expandedMemberId === m.id;
+                      const hist = m.handle_history || [];
+                      return `<article class="card-darkroom overflow-hidden">
+                        <button type="button" data-expand-member="${m.id}" class="w-full text-left p-3.5 flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-semibold border shrink-0" style="background: var(--surface-2); border-color: var(--border-strong);">${esc(m.nickname.slice(0, 1))}</div>
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-1.5">
+                                <span class="text-[13.5px] font-semibold truncate">${esc(m.nickname)}</span>
+                                ${m.isOfficial ? `<span class="verified-tick">✓</span>` : ''}
+                              </div>
+                              <div class="text-[11px] font-mono truncate" style="color: var(--muted);">${esc(m.handle)} · ${getCountryFlag(m.country)} · 改名 ${hist.length} 次</div>
+                            </div>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            ${getStatusPill(m)}
+                            <span class="text-xs" style="color: var(--muted);">${isOpen ? '▴' : '▾'}</span>
+                          </div>
+                        </button>
+
+                        ${
+                          isOpen
+                            ? `<div class="px-3.5 pb-4 pt-2 border-t space-y-3" style="border-color: var(--border);">
+                                <!-- Dispute Evidence Block -->
+                                <div class="card-subtle p-3 space-y-1.5 text-xs">
+                                  <div class="flex items-center justify-between">
+                                    <span class="font-semibold">⚖️ 棄單舉證狀態</span>
+                                    ${m.dispute.caseId ? `<span class="font-mono text-[10.5px] text-amber-300">#${esc(m.dispute.caseId)}</span>` : ''}
+                                  </div>
+                                  ${m.dispute.item ? `<div style="color: var(--text-soft);">品項：${esc(m.dispute.item)}</div>` : ''}
+                                  <p class="leading-relaxed" style="color: var(--muted);">${esc(m.dispute.summary)}</p>
+                                  ${
+                                    m.banned && m.banInfo
+                                      ? `<div class="p-2 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-200 text-[11px]">已永久封鎖（${esc(m.banInfo.bannedAt)}）· ${esc(m.banInfo.reason)}</div>`
+                                      : ''
+                                  }
+                                </div>
+
+                                <!-- handle_history Trajectory -->
+                                <div class="card-subtle p-3 space-y-2">
+                                  <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold">◷ 歷史 @ID 改名軌跡 (handle_history)</span>
+                                    <span class="font-mono text-[10.5px]" style="color: var(--muted);">${hist.length} 筆</span>
+                                  </div>
+                                  ${
+                                    hist.length
+                                      ? `<div class="space-y-1.5">
+                                          ${hist
+                                            .map(
+                                              (h) => `<div class="p-2 rounded-lg border text-[11.5px]" style="background: var(--surface); border-color: var(--border);">
+                                                <div class="font-mono">
+                                                  <span style="color: var(--muted);">${esc(h.from)}</span>
+                                                  <span class="mx-1">→</span>
+                                                  <span class="font-semibold">${esc(h.to)}</span>
+                                                </div>
+                                                <div class="flex items-center justify-between text-[10px] mt-0.5" style="color: var(--muted);">
+                                                  <span>${esc(h.method || '改名紀錄')}</span>
+                                                  <span class="font-mono">${esc(h.changedAt)}</span>
+                                                </div>
+                                              </div>`
+                                            )
+                                            .join('')}
+                                        </div>`
+                                      : `<div class="text-[11px]" style="color: var(--muted);">無改名紀錄（handle_history 為空）</div>`
+                                  }
+                                </div>
+
+                                <!-- Quick Actions: Official Chat + Two-Step Permanent Ban -->
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                  <button type="button" data-jump-chat="${m.id}" class="btn-ghost py-2.5 text-xs font-medium">✉️ 開啟藍勾私訊</button>
+                                  ${
+                                    m.isOfficial
+                                      ? `<button type="button" disabled class="py-2.5 rounded-full text-xs border opacity-50" style="border-color: var(--border); color: var(--muted);">系統保留帳號</button>`
+                                      : m.banned
+                                      ? `<button type="button" data-unban-id="${m.id}" class="btn-ghost py-2.5 text-xs">解除封鎖（還原）</button>`
+                                      : `<button type="button" data-open-ban="${m.id}" class="py-2.5 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40">永久封鎖帳號</button>`
+                                  }
+                                </div>
+                              </div>`
+                            : ''
+                        }
+                      </article>`;
+                    })
+                    .join('')
+                : `<div class="card-darkroom p-8 text-center text-xs" style="color: var(--muted);">目前篩選條件下無符合會員</div>`
+            }
+          </div>
+        </div>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Tab 3: 【發布公告】 Single-Hand Mobile Publisher (Signed Kodo Scent Forum 官方 ✓)
+         ---------------------------------------------------------------------- */
+      function renderAnnounceTab() {
+        const tags = ['交易安全', '系統公告', '社群規範', '質感更新'];
+        return `
+        <section class="card-darkroom p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border);">
+            <h2 class="font-editorial text-lg font-semibold">發布全站官方公告</h2>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10.5px] bg-sky-500/15 text-sky-300">
+              <span>Kodo Scent Forum 官方</span>
+              <span class="verified-tick">✓</span>
+            </span>
+          </div>
+
+          <form id="mobile-ann-form" class="space-y-3">
+            <div>
+              <div class="text-xs mb-1.5" style="color: var(--muted);">選擇公告分類</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${tags
+                  .map((tg) => {
+                    const active = annTag === tg;
+                    return `<button type="button" data-pick-anntag="${tg}" class="py-2 rounded-xl text-xs font-medium border transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface-2)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">${esc(tg)}</button>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs mb-1.5" style="color: var(--muted);">公告標題</label>
+              <input id="ann-title-input" type="text" required placeholder="輸入全站公告標題…" class="input-darkroom w-full px-3.5 py-2.5 text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs mb-1.5" style="color: var(--muted);">公告內容</label>
+              <textarea id="ann-body-input" rows="4" required placeholder="輸入公告內文，發布後將即時同步至前台「官方公告」分頁…" class="input-darkroom w-full px-3.5 py-2.5 text-xs"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3 text-xs font-semibold">
+              一鍵發布全站公告（署名 Kodo Scent Forum 官方 ✓）
+            </button>
+          </form>
+        </section>
+
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between px-1 text-xs">
+            <span class="font-semibold">已發布公告 (${announcements.length})</span>
+            <span class="text-[10.5px]" style="color: var(--muted);">同步前台 ✉️ 官方公告</span>
+          </div>
+          ${announcements
+            .map(
+              (a) => `<article class="card-darkroom p-3.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium">
+                    <span class="verified-tick">✓</span>
+                    <span>${esc(a.author || 'Kodo Scent Forum 官方')} · ${esc(a.tag)}</span>
+                  </span>
+                  <div class="flex items-center gap-2">
+                    <span style="color: var(--muted);">${esc(a.date)}</span>
+                    <button type="button" data-del-ann="${a.id}" class="opacity-60 hover:opacity-100">✕</button>
+                  </div>
+                </div>
+                <div class="text-[13px] font-semibold">${esc(a.title)}</div>
+                <p class="text-xs leading-relaxed whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
+              </article>`
+            )
+            .join('')}
+        </section>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         Two-Step Permanent Ban Modal
+         ---------------------------------------------------------------------- */
+      function renderBanModal() {
+        const root = document.getElementById('ban-modal-root');
+        if (!banModalState) {
+          root.classList.add('hidden');
+          root.innerHTML = '';
+          return;
+        }
+        const m = members.find((x) => x.id === banModalState.memberId);
+        if (!m) {
+          banModalState = null;
+          root.classList.add('hidden');
+          return;
+        }
+
+        root.innerHTML = `
+        <div class="modal-backdrop" id="ban-backdrop">
+          <div class="modal-sheet">
+            <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+              <span class="text-sm font-semibold text-rose-300">永久封鎖帳號 · ${banModalState.step === 1 ? '步驟 1 / 2' : '二次確認 2 / 2'}</span>
+              <button type="button" id="ban-close-x" class="w-7 h-7 rounded-full border text-xs flex items-center justify-center" style="border-color: var(--border);">✕</button>
+            </div>
+            <div class="p-4 space-y-3.5">
+              <div class="card-subtle p-3 text-xs space-y-1">
+                <div class="font-semibold">${esc(m.nickname)} <span class="font-mono font-normal" style="color: var(--muted);">${esc(m.handle)}</span></div>
+                <div style="color: var(--muted);">改名軌跡 ${(m.handle_history || []).length} 筆 · 案號 ${esc(m.dispute.caseId || '無')}</div>
+              </div>
+
+              ${
+                banModalState.step === 1
+                  ? `<div class="space-y-1.5">
+                      <label class="block text-xs" style="color: var(--muted);">選擇封鎖事由</label>
+                      <select id="ban-reason-sel" class="input-darkroom w-full px-3 py-2.5 text-xs">
+                        <option value="二手棄單舉證逾 120 小時未回覆" ${banModalState.reason === '二手棄單舉證逾 120 小時未回覆' ? 'selected' : ''}>二手棄單舉證逾 120 小時未回覆</option>
+                        <option value="惡意更換 @ID 規避二手交易糾紛" ${banModalState.reason === '惡意更換 @ID 規避二手交易糾紛' ? 'selected' : ''}>惡意更換 @ID 規避二手交易糾紛</option>
+                        <option value="盜用實拍圖或虛報二手香規格" ${banModalState.reason === '盜用實拍圖或虛報二手香規格' ? 'selected' : ''}>盜用實拍圖或虛報二手香規格</option>
+                      </select>
+                    </div>
+                    <div class="flex gap-2">
+                      <button type="button" id="ban-cancel-btn" class="btn-ghost flex-1 py-2.5 text-xs">取消</button>
+                      <button type="button" id="ban-next-btn" class="flex-1 py-2.5 rounded-full text-xs font-semibold bg-rose-500/85 text-white">前往二次確認</button>
+                    </div>`
+                  : `<div class="p-3.5 rounded-xl border text-xs leading-relaxed bg-rose-500/10 border-rose-500/35 text-rose-200 space-y-1">
+                      <div class="font-semibold">⚠️ 二次最終確認：確定永久封鎖 ${esc(m.handle)}？</div>
+                      <div>事由：${esc(banModalState.reason)}</div>
+                      <div>確認後將立即停權並同步隱藏前台貼文。</div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button type="button" id="ban-prev-btn" class="btn-ghost flex-1 py-2.5 text-xs">返回上一步</button>
+                      <button type="button" id="ban-final-btn" class="flex-1 py-2.5 rounded-full text-xs font-semibold bg-rose-600 text-white">確認永久封鎖</button>
+                    </div>`
+              }
+            </div>
+          </div>
+        </div>`;
+
+        root.classList.remove('hidden');
+
+        const closeBan = () => {
+          banModalState = null;
+          renderBanModal();
+        };
+        document.getElementById('ban-close-x').addEventListener('click', closeBan);
+        document.getElementById('ban-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'ban-backdrop') closeBan();
+        });
+        document.getElementById('ban-cancel-btn')?.addEventListener('click', closeBan);
+        document.getElementById('ban-next-btn')?.addEventListener('click', () => {
+          banModalState.reason = document.getElementById('ban-reason-sel').value;
+          banModalState.step = 2;
+          renderBanModal();
+        });
+        document.getElementById('ban-prev-btn')?.addEventListener('click', () => {
+          banModalState.step = 1;
+          renderBanModal();
+        });
+        document.getElementById('ban-final-btn')?.addEventListener('click', () => {
+          m.banned = true;
+          m.pendingReply = false;
+          m.dispute.status = 'banned';
+          m.banInfo = { reason: banModalState.reason, bannedAt: nowFullStr() };
+          saveMembers(members);
+          adminCloudSync.syncMemberProfile(m);
+          closeBan();
+          showToast(`已完成二次確認：永久封鎖 ${m.handle}`);
+          renderAll();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         Master Render & Tab Event Binding
+         ---------------------------------------------------------------------- */
+      function renderAll() {
+        renderChrome();
+        const main = document.getElementById('admin-main');
+        if (activeTab === 'dm') main.innerHTML = renderDmListTab();
+        else if (activeTab === 'members') main.innerHTML = renderMembersTab();
+        else if (activeTab === 'announce') main.innerHTML = renderAnnounceTab();
+        bindMainEvents();
+      }
+
+      function bindMainEvents() {
+        const main = document.getElementById('admin-main');
+
+        // Tab 1: DM List search & enter Layer 2 chat room
+        const dmSearchEl = document.getElementById('dm-member-search');
+        if (dmSearchEl) {
+          dmSearchEl.addEventListener('input', (e) => {
+            dmSearch = e.target.value;
+            renderAll();
+            const el = document.getElementById('dm-member-search');
+            if (el) {
+              el.focus();
+              el.setSelectionRange(el.value.length, el.value.length);
+            }
+          });
+        }
+        main.querySelectorAll('[data-open-chat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeChatMemberId = btn.getAttribute('data-open-chat');
+            renderChatRoomOverlay();
+          });
+        });
+
+        // Tab 2: Members & Disputes
+        const auditSearch = document.getElementById('audit-member-search');
+        if (auditSearch) {
+          auditSearch.addEventListener('input', (e) => {
+            memberSearch = e.target.value;
+            renderAll();
+            const el = document.getElementById('audit-member-search');
+            if (el) {
+              el.focus();
+              el.setSelectionRange(el.value.length, el.value.length);
+            }
+          });
+        }
+        main.querySelectorAll('[data-audit-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            memberFilter = btn.getAttribute('data-audit-filter');
+            renderAll();
+          });
+        });
+        main.querySelectorAll('[data-expand-member]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-expand-member');
+            expandedMemberId = expandedMemberId === id ? null : id;
+            renderAll();
+          });
+        });
+        main.querySelectorAll('[data-jump-chat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeChatMemberId = btn.getAttribute('data-jump-chat');
+            activeTab = 'dm';
+            renderAll();
+            renderChatRoomOverlay();
+          });
+        });
+        main.querySelectorAll('[data-open-ban]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            banModalState = {
+              memberId: btn.getAttribute('data-open-ban'),
+              step: 1,
+              reason: '二手棄單舉證逾 120 小時未回覆'
+            };
+            renderBanModal();
+          });
+        });
+        main.querySelectorAll('[data-unban-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const m = members.find((x) => x.id === btn.getAttribute('data-unban-id'));
+            if (!m) return;
+            m.banned = false;
+            m.banInfo = null;
+            m.dispute.status = m.dispute.remainingHours === 0 ? 'overdue' : m.dispute.caseId ? 'pending' : 'clean';
+            saveMembers(members);
+            adminCloudSync.syncMemberProfile(m);
+            showToast(`已還原 ${m.handle} 的帳號狀態`);
+            renderAll();
+          });
+        });
+
+        // Tab 3: Announcements
+        main.querySelectorAll('[data-pick-anntag]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            annTag = btn.getAttribute('data-pick-anntag');
+            renderAll();
+          });
+        });
+        const annForm = document.getElementById('mobile-ann-form');
+        if (annForm) {
+          annForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('ann-title-input').value.trim();
+            const body = document.getElementById('ann-body-input').value.trim();
+            if (!title || !body) return;
+            const createdAnn = {
+              id: genUuid(),
+              date: nowDateStr(),
+              tag: annTag,
+              author: 'Kodo Scent Forum 官方',
+              title,
+              body
+            };
+            announcements.unshift(createdAnn);
+            saveAnnouncements(announcements);
+            adminCloudSync.insertAnnouncement(createdAnn);
+            showToast('已一鍵發布全站官方公告（署名 Kodo Scent Forum 官方 ✓）');
+            renderAll();
+          });
+        }
+        main.querySelectorAll('[data-del-ann]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-ann');
+            announcements = announcements.filter((a) => a.id !== id);
+            saveAnnouncements(announcements);
+            adminCloudSync.deleteAnnouncement(id);
+            showToast('已刪除該則公告');
+            renderAll();
+          });
+        });
+      }
+
+      const refreshBtn = document.getElementById('admin-refresh-btn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', async () => {
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = '↻ 刷新中…';
+          try {
+            await adminCloudSync.hydrateAll(false);
+          } finally {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = '↻ 刷新';
+          }
+        });
+      }
+
+      renderAll();
+      updateCloudStatusPill();
+      adminCloudSync.hydrateAll(true);
+      adminCloudSync.subscribeRealtime();
+      // Silent resync when returning from mobile background or reconnecting online
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          adminCloudSync.hydrateAll(true);
+        }
+      });
+      window.addEventListener('online', () => {
+        adminCloudSync.hydrateAll(true);
+      });
+    })();
+  </script>
+</body>
+</html>
