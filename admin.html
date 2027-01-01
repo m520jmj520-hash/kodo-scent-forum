@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270101b"></script>
+  <script src="./config.js?v=20270101c"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -268,12 +268,12 @@
     (function () {
       'use strict';
 
-      const FRONTEND_STATE_KEY = 'sillage_forum_state_v1';
-      const SHARED_ANNOUNCEMENTS_KEY = 'sillage_official_announcements_v1';
-      const SHARED_ADMIN_DMS_KEY = 'sillage_admin_dms_v1';
-      const SHARED_BANNED_KEY = 'sillage_banned_handles_v1';
+      const FRONTEND_STATE_KEY = 'kodo_forum_state_v2';
+      const SHARED_ANNOUNCEMENTS_KEY = 'kodo_official_announcements_v1';
+      const SHARED_ADMIN_DMS_KEY = 'kodo_admin_dms_v1';
+      const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
       const SHARED_THEME_SUBS_KEY = 'kodo_theme_submissions_v1';
-      const ADMIN_USERS_KEY = 'sillage_admin_users_v2';
+      const ADMIN_USERS_KEY = 'kodo_admin_users_v2';
       let previewingSubId = null;
 
       function normalizeThemeSub(raw) {
@@ -352,10 +352,10 @@
          Official Supabase Client & Admin Cloud Sync (Graceful Fallback)
          ---------------------------------------------------------------------- */
       const supabaseClient =
-        window.supabase && window.SILLAGE_CONFIG && window.SILLAGE_CONFIG.SUPABASE_URL
+        window.supabase && window.KODO_CONFIG && window.KODO_CONFIG.SUPABASE_URL
           ? window.supabase.createClient(
-              window.SILLAGE_CONFIG.SUPABASE_URL,
-              window.SILLAGE_CONFIG.SUPABASE_ANON_KEY
+              window.KODO_CONFIG.SUPABASE_URL,
+              window.KODO_CONFIG.SUPABASE_ANON_KEY
             )
           : null;
 
@@ -585,12 +585,12 @@
       function sanitizeLegacyBrandText(str) {
         if (typeof str !== 'string') return str;
         return str
-          .replace(/Sillage Forum 官方團隊/g, 'Kodo Scent Forum 官方')
-          .replace(/Sillage Forum 官方/g, 'Kodo Scent Forum 官方')
-          .replace(/Sillage Forum/g, 'Kodo Scent Forum')
-          .replace(/Sillage 創辦人/g, 'Kodo 創辦人')
-          .replace(/@sillage_official/gi, '@kodo_forum')
-          .replace(/@sillage_forum/gi, '@kodo_forum');
+          .replace(/Kodo Scent Forum 官方團隊/g, 'Kodo Scent Forum 官方')
+          .replace(/Kodo Scent Forum 官方/g, 'Kodo Scent Forum 官方')
+          .replace(/Kodo Scent Forum/g, 'Kodo Scent Forum')
+          .replace(/Kodo 創辦人/g, 'Kodo 創辦人')
+          .replace(/@kodo_forum/gi, '@kodo_forum')
+          .replace(/@kodo_forum/gi, '@kodo_forum');
       }
 
       function loadAnnouncements() {
@@ -625,12 +625,12 @@
 
         // Migrate cached brand text & founder entry seamlessly to Kodo Scent Forum (@kodo_forum)
         list.forEach((m) => {
-          if (m.handle === '@sillage_forum') m.handle = '@kodo_forum';
-          if (m.nickname === 'Sillage 創辦人') m.nickname = 'Kodo 創辦人';
+          if (m.handle === '@kodo_forum') m.handle = '@kodo_forum';
+          if (m.nickname === 'Kodo 創辦人') m.nickname = 'Kodo 創辦人';
           if (m.dispute && m.dispute.summary) m.dispute.summary = sanitizeLegacyBrandText(m.dispute.summary);
           (m.handle_history || []).forEach((h) => {
-            if (h.from === '@sillage_forum') h.from = '@kodo_forum';
-            if (h.to === '@sillage_forum') h.to = '@kodo_forum';
+            if (h.from === '@kodo_forum') h.from = '@kodo_forum';
+            if (h.to === '@kodo_forum') h.to = '@kodo_forum';
           });
           (m.messages || []).forEach((msg) => {
             if (msg.text) msg.text = sanitizeLegacyBrandText(msg.text);
@@ -747,7 +747,7 @@
                 const isOfficial = Boolean(
                   row.is_official ||
                   (row.sender_handle || '').toLowerCase() === '@kodo_forum' ||
-                  (row.sender_handle || '').toLowerCase() === '@sillage_official'
+                  (row.sender_handle || '').toLowerCase() === '@kodo_forum'
                 );
                 const targetHandle = isOfficial ? (row.receiver_handle || '') : (row.sender_handle || '');
                 if (!targetHandle) return;
@@ -884,7 +884,7 @@
                   const isOfficial = Boolean(
                     row.is_official ||
                     (row.sender_handle || '').toLowerCase() === '@kodo_forum' ||
-                    (row.sender_handle || '').toLowerCase() === '@sillage_official'
+                    (row.sender_handle || '').toLowerCase() === '@kodo_forum'
                   );
                   const targetHandle = isOfficial ? (row.receiver_handle || '') : (row.sender_handle || '');
                   if (!targetHandle) return;

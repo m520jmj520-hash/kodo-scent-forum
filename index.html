@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270101b"></script>
+  <script src="./config.js?v=20270101c"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -727,7 +727,7 @@
   <!-- Shared SVG Gradient Definition for Luxury Rose-Burgundy Heart Like Button -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
-      <linearGradient id="sillage-rose-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id="kodo-rose-grad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#DE6472" />
         <stop offset="52%" stop-color="#C84B59" />
         <stop offset="100%" stop-color="#9A2D3C" />
@@ -786,13 +786,6 @@
             </select>
             <span class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[9px]" style="color: var(--muted);">▾</span>
           </div>
-
-          <!-- Private Messages & Announcements Button (Explicitly Labelled 訊息) -->
-          <button id="nav-dm-btn" type="button" class="relative px-2.5 py-1.5 rounded-full inline-flex items-center gap-1 border text-[11px] font-medium shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" aria-label="訊息">
-            <span class="text-xs leading-none">✉️</span>
-            <span id="nav-dm-label">訊息</span>
-            <span id="dm-unread-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border-2" style="border-color: var(--bg);"></span>
-          </button>
         </div>
       </div>
     </header>
@@ -853,7 +846,7 @@
           brandSub: '香道氣味論壇',
           brandPhilosophy: '源自香道『聽香』精神——在冷調靜謐中記錄每一支香水的年份與靈魂。',
           navMessages: '訊息',
-          tabs: { forum: '論壇', sotd: 'SOTD', batch: '批號', calendar: '用香日曆', settings: '我的與設定' },
+          tabs: { forum: '論壇', sotd: 'SOTD', messages: '訊息', calendar: '用香日曆', settings: '個人設定' },
           allCountries: '全部 52 國',
           countriesShort: (n) => `${n} 國篩選`,
           previewing: (name) => `整頁預覽：${name}`,
@@ -866,8 +859,8 @@
           coreFeatures: [
             { id: 'forum', icon: '✦', title: '論壇', desc: '香評心得、疊香交流與一鍵翻譯' },
             { id: 'secondhand', icon: '◈', title: '二手規格搜尋', desc: '精準多條件篩選、直式實拍與防棄單公約' },
-            { id: 'batch', icon: '◷', title: '純批號年月', desc: '僅供製造年月參考，不做真偽鑑定' },
-            { id: 'calendar', icon: '☁', title: '私人氣象日曆', desc: '結合 Open-Meteo 氣象，僅限本人瀏覽' }
+            { id: 'sotd', icon: '✧', title: '公開穿香牆 SOTD', desc: '分享今日穿香、疊香比例與當地氣象卡片' },
+            { id: 'calendar', icon: '☁', title: '私人氣象日曆', desc: '結合全球 Open-Meteo 氣象，僅限本人瀏覽' }
           ],
           searchPlaceholder: '搜尋本板塊的品牌、香名、作者或關鍵字…',
           searchBoardPlaceholders: {
@@ -879,7 +872,7 @@
           newPostBtn: '+ 發文',
           boards: { all: '全部', review: '香評心得', layering: '疊香交流', secondhand: '二手香買賣' },
           soldDeleteReminder: '📌 售出記得刪文',
-          soldDeleteHint: '可至「我的與設定 → 內容管理」一鍵下架',
+          soldDeleteHint: '可至「個人設定 → 內容管理」一鍵下架',
           covenantSummaryTitle: '⚖️ 二手交易安全與免責提醒：',
           covenantSummaryBody: '本站僅提供資訊交流，不涉入交易、不負責商品真偽鑑定與詐騙賠償。購買前請自行核對批號與實拍細節（假貨風險自負），建議優先面交或貨到付款；若發生惡意棄單或無故取消，經舉證後 120 小時（5 天）內未回覆，或回覆理由不足、不合理者，一律永久封鎖帳號。',
           covenantExpand: '查看完整條款 ▾',
@@ -888,7 +881,7 @@
             { title: '（1）平台免責與假貨真偽自負：', body: 'Kodo Scent Forum（香道氣味論壇）僅提供資訊刊登與同好交流空間，不涉入任何買賣磋商、物流或私下金流。商品真偽（假貨風險）、液體保存狀況與任何私下匯款／詐騙糾紛，本平台概不負責與賠償；購買前請務必自行核對實拍瓶身、噴頭細節與批號並自負風險。' },
             { title: '（2）防詐騙與開箱錄影建議：', body: '強烈建議優先選擇「當面驗貨交易」或「超商貨到付款」，切勿輕易私下先匯款予陌生帳號；寄送交易取件後請從未拆封包裹起「全程一鏡到底開箱錄影」，保障雙方權益。' },
             { title: '（3）惡意棄單 120 小時舉證＋官方理由實質審查機制：', body: '約定面交無故失聯爽約、無故取消交易，或貨到付款惡意未取件者，賣家可檢附完整對話與物流截圖提出舉證。官方將以 @kodo_forum ✓ 發出強制通知，若 120 小時（5 天）內未回覆，或經官方實質審查認定回覆理由不足、不合理者，一律永久封鎖帳號（連同歷史 @ID 軌跡存證）。' },
-            { title: '（4）售出刪文提醒：', body: '香品一旦售出或暫停釋出，請立即至「我的與設定 → 我的內容管理 → 二手」刪除貼文下架，避免香友重複私訊詢問。' }
+            { title: '（4）售出刪文提醒：', body: '香品一旦售出或暫停釋出，請立即至「個人設定 → 我的內容管理 → 二手」刪除貼文下架，避免香友重複私訊詢問。' }
           ],
           priceSortLabel: '⇅ 價格排序',
           sortDefault: '預設排序',
@@ -962,11 +955,17 @@
           dmReplyPlaceholder: '輸入回覆訊息…',
           dmReadTag: '已讀',
           dmEmpty: '查無相符的對話紀錄',
-          dmOfficialMandatory: '官方重要通知 · 強制提醒',
-          dmMuteBtn: '🔕 靜音',
-          dmMuteChatBtn: '🔕 靜音此對話',
-          dmMutedBtn: '🔔 已靜音（取消）',
-          dmMutedShort: '已靜音',
+          postRequiredErr: '請填寫貼文標題與內容後再發布。',
+          sotdRequiredErr: '請填寫今日穿香名稱與氣味氛圍短評後再發布。',
+          dmOfficialMandatory: '強制提醒 · 不可靜音',
+          dmRemindingBtn: '🔔 提醒中',
+          dmMutedBtn: '🔕 已靜音',
+          dmMutedShort: '🔕 已靜音',
+          dmMuteBtn: '🔔 提醒中',
+          dmMuteChatBtn: '🔔 提醒中',
+          dmMemberNotifTitle: '🔔 接收一般香友私訊通知',
+          dmMemberNotifOn: '已開啟 · 一般會員新私訊將顯示紅點與提醒',
+          dmMemberNotifOff: '已關閉 · 靜音一般會員私訊（官方 @kodo_forum 仍強制提醒）',
           dmAnnNotifTitle: '🔔 接收官方公告通知',
           dmAnnNotifOn: '已開啟 · 新全站公告將顯示紅點與提醒',
           dmAnnNotifOff: '已關閉 · 不跳公告橫幅與紅點，仍可隨時點進瀏覽',
@@ -1102,31 +1101,13 @@
           countryCustomBtn: '自訂篩選（1 ~ 10 國）',
           countrySearchPlaceholder: '搜尋國家或代碼…',
           countrySelectedInfo: (n) => `已勾選 ${n} / 10 國`,
-          locSection: '預設常用地點（國家 → 城市 → 地區）',
-          locSub: '設定後將自動連動至「用香日曆」抓取當地即時溫度與天氣卡片',
-          locCountry: '國家',
-          locCity: '城市',
-          locDistrict: '地區',
-          locCustomOption: '自訂輸入地區…',
-          locCustomPh: '輸入自訂地區名稱（如：板橋府中、表參道…）',
-          locSyncBtn: '儲存常用地點並同步氣象',
-          locCityFallbackNote: '已退回城市層級氣象（查無精確區級座標）',
-          batchBrandPh: '輸入英文或中文品牌名即時篩選（如 Dior、Diptyque、愛馬仕…）',
-          batchRuleGroup: '規則引擎',
-          batchMfgDate: '製造年月',
-          batchAgeLabel: '距今瓶齡',
-          batchConfidenceLabel: '解析信心度',
-          batchConfHigh: '高信心 · 集團標準公式吻合',
-          batchConfMed: '中信心 · 常見規格推算',
-          batchConfEst: '參考推算 · 建議交叉核對',
-          batchUnlistedTitle: '未收錄品牌或特殊手工批號',
-          batchUnlistedDesc: '此品牌尚未收錄於內建 6 大集團 58 品牌規則庫，或屬於極冷門／手工限量編碼格式。您可以提交瓶底批號與中文標製造日期協助我們擴充規則庫，或使用 CheckFresh 進行交叉查詢。',
-          batchReportTitle: '📮 提交批號與中文標日期回報',
-          batchReportBrandPh: '品牌名稱',
-          batchReportCodePh: '瓶底／盒底批號',
-          batchReportDatePh: '中文標製造日期（如 2025/08）',
-          batchReportBtn: '提交回報給官方',
-          batchCheckFreshBtn: '🔎 前往 CheckFresh 交叉查詢',
+          locSection: '預設常用地點（全球地名即時聯想搜尋）',
+          locSub: '輸入全球任一國家、城市或鄉鎮市區（繁中／簡中／英文／日文皆可），自動連動「用香日曆」與「SOTD」抓取即時氣象小卡',
+          locGlobalPh: '輸入任一地名即時搜尋（如：中和區、三芝區、靜安區、宇治市、Grasse…）',
+          locGlobalSearching: '🔍 全球地名搜尋中…',
+          locGlobalNoResult: '查無相符地名，請嘗試換成英文或相鄰城市名稱。',
+          locGlobalCurrent: '目前常用地點',
+          locQuickLabel: '熱門地點快捷點選',
           translatingBtn: '⏳ 翻譯中…',
           adSponsoredLabel: 'Sponsored · 品牌贊助',
           adUpgradeCta: '升級 Lite/Pro 去除廣告',
@@ -1154,7 +1135,7 @@
           brandSub: '香道气味论坛',
           brandPhilosophy: '源自香道『听香』精神——在冷调静谧中记录每一支香水的年份与灵魂。',
           navMessages: '消息',
-          tabs: { forum: '论坛', sotd: 'SOTD', batch: '批号', calendar: '用香日历', settings: '我的与设置' },
+          tabs: { forum: '论坛', sotd: 'SOTD', messages: '消息', calendar: '用香日历', settings: '个人设置' },
           allCountries: '全部 52 国',
           countriesShort: (n) => `${n} 国筛选`,
           previewing: (name) => `整页预览：${name}`,
@@ -1167,8 +1148,8 @@
           coreFeatures: [
             { id: 'forum', icon: '✦', title: '论坛', desc: '香评心得、叠香交流与一键翻译' },
             { id: 'secondhand', icon: '◈', title: '二手规格搜索', desc: '精准多条件筛选、竖屏实拍与防弃单公约' },
-            { id: 'batch', icon: '◷', title: '纯批号年月', desc: '仅供制造年月参考，不做真伪鉴定' },
-            { id: 'calendar', icon: '☁', title: '私人气象日历', desc: '结合 Open-Meteo 气象，仅限本人浏览' }
+            { id: 'sotd', icon: '✧', title: '公开穿香墙 SOTD', desc: '分享今日穿香、叠香比例与当地气象卡片' },
+            { id: 'calendar', icon: '☁', title: '私人气象日历', desc: '结合全球 Open-Meteo 气象，仅限本人浏览' }
           ],
           searchPlaceholder: '搜索本板块的品牌、香名、作者或关键字…',
           searchBoardPlaceholders: {
@@ -1180,7 +1161,7 @@
           newPostBtn: '+ 发帖',
           boards: { all: '全部', review: '香评心得', layering: '叠香交流', secondhand: '二手香买卖' },
           soldDeleteReminder: '📌 售出记得删文',
-          soldDeleteHint: '可至“我的与设置 → 内容管理”一键下架',
+          soldDeleteHint: '可至“个人设置 → 内容管理”一键下架',
           covenantSummaryTitle: '⚖️ 二手交易安全与免责提醒：',
           covenantSummaryBody: '本站仅提供信息交流，不涉入交易、不负责商品真伪鉴定与诈骗赔偿。购买前请自行核对批号与实拍细节（假货风险自负），建议优先面交或货到付款；若发生恶意弃单或无故取消，经举证后 120 小时（5 天）内未回复，或回复理由不足、不合理者，一律永久封禁账号。',
           covenantExpand: '查看完整条款 ▾',
@@ -1189,7 +1170,7 @@
             { title: '（1）平台免责与假货真伪自负：', body: 'Kodo Scent Forum（香道气味论坛）仅提供信息发布与同好交流空间，不涉入任何买卖磋商、物流或私下金流。商品真伪（假货风险）、液体保存状况与任何私下汇款／诈骗纠纷，本平台概不负责与赔偿；购买前请务必自行核对实拍瓶身、喷头细节与批号并自负风险。' },
             { title: '（2）防诈骗与开箱录影建议：', body: '强烈建议优先选择“当面验货交易”或“货到付款”，切勿轻易私下先汇款予陌生账号；寄送交易取件后请从未拆封包裹起“全程一镜到底开箱录影”，保障双方权益。' },
             { title: '（3）恶意弃单 120 小时举证＋官方理由实质审查机制：', body: '约定面交无故失联爽约、无故取消交易，或货到付款恶意未取件者，卖家可附完整对话与物流截图举证。官方将以 @kodo_forum ✓ 发出强制通知，若 120 小时（5 天）内未回复，或经官方实质审查认定回复理由不足、不合理者，一律永久封禁账号（连同历史 @ID 轨迹存证）。' },
-            { title: '（4）售出删文提醒：', body: '香品一旦售出或暂停释出，请立即至“我的与设置 → 我的内容管理 → 二手”删除帖子下架，避免香友重复私信询问。' }
+            { title: '（4）售出删文提醒：', body: '香品一旦售出或暂停释出，请立即至“个人设置 → 我的内容管理 → 二手”删除帖子下架，避免香友重复私信询问。' }
           ],
           priceSortLabel: '⇅ 价格排序',
           sortDefault: '默认排序',
@@ -1263,11 +1244,17 @@
           dmReplyPlaceholder: '输入回复消息…',
           dmReadTag: '已读',
           dmEmpty: '查无相符的对话记录',
-          dmOfficialMandatory: '官方重要通知 · 强制提醒',
-          dmMuteBtn: '🔕 静音',
-          dmMuteChatBtn: '🔕 静音此对话',
-          dmMutedBtn: '🔔 已静音（取消）',
-          dmMutedShort: '已静音',
+          postRequiredErr: '请填写帖子标题与内容后再发布。',
+          sotdRequiredErr: '请填写今日穿香名称与气味氛围短评后再发布。',
+          dmOfficialMandatory: '强制提醒 · 不可静音',
+          dmRemindingBtn: '🔔 提醒中',
+          dmMutedBtn: '🔕 已静音',
+          dmMutedShort: '🔕 已静音',
+          dmMuteBtn: '🔔 提醒中',
+          dmMuteChatBtn: '🔔 提醒中',
+          dmMemberNotifTitle: '🔔 接收一般香友私信通知',
+          dmMemberNotifOn: '已开启 · 一般会员新私信将显示红点与提醒',
+          dmMemberNotifOff: '已关闭 · 静音一般会员私信（官方 @kodo_forum 仍强制提醒）',
           dmAnnNotifTitle: '🔔 接收官方公告通知',
           dmAnnNotifOn: '已开启 · 新全站公告将显示红点与提醒',
           dmAnnNotifOff: '已关闭 · 不跳公告横幅与红点，仍可随时点进浏览',
@@ -1403,31 +1390,13 @@
           countryCustomBtn: '自定义筛选（1 ~ 10 国）',
           countrySearchPlaceholder: '搜索国家或代码…',
           countrySelectedInfo: (n) => `已勾选 ${n} / 10 国`,
-          locSection: '默认常用地点（国家 → 城市 → 地区）',
-          locSub: '设置后将自动联动至“用香日历”抓取当地实时温度与天气卡片',
-          locCountry: '国家',
-          locCity: '城市',
-          locDistrict: '地区',
-          locCustomOption: '自定义输入地区…',
-          locCustomPh: '输入自定义地区名称（如：静安寺、三里屯…）',
-          locSyncBtn: '保存常用地点并同步气象',
-          locCityFallbackNote: '已退回城市层级气象（查无精确区级坐标）',
-          batchBrandPh: '输入英文或中文品牌名实时筛选（如 Dior、Diptyque、爱马仕…）',
-          batchRuleGroup: '规则引擎',
-          batchMfgDate: '制造年月',
-          batchAgeLabel: '距今瓶龄',
-          batchConfidenceLabel: '解析信心度',
-          batchConfHigh: '高信心 · 集团标准公式吻合',
-          batchConfMed: '中信心 · 常见规格推算',
-          batchConfEst: '参考推算 · 建议交叉核对',
-          batchUnlistedTitle: '未收录品牌或特殊手工批号',
-          batchUnlistedDesc: '此品牌尚未收录于内置 6 大集团 58 品牌规则库，或属于极冷门／手工限量编码格式。您可以提交瓶底批号与中文标制造日期协助扩充规则库，或前往 CheckFresh 交叉查询。',
-          batchReportTitle: '📮 提交批号与中文标日期回报',
-          batchReportBrandPh: '品牌名称',
-          batchReportCodePh: '瓶底／盒底批号',
-          batchReportDatePh: '中文标制造日期（如 2025/08）',
-          batchReportBtn: '提交回报给官方',
-          batchCheckFreshBtn: '🔎 前往 CheckFresh 交叉查询',
+          locSection: '默认常用地点（全球地名实时联想搜索）',
+          locSub: '输入全球任一国家、城市或区县（繁中／简中／英文／日文皆可），自动联动“用香日历”与“SOTD”抓取实时气象小卡',
+          locGlobalPh: '输入任一地名实时搜索（如：静安区、大理市、中和区、宇治市、Grasse…）',
+          locGlobalSearching: '🔍 全球地名搜索中…',
+          locGlobalNoResult: '查无相符地名，请尝试换成英文或相邻城市名称。',
+          locGlobalCurrent: '当前常用地点',
+          locQuickLabel: '热门地点快捷点选',
           translatingBtn: '⏳ 翻译中…',
           adSponsoredLabel: 'Sponsored · 品牌赞助',
           adUpgradeCta: '升级 Lite/Pro 去除广告',
@@ -1455,7 +1424,7 @@
           brandSub: 'Kodo Fragrance Community',
           brandPhilosophy: 'Inspired by Kodo’s spirit of “listening to scent” — archiving every fragrance’s vintage and soul in cool stillness.',
           navMessages: 'Inbox',
-          tabs: { forum: 'Forum', sotd: 'SOTD', batch: 'Batch', calendar: 'Calendar', settings: 'Profile' },
+          tabs: { forum: 'Forum', sotd: 'SOTD', messages: 'Inbox', calendar: 'Calendar', settings: 'Profile & Settings' },
           allCountries: 'All 52 Regions',
           countriesShort: (n) => `${n} Regions`,
           previewing: (name) => `Previewing: ${name}`,
@@ -1468,8 +1437,8 @@
           coreFeatures: [
             { id: 'forum', icon: '✦', title: 'Forum', desc: 'Reviews, layering notes & 1-click translation' },
             { id: 'secondhand', icon: '◈', title: 'Secondhand Specs', desc: 'Precision filters, portrait photos & anti-ghosting pact' },
-            { id: 'batch', icon: '◷', title: 'Pure Batch Date', desc: 'Manufacturing date only, no authenticity claim' },
-            { id: 'calendar', icon: '☁', title: 'Private Weather Log', desc: 'Open-Meteo forecast, strictly private to you' }
+            { id: 'sotd', icon: '✧', title: 'Public SOTD Wall', desc: 'Share daily wear, layering & live local weather card' },
+            { id: 'calendar', icon: '☁', title: 'Private Weather Log', desc: 'Global Open-Meteo forecast, strictly private to you' }
           ],
           searchPlaceholder: 'Search brands, scents, specs, or members…',
           searchBoardPlaceholders: {
@@ -1564,11 +1533,17 @@
           dmReplyPlaceholder: 'Write a reply…',
           dmReadTag: 'Read',
           dmEmpty: 'No matching conversations found',
-          dmOfficialMandatory: 'Official Notice · Always On',
-          dmMuteBtn: '🔕 Mute',
-          dmMuteChatBtn: '🔕 Mute Chat',
-          dmMutedBtn: '🔔 Muted (Unmute)',
-          dmMutedShort: 'Muted',
+          postRequiredErr: 'Please enter both title and content before publishing.',
+          sotdRequiredErr: 'Please enter both fragrance name and scent note before publishing.',
+          dmOfficialMandatory: 'Mandatory · Cannot Mute',
+          dmRemindingBtn: '🔔 Alerts On',
+          dmMutedBtn: '🔕 Muted',
+          dmMutedShort: '🔕 Muted',
+          dmMuteBtn: '🔔 Alerts On',
+          dmMuteChatBtn: '🔔 Alerts On',
+          dmMemberNotifTitle: '🔔 Member Direct Message Alerts',
+          dmMemberNotifOn: 'On · New member DMs trigger red dot & alerts',
+          dmMemberNotifOff: 'Off · Member DMs muted (Official @kodo_forum stays mandatory)',
           dmAnnNotifTitle: '🔔 Official Announcement Alerts',
           dmAnnNotifOn: 'On · New announcements show red dot & toast',
           dmAnnNotifOff: 'Off · Silent in-app, still readable anytime here',
@@ -1597,7 +1572,7 @@
           sotdLayeringPh: 'Optional',
           sotdSprays: 'Sprays',
           sotdNote: 'Atmosphere & Note',
-          sotdNotePh: 'Today’s outfit, weather vibe, or sillage…',
+          sotdNotePh: 'Today’s outfit, weather vibe, or scent trail…',
           sotdWeatherAttach: 'Live Local Weather (Open-Meteo Optional)',
           sotdWeatherClear: 'Remove Weather Card',
           sotdPhotoLabel: 'Outfit / Bottle Photos (Optional, multi-photo)',
@@ -1704,31 +1679,13 @@
           countryCustomBtn: 'Custom (1–10 Regions)',
           countrySearchPlaceholder: 'Search country or code…',
           countrySelectedInfo: (n) => `${n} / 10 selected`,
-          locSection: 'Default Location (Country → City → District)',
-          locSub: 'Automatically syncs with Private Scent Calendar to fetch local Open-Meteo temperature & weather card',
-          locCountry: 'Country',
-          locCity: 'City',
-          locDistrict: 'District',
-          locCustomOption: 'Custom district…',
-          locCustomPh: 'Type custom district (e.g. SoHo, Aoyama…)',
-          locSyncBtn: 'Save Default Location & Sync Weather',
-          locCityFallbackNote: 'City-level forecast used (exact district coords unavailable)',
-          batchBrandPh: 'Type brand name to filter live (e.g. Dior, Diptyque, Hermès…)',
-          batchRuleGroup: 'Rule Engine',
-          batchMfgDate: 'Manufactured',
-          batchAgeLabel: 'Bottle Age',
-          batchConfidenceLabel: 'Confidence',
-          batchConfHigh: 'High · Group Standard Match',
-          batchConfMed: 'Medium · Common Format Estimate',
-          batchConfEst: 'Reference · Cross-check Advised',
-          batchUnlistedTitle: 'Unlisted House or Specialty Batch',
-          batchUnlistedDesc: 'This house is not yet in our 58-brand rule engine or uses an artisanal batch code. Submit your batch & label date to help expand the library, or cross-check on CheckFresh.',
-          batchReportTitle: '📮 Submit Batch & Label Date Report',
-          batchReportBrandPh: 'Brand name',
-          batchReportCodePh: 'Batch code',
-          batchReportDatePh: 'Label mfg date (e.g. 2025/08)',
-          batchReportBtn: 'Submit Report to Official',
-          batchCheckFreshBtn: '🔎 Cross-Check on CheckFresh',
+          locSection: 'Default Location (Global Live Typeahead Search)',
+          locSub: 'Type any city, district, or town worldwide — syncs directly to Scent Calendar & SOTD live weather cards',
+          locGlobalPh: 'Search any place worldwide (e.g. Zhonghe, Uji, Grasse, Paris, Soho…)',
+          locGlobalSearching: '🔍 Searching worldwide places…',
+          locGlobalNoResult: 'No matching places found. Try an alternate spelling or nearby city.',
+          locGlobalCurrent: 'Active Default Location',
+          locQuickLabel: 'Popular Spots',
           translatingBtn: '⏳ Translating…',
           adSponsoredLabel: 'Sponsored · Native Placement',
           adUpgradeCta: 'Go Ad-Free (Lite/Pro)',
@@ -1756,7 +1713,7 @@
           brandSub: '香道フレグランス・フォーラム',
           brandPhilosophy: '香道の「聞香」の精神にならい——静謐な暗室で一本の香水の年号と魂を記録する。',
           navMessages: 'メッセージ',
-          tabs: { forum: 'フォーラム', sotd: 'SOTD', batch: 'バッチ', calendar: '香り日記', settings: '設定' },
+          tabs: { forum: 'フォーラム', sotd: 'SOTD', messages: 'メッセージ', calendar: '香り日記', settings: '個人設定' },
           allCountries: '全52地域',
           countriesShort: (n) => `${n}地域`,
           previewing: (name) => `全体プレビュー：${name}`,
@@ -1769,7 +1726,7 @@
           coreFeatures: [
             { id: 'forum', icon: '✦', title: 'フォーラム', desc: 'レビュー・レイヤリング交流・ワンクリック翻訳' },
             { id: 'secondhand', icon: '◈', title: '中古詳細検索', desc: '多条件フィルター・縦長実写・キャンセル防止規約' },
-            { id: 'batch', icon: '◷', title: '製造年月照会', desc: '製造年月の参考専用（真贋鑑定は行いません）' },
+            { id: 'sotd', icon: '✧', title: '今日の香り SOTD', desc: '今日の香り・重ね付け・リアルタイム天気カードを共有' },
             { id: 'calendar', icon: '☁', title: '非公開香り日記', desc: 'Open-Meteo天気連動・本人のみ閲覧可能' }
           ],
           searchPlaceholder: 'ブランド・香水名・投稿者・キーワード検索…',
@@ -1865,11 +1822,17 @@
           dmReplyPlaceholder: 'メッセージを入力…',
           dmReadTag: '既読',
           dmEmpty: '一致するトークが見つかりません',
-          dmOfficialMandatory: '公式重要通知・強制表示',
-          dmMuteBtn: '🔕 ミュート',
-          dmMuteChatBtn: '🔕 トークをミュート',
-          dmMutedBtn: '🔔 ミュート中（解除）',
-          dmMutedShort: 'ミュート中',
+          postRequiredErr: 'タイトルと本文を入力してから投稿してください。',
+          sotdRequiredErr: '香水名と感想を入力してから投稿してください。',
+          dmOfficialMandatory: '強制通知・ミュート不可',
+          dmRemindingBtn: '🔔 通知オン',
+          dmMutedBtn: '🔕 ミュート中',
+          dmMutedShort: '🔕 ミュート中',
+          dmMuteBtn: '🔔 通知オン',
+          dmMuteChatBtn: '🔔 通知オン',
+          dmMemberNotifTitle: '🔔 一般メンバーからのDM通知を受信',
+          dmMemberNotifOn: 'オン・新規DM時にバッジと通知を表示',
+          dmMemberNotifOff: 'オフ・一般DMはミュート（公式 @kodo_forum は強制通知）',
           dmAnnNotifTitle: '🔔 公式お知らせ通知を受信',
           dmAnnNotifOn: 'オン・新規お知らせ時にバッジと通知を表示',
           dmAnnNotifOff: 'オフ・通知非表示（こちらからいつでも閲覧可）',
@@ -2005,31 +1968,13 @@
           countryCustomBtn: 'カスタム選択（1〜10地域）',
           countrySearchPlaceholder: '国名またはコードを検索…',
           countrySelectedInfo: (n) => `${n} / 10 地域選択中`,
-          locSection: 'デフォルト地域（国 → 都市 → エリア）',
-          locSub: '設定すると香り日記に自動連動し、Open-Meteoから気温と天気カードを取得します',
-          locCountry: '国',
-          locCity: '都市',
-          locDistrict: 'エリア・区',
-          locCustomOption: 'カスタム入力…',
-          locCustomPh: 'エリア名を入力（例：代官山、表参道…）',
-          locSyncBtn: '地域を保存して天気を同期',
-          locCityFallbackNote: '都市レベルの天気を表示（区単位の座標なし）',
-          batchBrandPh: 'ブランド名を入力して即時絞り込み（Dior / Diptyque 等…）',
-          batchRuleGroup: '解析ルール',
-          batchMfgDate: '製造年月',
-          batchAgeLabel: '経過年数',
-          batchConfidenceLabel: '信頼度',
-          batchConfHigh: '高信頼・グループ公式規則一致',
-          batchConfMed: '中信頼・標準形式から推定',
-          batchConfEst: '参考推定・クロスチェック推奨',
-          batchUnlistedTitle: '未収録ブランドまたは特殊バッチ',
-          batchUnlistedDesc: '58ブランド規則ライブラリに未収録、または独自の手作業バッチ形式です。バッチとラベル製造日を報告いただくか、CheckFreshで確認できます。',
-          batchReportTitle: '📮 バッチ・製造日ラベル報告',
-          batchReportBrandPh: 'ブランド名',
-          batchReportCodePh: 'バッチコード',
-          batchReportDatePh: 'ラベル記載の製造日（例：2025/08）',
-          batchReportBtn: '公式へ報告を送信',
-          batchCheckFreshBtn: '🔎 CheckFreshでクロス確認',
+          locSection: 'デフォルト地域（世界地名リアルタイム検索）',
+          locSub: '世界中の国・都市・区市町村を入力して選択（香り日記・SOTDの天気カードに自動連動）',
+          locGlobalPh: '地名を入力（例：宇治市、新宿区、中和区、Grasse、Paris…）',
+          locGlobalSearching: '🔍 世界地名を検索中…',
+          locGlobalNoResult: '該当する地名が見つかりません。英語表記や近隣都市名でお試しください。',
+          locGlobalCurrent: '設定中の地域',
+          locQuickLabel: '人気エリア',
           translatingBtn: '⏳ 翻訳中…',
           adSponsoredLabel: 'Sponsored · スポンサー枠',
           adUpgradeCta: 'Lite/Proで広告非表示',
@@ -2187,7 +2132,7 @@
         const shouldPop = liked && lastPoppedLikeKey === key;
         const dataAttr = kind === 'sotd' ? `data-like-sotd="${id}"` : `data-like-post="${id}"`;
         return `<button type="button" ${dataAttr} class="like-btn ${liked ? 'is-liked' : ''}" aria-pressed="${liked ? 'true' : 'false'}">
-          <svg class="like-heart-svg ${shouldPop ? 'heart-pop' : ''}" viewBox="0 0 24 24" fill="${liked ? 'url(#sillage-rose-grad)' : 'none'}" stroke="${liked ? '#C84B59' : 'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="like-heart-svg ${shouldPop ? 'heart-pop' : ''}" viewBox="0 0 24 24" fill="${liked ? 'url(#kodo-rose-grad)' : 'none'}" stroke="${liked ? '#C84B59' : 'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20.6C12 20.6 3.5 15.2 3.5 8.85C3.5 5.95 5.8 3.75 8.55 3.75C10.22 3.75 11.44 4.58 12 5.42C12.56 4.58 13.78 3.75 15.45 3.75C18.2 3.75 20.5 5.95 20.5 8.85C20.5 15.2 12 20.6 12 20.6Z" />
           </svg>
           <span>${count}</span>
@@ -2290,7 +2235,7 @@
           createdAt: SEED_NOW - 2 * DAY_MS,
           origLang: 'en',
           title: 'Layering Escentric Molecules Molecule 01 + Chanel Sycomore EDT',
-          body: 'Two sprays of Molecule 01 (Iso E Super) on wrists first, then one spray of Chanel Sycomore over the collarbone. The smoky Vetiver and Cypress become effortlessly airy with huge cold-air sillage without feeling heavy indoors.',
+          body: 'Two sprays of Molecule 01 (Iso E Super) on wrists first, then one spray of Chanel Sycomore over the collarbone. The smoky Vetiver and Cypress become effortlessly airy with huge cold-air scent trail without feeling heavy indoors.',
           translations: {
             'zh-TW': {
               title: '疊香實測：Escentric Molecules Molecule 01 ＋ Chanel Sycomore EDT',
@@ -2302,7 +2247,7 @@
             },
             en: {
               title: 'Layering Escentric Molecules Molecule 01 + Chanel Sycomore EDT',
-              body: 'Two sprays of Molecule 01 (Iso E Super) on wrists first, then one spray of Chanel Sycomore over the collarbone. The smoky Vetiver and Cypress become effortlessly airy with huge cold-air sillage without feeling heavy indoors.'
+              body: 'Two sprays of Molecule 01 (Iso E Super) on wrists first, then one spray of Chanel Sycomore over the collarbone. The smoky Vetiver and Cypress become effortlessly airy with huge cold-air scent trail without feeling heavy indoors.'
             }
           },
           likes: 64,
@@ -2712,7 +2657,7 @@
           date: '2026-12-18',
           tag: '質感更新',
           title: '6 款 Pro 暗房主題開放免費「👁 整頁預覽」實機體驗',
-          body: '冷霧黑曜、暗金琉璃、京都苔寺、銀箔星塵、煙燻雪松、極地冰川現已支援全站 5 分頁即時預覽，歡迎至「我的與設定」體驗。'
+          body: '冷霧黑曜、暗金琉璃、京都苔寺、銀箔星塵、煙燻雪松、極地冰川現已支援全站 5 分頁即時預覽，歡迎至「個人設定」體驗。'
         }
       ];
 
@@ -2782,10 +2727,10 @@
       /* ======================================================================
          4. Persistent State Management & System Reserved Handle Rules
          ====================================================================== */
-      const STORAGE_KEY = 'sillage_forum_state_v1';
-      const SHARED_ANNOUNCEMENTS_KEY = 'sillage_official_announcements_v1';
-      const SHARED_ADMIN_DMS_KEY = 'sillage_admin_dms_v1';
-      const SHARED_BANNED_KEY = 'sillage_banned_handles_v1';
+      const STORAGE_KEY = 'kodo_forum_state_v2';
+      const SHARED_ANNOUNCEMENTS_KEY = 'kodo_official_announcements_v1';
+      const SHARED_ADMIN_DMS_KEY = 'kodo_admin_dms_v1';
+      const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
       const SHARED_THEME_SUBS_KEY = 'kodo_theme_submissions_v1';
 
       function encodeEffectForCloud(effect, effectMeta) {
@@ -2823,7 +2768,7 @@
       function isOfficialDmThread(thread) {
         if (!thread) return false;
         const h = (thread.handle || '').toLowerCase();
-        return Boolean(thread.verified || thread.id === 'dm-official' || h === '@kodo_forum' || h === '@sillage_official');
+        return Boolean(thread.verified || thread.id === 'dm-official' || h === '@kodo_forum' || h === '@scent trail_official');
       }
 
       /* Process newly arrived Official Announcements (strictly honors Switch A: officialAnnouncements) */
@@ -2912,10 +2857,10 @@
              (Graceful Fallback to localStorage if offline or RLS restricted)
          ====================================================================== */
       const supabaseClient =
-        window.supabase && window.SILLAGE_CONFIG && window.SILLAGE_CONFIG.SUPABASE_URL
+        window.supabase && window.KODO_CONFIG && window.KODO_CONFIG.SUPABASE_URL
           ? window.supabase.createClient(
-              window.SILLAGE_CONFIG.SUPABASE_URL,
-              window.SILLAGE_CONFIG.SUPABASE_ANON_KEY
+              window.KODO_CONFIG.SUPABASE_URL,
+              window.KODO_CONFIG.SUPABASE_ANON_KEY
             )
           : null;
 
@@ -3075,7 +3020,7 @@
                   const isOfficial = Boolean(
                     m.is_official ||
                     peerHandle.toLowerCase() === '@kodo_forum' ||
-                    peerHandle.toLowerCase() === '@sillage_official'
+                    peerHandle.toLowerCase() === '@scent trail_official'
                   );
                   let thread = state.dms.find((d) =>
                     isOfficial ? d.id === 'dm-official' : (d.handle || '').toLowerCase() === peerHandle.toLowerCase()
@@ -3396,7 +3341,7 @@
                   const isOfficial = Boolean(
                     m.is_official ||
                     peerHandle.toLowerCase() === '@kodo_forum' ||
-                    peerHandle.toLowerCase() === '@sillage_official'
+                    peerHandle.toLowerCase() === '@scent trail_official'
                   );
 
                   let thread = state.dms.find((d) =>
@@ -3494,13 +3439,10 @@
       function sanitizeLegacyBrandText(str) {
         if (typeof str !== 'string') return str;
         return str
-          .replace(/Sillage Forum 官方團隊/g, 'Kodo Scent Forum 官方')
-          .replace(/Sillage Forum 官方/g, 'Kodo Scent Forum 官方')
-          .replace(/Sillage Forum/g, 'Kodo Scent Forum')
-          .replace(/SILLAGE VERIFIED SHOT/g, 'KODO VERIFIED SHOT')
-          .replace(/Sillage 創辦人/g, 'Kodo 創辦人')
-          .replace(/@sillage_official/gi, '@kodo_forum')
-          .replace(/@sillage_forum/gi, '@kodo_forum');
+          .replace(/Kodo Forum 官方團隊/g, 'Kodo Scent Forum 官方')
+          .replace(/Kodo Forum 官方/g, 'Kodo Scent Forum 官方')
+          .replace(/Kodo Forum/g, 'Kodo Scent Forum')
+          .replace(/@kodo_official/gi, '@kodo_forum');
       }
 
       function getEffectiveAnnouncements() {
@@ -3525,7 +3467,7 @@
         try {
           const adminDms = JSON.parse(localStorage.getItem(SHARED_ADMIN_DMS_KEY) || '{}');
           const key = (st.profile.handle || '').toLowerCase();
-          const extra = adminDms[key] || adminDms['@kodo_forum'] || adminDms['@sillage_forum'] || [];
+          const extra = adminDms[key] || adminDms['@kodo_forum'] || adminDms['@scent trail_forum'] || [];
           let latestNewOfficialText = null;
           if (Array.isArray(extra) && extra.length) {
             const officialThread = st.dms.find((d) => d.id === 'dm-official');
@@ -3560,7 +3502,7 @@
 
       function loadState() {
         const defaults = {
-          lang: window.SILLAGE_CONFIG.defaultLang,
+          lang: window.KODO_CONFIG.defaultLang,
           activeTab: 'forum',
           showCoreCard: true,
           board: 'all',
@@ -3587,23 +3529,7 @@
           countryFilterMode: 'all', // all | custom
           selectedCountries: ['TW', 'JP', 'FR'],
           regionQuickLabel: '',
-          batchUsage: {
-            month: getCurrentMonthKey(),
-            used: 0,
-            bonus: 0
-          },
-          batchSelectedBrand: window.BATCH_BRANDS[0].id,
-          batchBrandQuery: window.BATCH_BRANDS[0].name,
-          batchLastResult: null,
-          batchLastError: null,
-          batchUnlistedInfo: null,
-          defaultLocation: {
-            countryCode: 'TW',
-            cityId: 'tw-ntpc',
-            districtId: 'zhonghe',
-            customDistrict: ''
-          },
-          weatherCity: { ...window.SILLAGE_CONFIG.defaultCity, fullLabel: '台灣 / 新北市 / 中和區', cityFallbackUsed: false },
+          weatherCity: { ...window.KODO_CONFIG.defaultCity },
           posts: SEED_POSTS,
           postLangMap: {},
           commentLangMap: {},
@@ -3613,6 +3539,8 @@
           sotdPosts: SEED_SOTD,
           dms: SEED_DMS,
           activeDmId: 'dm-official',
+          messagesSubTab: 'private', // 'private' | 'official'
+          messagesSearch: '',
           calendarLogs: buildSeedCalendarLogs(),
           calendarSelectedDate: getTodayStr(),
           calendarAddMode: 'today',
@@ -3632,16 +3560,12 @@
           if (!raw) return defaults;
           const parsed = JSON.parse(raw);
           const merged = { ...defaults, ...parsed };
+          if (merged.activeTab === 'batch') merged.activeTab = 'forum';
           merged.profile = { ...defaults.profile, ...(parsed.profile || {}) };
           merged.notifications = { ...defaults.notifications, ...(parsed.notifications || {}) };
           merged.boardSearches = { ...defaults.boardSearches, ...(parsed.boardSearches || {}) };
           merged.shFilter = { ...defaults.shFilter, ...(parsed.shFilter || {}) };
           merged.shFilterDraft = { ...defaults.shFilterDraft, ...(parsed.shFilterDraft || merged.shFilter) };
-          merged.defaultLocation = { ...defaults.defaultLocation, ...(parsed.defaultLocation || {}) };
-          if (!merged.batchBrandQuery) {
-            const matchedB = (window.BATCH_BRANDS || []).find((b) => b.id === merged.batchSelectedBrand) || window.BATCH_BRANDS[0];
-            merged.batchBrandQuery = matchedB ? matchedB.name : '';
-          }
           merged.themeOverrides = parsed.themeOverrides && typeof parsed.themeOverrides === 'object' ? parsed.themeOverrides : {};
           merged.customThemes = Array.isArray(parsed.customThemes) ? parsed.customThemes : [];
           merged.postLangMap = parsed.postLangMap && typeof parsed.postLangMap === 'object' ? parsed.postLangMap : {};
@@ -3649,20 +3573,15 @@
           merged.sotdLangMap = parsed.sotdLangMap && typeof parsed.sotdLangMap === 'object' ? parsed.sotdLangMap : {};
           if (!Array.isArray(merged.profile.handle_history)) merged.profile.handle_history = [];
           // Migrate previous cached brand strings & demo defaults seamlessly to Kodo Scent Forum (@kodo_forum)
-          if (merged.profile.handle === '@sillage_guest' || merged.profile.handle === '@sillage_forum') {
+          if (merged.profile.handle === '@scent trail_guest' || merged.profile.handle === '@scent trail_forum') {
             merged.profile.handle = '@kodo_forum';
           }
-          if (merged.profile.nickname === '暗房試香師' || merged.profile.nickname === 'Sillage 創辦人') {
+          if (merged.profile.nickname === '暗房試香師' || merged.profile.nickname === 'Kodo 創辦人') {
             merged.profile.nickname = 'Kodo 創辦人';
           }
           (merged.posts || []).forEach((p) => {
-            if (p.handle === '@sillage_forum') p.handle = '@kodo_forum';
-            if (p.author === 'Sillage 創辦人') p.author = 'Kodo 創辦人';
             if (p.title) p.title = sanitizeLegacyBrandText(p.title);
             if (p.body) p.body = sanitizeLegacyBrandText(p.body);
-            if (typeof p.photo === 'string' && p.photo.includes('SILLAGE%20VERIFIED%20SHOT')) {
-              p.photo = p.photo.replace(/SILLAGE%20VERIFIED%20SHOT/g, 'KODO%20VERIFIED%20SHOT');
-            }
             if (!Array.isArray(p.photos) || !p.photos.length) {
               const seedMatch = SEED_POSTS.find((sp) => sp.id === p.id);
               if (seedMatch && seedMatch.photos) p.photos = [...seedMatch.photos];
@@ -3675,8 +3594,8 @@
               p.spec.shipping = seedMatch?.spec?.shipping || '';
             }
             (p.comments || []).forEach((cm) => {
-              if (cm.handle === '@sillage_forum') cm.handle = '@kodo_forum';
-              if (cm.author === 'Sillage 創辦人') cm.author = 'Kodo 創辦人';
+              if (cm.handle === '@scent trail_forum') cm.handle = '@kodo_forum';
+              if (cm.author === 'Kodo 創辦人') cm.author = 'Kodo 創辦人';
               if (cm.text) cm.text = sanitizeLegacyBrandText(cm.text);
             });
           });
@@ -3688,8 +3607,8 @@
           });
           // Backfill newly added seed SOTDs (sotd-4..sotd-8) + weather mini-cards + real translations
           (merged.sotdPosts || []).forEach((s) => {
-            if (s.handle === '@sillage_forum') s.handle = '@kodo_forum';
-            if (s.author === 'Sillage 創辦人') s.author = 'Kodo 創辦人';
+            if (s.handle === '@scent trail_forum') s.handle = '@kodo_forum';
+            if (s.author === 'Kodo 創辦人') s.author = 'Kodo 創辦人';
             if (s.note) s.note = sanitizeLegacyBrandText(s.note);
             const seedS = SEED_SOTD.find((ss) => ss.id === s.id);
             if (!s.weather && seedS && seedS.weather) s.weather = { ...seedS.weather };
@@ -3714,9 +3633,6 @@
             });
           });
           merged.weatherCity = { ...defaults.weatherCity, ...(parsed.weatherCity || {}) };
-          if (!merged.batchUsage || merged.batchUsage.month !== getCurrentMonthKey()) {
-            merged.batchUsage = { month: getCurrentMonthKey(), used: 0, bonus: 0 };
-          }
           merged.previewThemeId = null;
           const allKnownThemeIds = [...window.THEMES.map((th) => th.id), ...merged.customThemes.map((ct) => ct.id)];
           if (!allKnownThemeIds.includes(merged.themeId)) {
@@ -4190,7 +4106,7 @@
           ['黑茶', 'black tea'], ['無花果', 'fig'], ['雪松', 'cedarwood'], ['柏樹', 'cypress'],
           ['苔蘚', 'moss'], ['白麝香', 'white musk'], ['岩蘭草', 'vetiver'], ['檀香木', 'sandalwood'],
           ['杜松子', 'juniper berries'], ['乳香', 'olibanum'], ['玫瑰', 'rose'], ['烏木', 'oud'],
-          ['留香', 'longevity'], ['擴香', 'sillage'], ['前調', 'top notes'], ['中調', 'heart notes'],
+          ['留香', 'longevity'], ['擴香', 'scent trail'], ['前調', 'top notes'], ['中調', 'heart notes'],
           ['尾調', 'drydown'], ['手腕', 'wrists'], ['後頸', 'nape'], ['濕冷', 'damp chilly'],
           ['陰雨天', 'rainy day'], ['辦公室', 'office'], ['面交', 'in-person meetup'], ['貨到付款', 'COD'],
           ['原盒', 'original box'], ['水位', 'fill level'], ['專櫃', 'boutique'], ['很迷人', 'captivating']
@@ -4347,11 +4263,10 @@
       function updateHeaderChrome() {
         const L = t();
         document.documentElement.lang = state.lang === 'zh-TW' ? 'zh-Hant' : state.lang === 'zh-CN' ? 'zh-Hans' : state.lang;
-        document.getElementById('lang-select').value = state.lang;
+        const langSel = document.getElementById('lang-select');
+        if (langSel) langSel.value = state.lang;
         const brandSubEl = document.getElementById('header-brand-sub');
         if (brandSubEl) brandSubEl.textContent = L.brandSub;
-        const dmLabelEl = document.getElementById('nav-dm-label');
-        if (dmLabelEl) dmLabelEl.textContent = L.navMessages;
         const fTitle = document.getElementById('footer-brand-title');
         if (fTitle) fTitle.textContent = `Kodo Scent Forum · ${L.brandSub}`;
         const fPhil = document.getElementById('footer-brand-philosophy');
@@ -4359,52 +4274,55 @@
 
         // Country status badge
         const badgeText = document.getElementById('nav-country-text');
-        if (state.countryFilterMode === 'all') {
-          badgeText.textContent = L.allCountries;
-        } else if (state.regionQuickLabel) {
-          badgeText.textContent = state.regionQuickLabel;
-        } else {
-          const codes = state.selectedCountries;
-          if (codes.length <= 2) {
-            badgeText.textContent = codes.join(' · ');
+        if (badgeText) {
+          if (state.countryFilterMode === 'all') {
+            badgeText.textContent = L.allCountries;
+          } else if (state.regionQuickLabel) {
+            badgeText.textContent = state.regionQuickLabel;
           } else {
-            badgeText.textContent = `${codes[0]}·${codes[1]} +${codes.length - 2}`;
+            const codes = state.selectedCountries;
+            if (codes.length <= 2) {
+              badgeText.textContent = codes.join(' · ');
+            } else {
+              badgeText.textContent = `${codes[0]}·${codes[1]} +${codes.length - 2}`;
+            }
           }
         }
 
-        // Tiered Unread Dot Logic:
-        // 1) Official @kodo_forum 1-on-1 DM: ALWAYS alerts unconditionally
-        // 2) Regular member DM: only if memberDms is ON and thread is not muted
-        // 3) Official Announcements: only if officialAnnouncements is ON and hasUnreadAnnouncement
+        // Tiered Unread Dot Logic (rendered on Center Bottom Tab "✉️ 訊息"):
         const hasOfficialDmUnread = state.dms.some((d) => isOfficialDmThread(d) && ((d.unreadCount || 0) > 0 || d.unread));
         const hasMemberDmUnread =
           state.notifications.memberDms &&
           state.dms.some((d) => !isOfficialDmThread(d) && !d.muted && ((d.unreadCount || 0) > 0 || d.unread));
         const hasAnnUnread = Boolean(state.notifications.officialAnnouncements && state.hasUnreadAnnouncement);
         const showNavDot = hasOfficialDmUnread || hasMemberDmUnread || hasAnnUnread;
-        document.getElementById('dm-unread-dot').classList.toggle('hidden', !showNavDot);
 
         // Toggle ad-free class on body for Lite & Pro plans
         document.body.classList.toggle('plan-ad-free', state.plan === 'lite' || state.plan === 'pro');
 
-        // Bottom 5 tabs
+        // Bottom 5 tabs — Center 3rd Slot is ✉️ 訊息 (with unread red dot)
         const tabs = [
           { id: 'forum', icon: '✦', label: L.tabs.forum },
           { id: 'sotd', icon: '✧', label: L.tabs.sotd },
-          { id: 'batch', icon: '◷', label: L.tabs.batch },
+          { id: 'messages', icon: '✉️', label: L.tabs.messages, isCenter: true, unread: showNavDot },
           { id: 'calendar', icon: '☁', label: L.tabs.calendar },
           { id: 'settings', icon: '◎', label: L.tabs.settings }
         ];
         const navGrid = document.getElementById('bottom-nav-grid');
-        navGrid.innerHTML = tabs
-          .map((tab) => {
-            const active = state.activeTab === tab.id;
-            return `<button type="button" data-tab="${tab.id}" class="flex flex-col items-center justify-center py-1.5 rounded-xl transition-all" style="color: ${active ? 'var(--text)' : 'var(--muted)'}; background: ${active ? 'var(--accent-soft)' : 'transparent'};">
-              <span class="text-[15px] leading-none mb-1">${tab.icon}</span>
-              <span class="text-[10.5px] font-medium tracking-wide">${esc(tab.label)}</span>
-            </button>`;
-          })
-          .join('');
+        if (navGrid) {
+          navGrid.innerHTML = tabs
+            .map((tab) => {
+              const active = state.activeTab === tab.id;
+              return `<button type="button" data-tab="${tab.id}" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-all" style="color: ${active ? 'var(--text)' : 'var(--muted)'}; background: ${active ? 'var(--accent-soft)' : 'transparent'};">
+                <span class="relative text-[15px] leading-none mb-1">
+                  ${tab.icon}
+                  ${tab.unread ? `<span id="nav-msg-unread-dot" class="absolute -top-1 -right-2 w-2.5 h-2.5 rounded-full bg-rose-500 border-2" style="border-color: var(--bg);"></span>` : ''}
+                </span>
+                <span class="text-[10.5px] font-medium tracking-wide truncate max-w-full px-0.5">${esc(tab.label)}</span>
+              </button>`;
+            })
+            .join('');
+        }
       }
 
       /* ======================================================================
@@ -4887,278 +4805,169 @@
       }
 
       /* ======================================================================
-         10. Tab 3: 【批號】 Pure Manufacturing Date Batch Decoder
+         10. Tab 3 (Center Slot): 【✉️ 訊息】 LINE-Style 2-Layer Messages & Official Announcements
+             Includes Master Toggle for Member DMs + Per-Chat 🔔 提醒中 / 🔕 已靜音 + Official Mandatory Lock
          ====================================================================== */
-      function getBatchRemaining() {
-        const planInfo = window.SILLAGE_CONFIG.plans[state.plan];
-        if (planInfo.batchLimit === Infinity) return Infinity;
-        const total = planInfo.batchLimit + (state.batchUsage.bonus || 0);
-        return Math.max(0, total - (state.batchUsage.used || 0));
-      }
-
-      function getBatchBrandHint(brandObj) {
-        if (!brandObj) return '';
-        if (brandObj.customHint) {
-          return brandObj.customHint[state.lang] || brandObj.customHint.en || brandObj.customHint['zh-TW'];
-        }
-        const meta = (window.BATCH_GROUP_META && window.BATCH_GROUP_META[brandObj.group]) || window.BATCH_GROUP_META.independent;
-        return (meta && meta.hint && (meta.hint[state.lang] || meta.hint.en || meta.hint['zh-TW'])) || '';
-      }
-
-      function formatBottleAge(ageObj) {
-        if (!ageObj) return '—';
-        const y = ageObj.years || 0;
-        const m = ageObj.months || 0;
-        if (state.lang === 'en') {
-          if (y === 0 && m === 0) return '< 1 month';
-          return [y ? `${y} yr${y > 1 ? 's' : ''}` : '', m ? `${m} mo` : ''].filter(Boolean).join(' ');
-        }
-        if (state.lang === 'ja') {
-          if (y === 0 && m === 0) return '1ヶ月未満';
-          return `${y ? y + '年' : ''}${m ? m + 'ヶ月' : ''}`;
-        }
-        if (y === 0 && m === 0) return state.lang === 'zh-CN' ? '未满 1 个月' : '未滿 1 個月';
-        const moUnit = state.lang === 'zh-CN' ? '个月' : '個月';
-        return `約 ${y ? y + ' 年 ' : ''}${m ? m + ' ' + moUnit : ''}`.trim();
-      }
-
-      function renderBatchAutocompleteItems(queryStr) {
-        const q = String(queryStr || '').trim().toLowerCase();
-        const list = (window.BATCH_BRANDS || []).filter((b) => {
-          if (!q) return true;
-          const hay = `${b.name} ${b.aliases || ''}`.toLowerCase();
-          return hay.includes(q);
-        });
-        if (!list.length) {
-          return `<div class="px-3 py-2.5 text-[11px]" style="color: var(--muted);">查無內建品牌「${esc(queryStr)}」— 可直接按解析開啟回報與 CheckFresh 交叉查詢</div>`;
-        }
-        return list
-          .slice(0, 14)
-          .map((b) => {
-            const grp = (window.BATCH_GROUP_META && window.BATCH_GROUP_META[b.group]) || window.BATCH_GROUP_META.independent;
-            const grpTxt = grp.label[state.lang] || grp.label.en || '';
-            const selected = b.id === state.batchSelectedBrand;
-            return `<button type="button" data-pick-batch-brand="${esc(b.id)}" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs border-b last:border-b-0 transition-colors hover:opacity-90" style="background: ${selected ? 'var(--accent-soft)' : 'var(--surface)'}; border-color: var(--border); color: var(--text);">
-              <div class="min-w-0">
-                <div class="font-medium truncate">${esc(b.name)}</div>
-                ${b.aliases ? `<div class="text-[10px] truncate" style="color: var(--muted);">${esc(b.aliases.split(' ').slice(0, 3).join(' · '))}</div>` : ''}
-              </div>
-              <span class="text-[9.5px] px-2 py-0.5 rounded-full border shrink-0" style="border-color: var(--border); color: var(--muted);">${esc(grpTxt)}</span>
-            </button>`;
-          })
-          .join('');
-      }
-
-      function renderBatchTab() {
+      function renderMessagesTab() {
         const L = t();
-        const selectedBrand = (window.BATCH_BRANDS || []).find((b) => b.id === state.batchSelectedBrand) || null;
-        const brandInputVal = state.batchBrandQuery != null ? state.batchBrandQuery : (selectedBrand ? selectedBrand.name : '');
-        const remaining = getBatchRemaining();
-        const totalAllowed = window.SILLAGE_CONFIG.plans[state.plan].batchLimit + (state.batchUsage.bonus || 0);
-        const res = state.batchLastResult;
-        const brandHint = selectedBrand ? getBatchBrandHint(selectedBrand) : '';
+        const subTab = state.messagesSubTab || 'private';
+        const q = (state.messagesSearch || '').trim().toLowerCase();
+        const totalUnread = state.dms.reduce((acc, d) => {
+          if (isOfficialDmThread(d)) return acc + (d.unreadCount || (d.unread ? 1 : 0));
+          if (!state.notifications.memberDms || d.muted) return acc;
+          return acc + (d.unreadCount || (d.unread ? 1 : 0));
+        }, 0);
 
-        const confBadge = (conf) => {
-          if (conf === 'high') return { text: L.batchConfHigh, cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' };
-          if (conf === 'medium') return { text: L.batchConfMed, cls: 'bg-amber-500/15 text-amber-200 border-amber-400/35' };
-          return { text: L.batchConfEst, cls: 'bg-sky-500/15 text-sky-200 border-sky-400/35' };
-        };
+        const filteredThreads = state.dms.filter((d) => {
+          if (!q) return true;
+          const lastTxt = d.messages.length ? d.messages[d.messages.length - 1].text : '';
+          return `${d.name} ${d.handle} ${lastTxt}`.toLowerCase().includes(q);
+        });
 
         return `
-        <!-- Pure Manufacturing Date Disclaimer Banner -->
-        <div class="rounded-2xl p-3.5 border flex items-center gap-2.5" style="background: var(--surface-2); border-color: var(--border-strong);">
-          <span class="text-base">◷</span>
-          <div class="text-xs font-medium tracking-wide">${esc(L.batchDisclaimer)}</div>
-        </div>
+        <section class="card-darkroom overflow-hidden">
+          <!-- Messages Top Header & Dual Sub-Tabs -->
+          <div class="p-4 border-b space-y-3" style="border-color: var(--border);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 class="font-editorial text-xl font-semibold">✉️ ${esc(L.dmHeading)}</h2>
+                ${totalUnread > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-rose-500 text-white leading-none">${totalUnread}</span>` : ''}
+              </div>
+              <span class="text-[10.5px]" style="color: var(--muted);">LINE 雙層對話</span>
+            </div>
 
-        <!-- Decoder Form (Live Keystroke Brand Autocomplete + 6-Group 58-Brand Engine) -->
-        <section class="card-darkroom p-4 space-y-3.5">
-          <div class="flex items-center justify-between gap-2 text-[11px]" style="color: var(--muted);">
-            <span>${
-              state.plan === 'free'
-                ? esc(L.batchQuotaFree(remaining, totalAllowed))
-                : esc(L.batchQuotaPaid(window.SILLAGE_CONFIG.plans[state.plan].label))
-            }</span>
-            <span class="font-mono text-[10px] opacity-80">${(window.BATCH_BRANDS || []).length} Houses</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-msg-tab="private" class="py-2 rounded-xl text-xs font-medium border transition-all ${subTab === 'private' ? 'pill-active' : ''}" style="${subTab === 'private' ? '' : 'background: var(--surface-2); border-color: var(--border); color: var(--text-soft);'}">${esc(L.dmTabPrivate)}</button>
+              <button type="button" data-msg-tab="official" class="relative py-2 rounded-xl text-xs font-medium border transition-all inline-flex items-center justify-center gap-1.5 ${subTab === 'official' ? 'pill-active' : ''}" style="${subTab === 'official' ? '' : 'background: var(--surface-2); border-color: var(--border); color: var(--text-soft);'}">
+                <span>${esc(L.dmTabOfficial)}</span>
+                ${state.notifications.officialAnnouncements && state.hasUnreadAnnouncement ? `<span class="w-2 h-2 rounded-full bg-rose-500"></span>` : ''}
+              </button>
+            </div>
           </div>
 
-          <form id="batch-decode-form" class="space-y-3">
-            <!-- Keystroke Real-Time Brand Autocomplete -->
-            <div class="relative">
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="batch-brand-input" class="text-xs font-medium" style="color: var(--text-soft);">${esc(L.batchBrandLabel)}</label>
-                ${selectedBrand ? `<span class="text-[10px] px-2 py-0.5 rounded-full border" style="background: var(--surface-2); border-color: var(--border); color: var(--muted);">${esc(((window.BATCH_GROUP_META[selectedBrand.group] || window.BATCH_GROUP_META.independent).label[state.lang]) || '')}</span>` : ''}
-              </div>
-              <div class="relative">
-                <input id="batch-brand-input" type="text" autocomplete="off" value="${esc(brandInputVal)}" placeholder="${esc(L.batchBrandPh)}" class="input-darkroom w-full pl-3 pr-8 py-2.5 text-xs" />
-                <button type="button" id="batch-brand-clear" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs opacity-65 hover:opacity-100" style="color: var(--muted);" aria-label="Clear">✕</button>
-              </div>
-              <div id="batch-brand-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);">
-                ${renderBatchAutocompleteItems(brandInputVal)}
-              </div>
-            </div>
-
-            <!-- Batch Code Input + Brand Position & Length Hint -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5 gap-2">
-                <label for="batch-code-input" class="text-xs font-medium" style="color: var(--text-soft);">${esc(L.batchCodeLabel)}</label>
-                <button type="button" id="batch-fill-sample" class="${selectedBrand ? '' : 'hidden'} text-[11px] underline shrink-0" style="color: var(--accent);">
-                  ${esc(L.batchSampleHint)} <span id="batch-sample-val">${esc(selectedBrand ? selectedBrand.sample : '')}</span>
-                </button>
-              </div>
-              <input id="batch-code-input" type="text" autocomplete="off" placeholder="${esc(L.batchCodePlaceholder)}" class="input-darkroom w-full px-3 py-2.5 text-sm font-mono uppercase tracking-wider" />
-              <div id="batch-brand-hint" class="${brandHint ? '' : 'hidden'} mt-1.5 px-2.5 py-1.5 rounded-lg text-[11px] leading-relaxed border" style="background: var(--surface-2); border-color: var(--border); color: var(--muted);">
-                💡 ${esc(brandHint)}
-              </div>
-            </div>
-
-            <button type="submit" class="btn-primary w-full py-2.5 text-xs font-semibold">${esc(L.batchDecodeBtn)}</button>
-          </form>
-
           ${
-            state.batchLastError
-              ? `<div class="p-3 rounded-xl text-xs border space-y-2" style="background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.3); color: #fda4af;">
-                  <div>${esc(state.batchLastError)}</div>
-                </div>`
-              : ''
-          }
-        </section>
-
-        <!-- Clean Restrained Info-Row Decode Result (Manufacturing Date + Bottle Age + Confidence) -->
-        ${
-          res
-            ? (() => {
-                const cb = confBadge(res.confidence);
-                const mfgDisplay = res.day
-                  ? `${res.year} / ${pad2(res.month)} / ${pad2(res.day)}`
-                  : `${res.year} / ${pad2(res.month)}`;
-                return `<section class="card-darkroom p-4 space-y-3">
-                  <div class="flex items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border);">
-                    <div>
-                      <div class="text-sm font-semibold">${esc(res.brand)}</div>
-                      <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${esc((res.groupLabel && (res.groupLabel[state.lang] || res.groupLabel.en)) || '')}</div>
-                    </div>
-                    <span class="font-mono text-xs px-2.5 py-1 rounded-lg border" style="background: var(--surface-2); border-color: var(--border); color: var(--text);">${esc(res.code)}</span>
+            subTab === 'private'
+              ? `<!-- Master Toggle Switch for General Member Private Messages -->
+                <div class="px-4 py-3 border-b flex items-center justify-between gap-3" style="background: var(--surface-2); border-color: var(--border);">
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold">${esc(L.dmMemberNotifTitle)}</div>
+                    <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${
+                      state.notifications.memberDms ? esc(L.dmMemberNotifOn) : esc(L.dmMemberNotifOff)
+                    }</div>
                   </div>
-
-                  <div class="divide-y text-xs" style="border-color: var(--border);">
-                    <div class="py-2 flex items-center justify-between gap-3">
-                      <span style="color: var(--muted);">${esc(L.batchYear)}</span>
-                      <span class="font-medium font-mono">${esc(res.year)}</span>
-                    </div>
-                    <div class="py-2 flex items-center justify-between gap-3">
-                      <span style="color: var(--muted);">${esc(L.batchMfgDate)}</span>
-                      <span class="font-medium font-mono">${esc(mfgDisplay)}${res.day ? '' : ` <span class="text-[10.5px] font-sans" style="color:var(--muted);">(${esc(L.batchDayMonthOnly)})</span>`}</span>
-                    </div>
-                    <div class="py-2 flex items-center justify-between gap-3">
-                      <span style="color: var(--muted);">${esc(L.batchAgeLabel)}</span>
-                      <span class="font-medium">${esc(formatBottleAge(res.age))}</span>
-                    </div>
-                    <div class="py-2 flex items-center justify-between gap-3">
-                      <span style="color: var(--muted);">${esc(L.batchConfidenceLabel)}</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10.5px] font-medium border ${cb.cls}">${esc(cb.text)}</span>
-                    </div>
-                  </div>
-                </section>`;
-              })()
-            : ''
-        }
-
-        <!-- Unlisted / Niche Brand Explanation + Batch Report Form + CheckFresh Quick Link -->
-        ${
-          state.batchUnlistedInfo || state.batchLastError
-            ? `<section class="card-darkroom p-4 space-y-3">
-                <div class="space-y-1">
-                  <div class="text-xs font-semibold" style="color: #e4c589;">◈ ${esc(L.batchUnlistedTitle)}</div>
-                  <p class="text-[11.5px] leading-relaxed" style="color: var(--muted);">${esc(L.batchUnlistedDesc)}</p>
+                  <button type="button" role="switch" aria-checked="${state.notifications.memberDms ? 'true' : 'false'}" id="dm-toggle-member-notif" class="toggle-track ${state.notifications.memberDms ? 'is-on' : ''}">
+                    <span class="toggle-knob"></span>
+                  </button>
                 </div>
 
-                <a href="https://www.checkfresh.com/" target="_blank" rel="noopener noreferrer" class="btn-ghost w-full py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5">
-                  <span>${esc(L.batchCheckFreshBtn)}</span>
-                  <span class="text-[10px] opacity-75">↗</span>
-                </a>
-
-                <form id="batch-report-form" class="pt-2.5 border-t space-y-2" style="border-color: var(--border);">
-                  <div class="text-xs font-medium">${esc(L.batchReportTitle)}</div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <input name="brand" required type="text" value="${esc((state.batchUnlistedInfo && state.batchUnlistedInfo.brand) || brandInputVal)}" placeholder="${esc(L.batchReportBrandPh)}" class="input-darkroom px-2.5 py-2 text-xs" />
-                    <input name="code" required type="text" value="${esc((state.batchUnlistedInfo && state.batchUnlistedInfo.code) || '')}" placeholder="${esc(L.batchReportCodePh)}" class="input-darkroom px-2.5 py-2 text-xs font-mono uppercase" />
+                <!-- Search Conversations -->
+                <div class="px-4 py-2.5 border-b" style="border-color: var(--border);">
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+                    <input id="msg-list-search" type="search" value="${esc(state.messagesSearch || '')}" placeholder="${esc(L.dmSearchPlaceholder)}" class="input-darkroom w-full pl-9 pr-3 py-2 text-xs rounded-full" />
                   </div>
-                  <input name="labelDate" required type="text" placeholder="${esc(L.batchReportDatePh)}" class="input-darkroom w-full px-2.5 py-2 text-xs" />
-                  <button type="submit" class="btn-primary w-full py-2 text-xs font-semibold">${esc(L.batchReportBtn)}</button>
-                </form>
-              </section>`
-            : ''
-        }
+                </div>
 
-        <!-- Free-Only Standard 300x250 Ad Slot Below Batch Result -->
-        ${renderAdSlot('300x250')}`;
+                <!-- Vertical LINE Contact List with Per-Member 🔔 提醒中 / 🔕 已靜音 Toggle -->
+                <div class="divide-y" style="border-color: var(--border);">
+                  ${
+                    filteredThreads.length
+                      ? filteredThreads
+                          .map((d) => {
+                            const lastMsg = d.messages.length ? d.messages[d.messages.length - 1] : null;
+                            const unreadNum = d.unreadCount != null ? d.unreadCount : d.unread ? 1 : 0;
+                            const isOff = isOfficialDmThread(d);
+                            const isEffectivelyMuted = !isOff && (d.muted || !state.notifications.memberDms);
+                            return `<div class="px-4 py-3.5 flex items-center gap-3 transition-colors" style="border-color: var(--border);">
+                              <button type="button" data-msg-open-chat="${esc(d.id)}" class="flex-1 min-w-0 text-left flex items-center gap-3 hover:opacity-95">
+                                <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-semibold border shrink-0" style="background: var(--surface-2); border-color: ${isOff ? 'rgba(47,140,255,0.45)' : 'var(--border-strong)'};">${esc(d.name.slice(0, 1))}</div>
+                                <div class="flex-1 min-w-0">
+                                  <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                      <span class="text-[13.5px] font-semibold truncate">${esc(d.name)}</span>
+                                      ${isOff ? `<span class="verified-tick" title="${esc(L.officialBadge)}">✓</span>` : ''}
+                                    </div>
+                                    <span class="text-[10.5px] shrink-0" style="color: var(--muted);">${esc(lastMsg ? lastMsg.time : '')}</span>
+                                  </div>
+                                  <div class="flex items-center justify-between gap-2 mt-1">
+                                    <p class="text-xs truncate" style="color: var(--muted);">${esc(lastMsg ? lastMsg.text : '')}</p>
+                                    ${
+                                      unreadNum > 0 && !isEffectivelyMuted
+                                        ? `<span class="min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[10.5px] font-semibold inline-flex items-center justify-center shrink-0">${unreadNum}</span>`
+                                        : ''
+                                    }
+                                  </div>
+                                  ${
+                                    isOff
+                                      ? `<div class="mt-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30">🛡️ ${esc(L.dmOfficialMandatory)}</span></div>`
+                                      : ''
+                                  }
+                                </div>
+                              </button>
+                              ${
+                                isOff
+                                  ? ''
+                                  : `<button type="button" data-toggle-thread-mute="${esc(d.id)}" class="px-2.5 py-1.5 rounded-full text-[10.5px] font-medium border shrink-0 whitespace-nowrap" style="background: ${d.muted ? 'rgba(244,63,94,0.12)' : 'var(--surface-2)'}; border-color: ${d.muted ? 'rgba(244,63,94,0.35)' : 'var(--border-strong)'}; color: ${d.muted ? '#fda4af' : 'var(--text-soft)'};">${d.muted ? esc(L.dmMutedBtn) : esc(L.dmRemindingBtn)}</button>`
+                              }
+                            </div>`;
+                          })
+                          .join('')
+                      : `<div class="p-8 text-center text-xs" style="color: var(--muted);">${esc(L.dmEmpty)}</div>`
+                  }
+                </div>
+
+                <!-- Mandatory Policy Note -->
+                <div class="px-4 py-3 border-t text-[11px] leading-relaxed" style="background: rgba(47, 140, 255, 0.06); border-color: var(--border); color: var(--text-soft);">
+                  ${esc((window.KODO_CONFIG.notifications && window.KODO_CONFIG.notifications.policyNote[state.lang]) || '')}
+                </div>`
+              : `<!-- Official Announcements Tab with Notification Switch -->
+                <div class="px-4 py-3 border-b flex items-center justify-between gap-3" style="background: var(--surface-2); border-color: var(--border);">
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold">${esc(L.dmAnnNotifTitle)}</div>
+                    <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${
+                      state.notifications.officialAnnouncements ? esc(L.dmAnnNotifOn) : esc(L.dmAnnNotifOff)
+                    }</div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="${state.notifications.officialAnnouncements ? 'true' : 'false'}" id="dm-toggle-ann-notif" class="toggle-track ${state.notifications.officialAnnouncements ? 'is-on' : ''}">
+                    <span class="toggle-knob"></span>
+                  </button>
+                </div>
+                <div class="p-4 space-y-3">
+                  ${getEffectiveAnnouncements()
+                    .map(
+                      (a) => `<article class="card-subtle p-3.5 space-y-2">
+                        <div class="flex items-center justify-between text-[10.5px] gap-2">
+                          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium inline-flex items-center gap-1"><span class="verified-tick">✓</span> ${esc(a.author || 'Kodo Scent Forum 官方')} · ${esc(a.tag)}</span>
+                          <span style="color: var(--muted);">${esc(a.date)}</span>
+                        </div>
+                        <div class="text-sm font-semibold">${esc(a.title)}</div>
+                        <p class="text-xs leading-relaxed whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
+                      </article>`
+                    )
+                    .join('')}
+                </div>`
+          }
+        </section>`;
       }
 
       /* ======================================================================
-         11. Tab 4: 【用香日曆】 Pure Darkroom Calendar (Highlight ONLY on Top Privacy Badge)
-             + 3-Level Default Location Linkage + Open-Meteo Forecast Mini-Card
+         11. Tab 4: 【用香日曆】 Pure Darkroom Calendar + Global Open-Meteo Geocoding
          ====================================================================== */
-      function resolveDefaultLocationInfo(locObj) {
-        const loc = locObj || state.defaultLocation || { countryCode: 'TW', cityId: 'tw-ntpc', districtId: 'zhonghe', customDistrict: '' };
-        const hierarchy = window.LOCATION_HIERARCHY || [];
-        const country = hierarchy.find((c) => c.code === loc.countryCode) || hierarchy[0];
-        const city = (country && country.cities.find((ct) => ct.id === loc.cityId)) || (country && country.cities[0]);
-        const isCustom = loc.districtId === '__custom__';
-        const district = !isCustom && city ? city.districts.find((d) => d.id === loc.districtId) || city.districts[0] : null;
-
-        const cName = country ? (country.name[state.lang] || country.name.en) : loc.countryCode;
-        const ctName = city ? (city.name[state.lang] || city.name.en) : '';
-        const dName = isCustom
-          ? (loc.customDistrict || '').trim()
-          : (district ? (district.name[state.lang] || district.name.en) : '');
-
-        const parts = [cName, ctName, dName].filter(Boolean);
-        return {
-          countryCode: country ? country.code : 'TW',
-          countryName: cName,
-          cityName: ctName,
-          districtName: dName,
-          fullLabel: parts.join(' / '),
-          lat: district ? district.lat : (city ? city.lat : 24.9994),
-          lon: district ? district.lon : (city ? city.lon : 121.4988),
-          cityFallbackUsed: Boolean(isCustom && dName)
-        };
-      }
-
-      async function syncWeatherFromDefaultLocation(showFeedback) {
-        const info = resolveDefaultLocationInfo(state.defaultLocation);
-        let lat = info.lat;
-        let lon = info.lon;
-        let cityFallbackUsed = info.cityFallbackUsed;
-
-        // If custom district was typed, try geocoding district + city; if unavailable, fall back cleanly to city coordinates
-        if (info.cityFallbackUsed && info.districtName) {
-          try {
-            const hits = await window.searchWeatherCities(`${info.districtName} ${info.cityName}`, state.lang);
-            if (hits && hits.length && Math.abs(hits[0].lat - info.lat) < 1.5 && Math.abs(hits[0].lon - info.lon) < 1.5) {
-              lat = hits[0].lat;
-              lon = hits[0].lon;
-              cityFallbackUsed = false;
-            }
-          } catch (_e) {
-            cityFallbackUsed = true;
-          }
-        }
-
+      async function setGlobalDefaultLocation(placeObj, showFeedback) {
+        if (!placeObj) return;
+        const cleanName = placeObj.name || placeObj.shortName || placeObj.nameEn || '';
         state.weatherCity = {
-          name: info.fullLabel,
-          nameEn: info.fullLabel,
-          fullLabel: info.fullLabel,
-          country: info.countryCode,
-          lat,
-          lon,
-          cityFallbackUsed
+          name: cleanName,
+          nameEn: placeObj.nameEn || cleanName,
+          country: placeObj.country || 'TW',
+          lat: placeObj.lat,
+          lon: placeObj.lon,
+          timezone: placeObj.timezone || 'auto'
         };
         saveState();
         await loadWeatherForCity(state.weatherCity);
         if (showFeedback) {
-          showToast(cityFallbackUsed ? `📍 ${info.fullLabel}（${t().locCityFallbackNote}）` : `📍 ${info.fullLabel}`);
+          showToast(`📍 ${cleanName}`);
         }
       }
       async function loadWeatherForCity(cityObj) {
@@ -5211,8 +5020,7 @@
           : null;
 
         const targetDateForForm = state.calendarAddMode === 'tomorrow' ? tomorrowStr : todayStr;
-        const locInfo = resolveDefaultLocationInfo(state.defaultLocation);
-        const cityLabel = city.fullLabel || ((state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name) || locInfo.fullLabel;
+        const cityLabel = (state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name;
         const liveCardObj = wData && wData.current ? {
           city: cityLabel,
           temp: wData.current.temp,
@@ -5230,17 +5038,12 @@
             <p class="text-[11.5px] leading-relaxed" style="color: var(--muted);">${esc(L.calPrivacySub)}</p>
           </div>
 
-          <!-- Open-Meteo Global Live Forecast Mini-Card & 3-Level Location Linkage -->
+          <!-- Open-Meteo Global Live Forecast Mini-Card & Place Switcher (Clean Place Name Only, Zero Coordinates) -->
           <div class="card-subtle p-3.5 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">${esc(L.calWeatherTitle)}</div>
-              <span class="text-[10.5px] px-2 py-0.5 rounded-full border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">📍 ${esc(cityLabel)}</span>
+              <span class="text-[10.5px] px-2 py-0.5 rounded-full border truncate max-w-[230px]" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">📍 ${esc(cityLabel)}</span>
             </div>
-            ${
-              city.cityFallbackUsed
-                ? `<div class="text-[10.5px] px-2.5 py-1 rounded-lg border" style="background: rgba(214,178,116,0.10); border-color: rgba(214,178,116,0.32); color: #ebd1a7;">ℹ️ ${esc(L.locCityFallbackNote)}</div>`
-                : ''
-            }
 
             ${liveCardObj ? renderWeatherMiniCard(liveCardObj, false) : ''}
 
@@ -5385,7 +5188,7 @@
       }
 
       /* ======================================================================
-         12. Tab 5: 【我的與設定】 Profile, Content Management, Tiers, 8 Themes,
+         12. Tab 5: 【個人設定】 Profile, Content Management, Tiers, 8 Themes,
              Pro BG, 52-Country Filter, Private Monthly Scent Journal
          ====================================================================== */
       function isMineItem(item) {
@@ -5570,11 +5373,9 @@
         const defaultThemes = window.THEMES.filter((th) => th.tier === 'free');
         const proThemes = window.THEMES.filter((th) => th.tier === 'pro').map((th) => getThemeById(th.id));
         const customThemeObjs = getAllCustomThemeObjects();
-        const loc = state.defaultLocation || { countryCode: 'TW', cityId: 'tw-ntpc', districtId: 'zhonghe', customDistrict: '' };
-        const hierarchy = window.LOCATION_HIERARCHY || [];
-        const selCountryObj = hierarchy.find((c) => c.code === loc.countryCode) || hierarchy[0];
-        const selCityObj = (selCountryObj && selCountryObj.cities.find((ct) => ct.id === loc.cityId)) || (selCountryObj && selCountryObj.cities[0]);
-        const locSummary = resolveDefaultLocationInfo(loc);
+        const activeLocName = (state.lang === 'en' || state.lang === 'ja')
+          ? (state.weatherCity.nameEn || state.weatherCity.name)
+          : state.weatherCity.name;
 
         return `
         <!-- 1. Profile: Unlimited Nickname + @ID Rename Limit (3rd+ Ad) -->
@@ -5585,7 +5386,7 @@
               <span class="px-2 py-0.5 rounded-full text-[10px] border" style="background: var(--surface-2); border-color: var(--border); color: ${cloudSyncStatus === 'online' ? '#6ee7b7' : 'var(--muted)'};">${
                 cloudSyncStatus === 'online' ? esc(L.cloudOnline) : esc(L.cloudLocal)
               }</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold uppercase border" style="background: var(--accent-soft); border-color: var(--border-strong);">${esc(window.SILLAGE_CONFIG.plans[state.plan].label)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold uppercase border" style="background: var(--accent-soft); border-color: var(--border-strong);">${esc(window.KODO_CONFIG.plans[state.plan].label)}</span>
             </div>
           </div>
 
@@ -5627,7 +5428,7 @@
           <div class="space-y-2">
             ${['free', 'lite', 'pro']
               .map((pid) => {
-                const p = window.SILLAGE_CONFIG.plans[pid];
+                const p = window.KODO_CONFIG.plans[pid];
                 const active = state.plan === pid;
                 const priceText = state.billingCycle === 'yearly'
                   ? (p.yearlyPrice[state.lang] || p.yearlyPrice.en)
@@ -5719,51 +5520,32 @@
           </div>
         </section>
 
-        <!-- 4. Default Location (3-Level Cascading: Country → City → District + Open-Meteo Calendar Sync) -->
+        <!-- 4. Default Location (100% Global Open-Meteo Geocoding Live Typeahead — Clean Place Names Only, Zero Coordinates Shown) -->
         <section class="card-darkroom p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="text-sm font-semibold">📍 ${esc(L.locSection)}</h2>
-              <p class="text-[11px] mt-0.5" style="color: var(--muted);">${esc(L.locSub)}</p>
-            </div>
-            <span class="text-[10.5px] px-2 py-0.5 rounded-full border shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">${esc(locSummary.fullLabel)}</span>
+          <div class="space-y-1">
+            <h2 class="text-sm font-semibold">📍 ${esc(L.locSection)}</h2>
+            <p class="text-[11px] leading-relaxed" style="color: var(--muted);">${esc(L.locSub)}</p>
           </div>
 
-          <form id="default-location-form" class="space-y-2.5">
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locCountry)}</label>
-                <select id="loc-country-select" class="input-darkroom w-full px-2 py-2 text-xs">
-                  ${hierarchy
-                    .map((c) => `<option value="${esc(c.code)}" ${c.code === selCountryObj.code ? 'selected' : ''}>${esc(c.name[state.lang] || c.name.en)}</option>`)
-                    .join('')}
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locCity)}</label>
-                <select id="loc-city-select" class="input-darkroom w-full px-2 py-2 text-xs">
-                  ${(selCountryObj ? selCountryObj.cities : [])
-                    .map((ct) => `<option value="${esc(ct.id)}" ${selCityObj && ct.id === selCityObj.id ? 'selected' : ''}>${esc(ct.name[state.lang] || ct.name.en)}</option>`)
-                    .join('')}
-                </select>
-              </div>
-              <div>
-                <label class="block text-[10.5px] mb-1" style="color: var(--muted);">${esc(L.locDistrict)}</label>
-                <select id="loc-district-select" class="input-darkroom w-full px-2 py-2 text-xs">
-                  ${(selCityObj ? selCityObj.districts : [])
-                    .map((d) => `<option value="${esc(d.id)}" ${loc.districtId === d.id ? 'selected' : ''}>${esc(d.name[state.lang] || d.name.en)}</option>`)
-                    .join('')}
-                  <option value="__custom__" ${loc.districtId === '__custom__' ? 'selected' : ''}>${esc(L.locCustomOption)}</option>
-                </select>
-              </div>
-            </div>
+          <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background: var(--surface-2); border-color: var(--border);">
+            <span class="text-[11px]" style="color: var(--muted);">${esc(L.locGlobalCurrent)}</span>
+            <span id="global-loc-current-label" class="font-semibold truncate">📍 ${esc(activeLocName)}</span>
+          </div>
 
-            <div id="loc-custom-wrap" class="${loc.districtId === '__custom__' ? '' : 'hidden'}">
-              <input id="loc-custom-district-input" type="text" value="${esc(loc.customDistrict || '')}" placeholder="${esc(L.locCustomPh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
-            </div>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+            <input id="global-loc-search-input" type="search" autocomplete="off" placeholder="${esc(L.locGlobalPh)}" class="input-darkroom w-full pl-8 pr-3 py-2.5 text-xs" />
+            <div id="global-loc-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);"></div>
+          </div>
 
-            <button type="submit" class="btn-primary w-full py-2 text-xs font-semibold">${esc(L.locSyncBtn)}</button>
-          </form>
+          <div class="space-y-1.5">
+            <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.locQuickLabel)}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(window.QUICK_CITIES || [])
+                .map((qc, idx) => `<button type="button" data-global-quick-loc="${idx}" class="px-2.5 py-1 rounded-full text-[11px] border transition-colors" style="background: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--surface-2)'}; color: ${qc.name === state.weatherCity.name ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--border)'};">${esc(state.lang === 'en' ? qc.nameEn : qc.name)}</button>`)
+                .join('')}
+            </div>
+          </div>
         </section>
 
         <!-- 5. 52-Country & City Feed Filter (Plain Description + Popular Quick Bar) -->
@@ -6048,8 +5830,8 @@
                       <div class="flex items-center gap-1.5 shrink-0">
                         ${
                           isOfficialDmThread(curThread)
-                            ? `<span class="px-2 py-1 rounded-full text-[10px] font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap">${esc(L.dmOfficialMandatory)}</span>`
-                            : `<button type="button" data-toggle-thread-mute="${curThread.id}" class="px-2.5 py-1 rounded-full text-[10.5px] border whitespace-nowrap" style="background: ${curThread.muted ? 'rgba(244,63,94,0.12)' : 'var(--surface-2)'}; border-color: ${curThread.muted ? 'rgba(244,63,94,0.35)' : 'var(--border)'}; color: ${curThread.muted ? '#fda4af' : 'var(--text-soft)'};">${curThread.muted ? esc(L.dmMutedBtn) : esc(L.dmMuteChatBtn)}</button>`
+                            ? `<span class="px-2 py-1 rounded-full text-[10px] font-medium bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap">🛡️ ${esc(L.dmOfficialMandatory)}</span>`
+                            : `<button type="button" data-toggle-thread-mute="${curThread.id}" class="px-2.5 py-1 rounded-full text-[10.5px] font-medium border whitespace-nowrap" style="background: ${curThread.muted ? 'rgba(244,63,94,0.12)' : 'var(--surface-2)'}; border-color: ${curThread.muted ? 'rgba(244,63,94,0.35)' : 'var(--border-strong)'}; color: ${curThread.muted ? '#fda4af' : 'var(--text-soft)'};">${curThread.muted ? esc(L.dmMutedBtn) : esc(L.dmRemindingBtn)}</button>`
                         }
                         <button type="button" data-close-modal class="w-8 h-8 rounded-full border text-xs flex items-center justify-center shrink-0" style="background: var(--surface-2); border-color: var(--border);" aria-label="${esc(L.close)}">✕</button>
                       </div>
@@ -6176,7 +5958,7 @@
                             }
                           </div>
                           <div class="shrink-0 px-4 py-2.5 border-t text-[10.5px] leading-relaxed" style="background: var(--surface); border-color: var(--border); color: var(--muted);">
-                            ${esc((window.SILLAGE_CONFIG.notifications && window.SILLAGE_CONFIG.notifications.policyNote[state.lang]) || '')}
+                            ${esc((window.KODO_CONFIG.notifications && window.KODO_CONFIG.notifications.policyNote[state.lang]) || '')}
                           </div>`
                         : `<!-- Official Announcements Tab (Centralized Official Announcement Notification Toggle) -->
                           <div class="shrink-0 px-4 py-2.5 border-b flex items-center justify-between gap-2" style="background: var(--surface); border-color: var(--border);">
@@ -6271,7 +6053,7 @@
             <h3 class="text-sm font-semibold">${isEdit ? esc(L.editPostTitle) : esc(L.postModalTitle)}</h3>
             <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center" style="border-color: var(--border);">✕</button>
           </div>
-          <form id="create-post-form" class="p-4 space-y-3">
+          <form id="create-post-form" novalidate class="p-4 space-y-3">
             <div>
               <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.selectBoard)}</label>
               <select id="new-post-board" name="board" ${isEdit ? 'disabled' : ''} class="input-darkroom w-full px-3 py-2 text-xs ${isEdit ? 'opacity-70' : ''}">
@@ -6391,7 +6173,7 @@
             <h3 class="text-sm font-semibold">${isEdit ? esc(L.sotdEditTitle) : esc(L.sotdPublishBtn)}</h3>
             <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center" style="border-color: var(--border);">✕</button>
           </div>
-          <form id="create-sotd-form" class="p-4 space-y-3">
+          <form id="create-sotd-form" novalidate class="p-4 space-y-3">
             <div>
               <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdFragrance)}</label>
               <input id="composer-title-input" name="fragrance" required type="text" value="${esc(curFrag)}" placeholder="${esc(L.sotdFragrancePh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
@@ -6442,6 +6224,8 @@
 
             <!-- Per-Post Pro Visual Effect Selector & Live Preview -->
             ${renderPostEffectPickerBlock(selFx, curFrag || L.sotdFragrancePh, curNote || L.sotdNotePh, activeModal.effectMeta)}
+
+            <div id="sotd-form-err" class="hidden text-xs text-rose-400 p-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10"></div>
 
             <div class="flex gap-2 pt-1">
               <button type="button" data-close-modal class="btn-ghost flex-1 py-2.5 text-xs">${esc(L.cancel)}</button>
@@ -6722,9 +6506,13 @@
         const main = document.getElementById('app-main');
         if (state.activeTab === 'forum') main.innerHTML = renderForumTab();
         else if (state.activeTab === 'sotd') main.innerHTML = renderSotdTab();
-        else if (state.activeTab === 'batch') main.innerHTML = renderBatchTab();
+        else if (state.activeTab === 'messages') main.innerHTML = renderMessagesTab();
         else if (state.activeTab === 'calendar') main.innerHTML = renderCalendarTab();
         else if (state.activeTab === 'settings') main.innerHTML = renderSettingsTab();
+        else {
+          state.activeTab = 'forum';
+          main.innerHTML = renderForumTab();
+        }
         bindMainEvents();
       }
 
@@ -7029,162 +6817,86 @@
           });
         });
 
-        // Batch decoder events (Live Keystroke Autocomplete + 6-Group 58-Brand Engine + Unlisted Report)
-        const batchBrandInp = document.getElementById('batch-brand-input');
-        const batchDropdown = document.getElementById('batch-brand-dropdown');
-        const batchBrandClear = document.getElementById('batch-brand-clear');
-
-        function bindBatchDropdownItems() {
-          if (!batchDropdown) return;
-          batchDropdown.querySelectorAll('[data-pick-batch-brand]').forEach((btn) => {
-            btn.addEventListener('mousedown', (e) => {
-              e.preventDefault();
-              const bid = btn.getAttribute('data-pick-batch-brand');
-              const bObj = (window.BATCH_BRANDS || []).find((x) => x.id === bid);
-              if (!bObj) return;
-              state.batchSelectedBrand = bObj.id;
-              state.batchBrandQuery = bObj.name;
-              state.batchLastError = null;
-              state.batchUnlistedInfo = null;
-              batchDropdown.classList.add('hidden');
-              saveState();
-              renderApp();
-              document.getElementById('batch-code-input')?.focus();
-            });
-          });
-        }
-        if (batchBrandInp && batchDropdown) {
-          bindBatchDropdownItems();
-          batchBrandInp.addEventListener('focus', () => {
-            batchDropdown.innerHTML = renderBatchAutocompleteItems(batchBrandInp.value);
-            bindBatchDropdownItems();
-            batchDropdown.classList.remove('hidden');
-          });
-          batchBrandInp.addEventListener('input', (e) => {
-            const val = e.target.value;
-            state.batchBrandQuery = val;
-            const exact = (window.BATCH_BRANDS || []).find((b) => b.name.toLowerCase() === val.trim().toLowerCase());
-            state.batchSelectedBrand = exact ? exact.id : '';
-            batchDropdown.innerHTML = renderBatchAutocompleteItems(val);
-            bindBatchDropdownItems();
-            batchDropdown.classList.remove('hidden');
-            // Live update hint & sample button without losing input focus
-            const hintEl = document.getElementById('batch-brand-hint');
-            const sampleBtn = document.getElementById('batch-fill-sample');
-            const sampleVal = document.getElementById('batch-sample-val');
-            if (exact) {
-              if (hintEl) { hintEl.textContent = '💡 ' + getBatchBrandHint(exact); hintEl.classList.remove('hidden'); }
-              if (sampleBtn && sampleVal) { sampleVal.textContent = exact.sample; sampleBtn.classList.remove('hidden'); }
-            } else {
-              if (hintEl) hintEl.classList.add('hidden');
-              if (sampleBtn) sampleBtn.classList.add('hidden');
+        // Center Tab: Messages (LINE 2-Layer Contact List + Master Member DM Switch + Per-Chat Mute + Announcements Switch)
+        main.querySelectorAll('[data-msg-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.messagesSubTab = btn.getAttribute('data-msg-tab');
+            if (state.messagesSubTab === 'official') {
+              const anns = getEffectiveAnnouncements();
+              if (anns.length) state.lastSeenAnnouncementId = String(anns[0].id);
+              state.hasUnreadAnnouncement = false;
             }
-          });
-          batchBrandInp.addEventListener('blur', () => {
-            setTimeout(() => batchDropdown.classList.add('hidden'), 140);
-          });
-        }
-        if (batchBrandClear && batchBrandInp) {
-          batchBrandClear.addEventListener('click', () => {
-            state.batchSelectedBrand = '';
-            state.batchBrandQuery = '';
-            batchBrandInp.value = '';
-            if (batchDropdown) {
-              batchDropdown.innerHTML = renderBatchAutocompleteItems('');
-              bindBatchDropdownItems();
-              batchDropdown.classList.remove('hidden');
-            }
-            batchBrandInp.focus();
-          });
-        }
-        const batchSampleBtn = document.getElementById('batch-fill-sample');
-        if (batchSampleBtn) {
-          batchSampleBtn.addEventListener('click', () => {
-            const b = (window.BATCH_BRANDS || []).find((x) => x.id === state.batchSelectedBrand);
-            const inp = document.getElementById('batch-code-input');
-            if (b && inp) {
-              inp.value = b.sample;
-              inp.focus();
-            }
-          });
-        }
-        const batchForm = document.getElementById('batch-decode-form');
-        if (batchForm) {
-          batchForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const code = document.getElementById('batch-code-input').value.trim();
-            const rawBrand = (document.getElementById('batch-brand-input')?.value || '').trim();
-            const remaining = getBatchRemaining();
-            if (remaining <= 0) {
-              openModal({
-                type: 'ad-unlock',
-                title: '本月免費批號查詢已達 5 次上限',
-                desc: '觀看 3 秒贊助短廣告即可免費增加 +3 次批號查詢額度，或切換 Lite / Pro 方案。',
-                onUnlock: () => {
-                  state.batchUsage.bonus += window.SILLAGE_CONFIG.limits.adBatchBonus;
-                  saveState();
-                  showToast('已解鎖 +3 次批號查詢額度！');
-                  renderApp();
-                }
-              });
-              return;
-            }
-            const targetKey = state.batchSelectedBrand || rawBrand;
-            const decoded = window.decodePerfumeBatch(targetKey, code);
-            if (!decoded.ok) {
-              state.batchLastResult = null;
-              if (decoded.unlisted) {
-                state.batchUnlistedInfo = { brand: rawBrand, code };
-                state.batchLastError = null;
-              } else {
-                state.batchUnlistedInfo = { brand: rawBrand, code };
-                state.batchLastError = t()[decoded.errorKey === 'batch_err_short' ? 'batchErrShort' : 'batchErrFormat'];
-              }
-              renderApp();
-              return;
-            }
-            state.batchUsage.used += 1;
-            state.batchLastResult = decoded;
-            state.batchLastError = null;
-            state.batchUnlistedInfo = null;
             saveState();
             renderApp();
           });
-        }
-        const batchReportForm = document.getElementById('batch-report-form');
-        if (batchReportForm) {
-          batchReportForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const rep = {
-              id: genUuid(),
-              brand: batchReportForm.brand.value.trim(),
-              code: batchReportForm.code.value.trim().toUpperCase(),
-              labelDate: batchReportForm.labelDate.value.trim(),
-              handle: state.profile.handle,
-              createdAt: new Date().toISOString()
-            };
-            try {
-              const arr = JSON.parse(localStorage.getItem('kodo_batch_reports_v1') || '[]');
-              arr.unshift(rep);
-              localStorage.setItem('kodo_batch_reports_v1', JSON.stringify(arr.slice(0, 60)));
-            } catch (_e) {}
-            if (supabaseClient) {
-              try {
-                await supabaseClient.from('messages').insert({
-                  id: genUuid(),
-                  sender_handle: state.profile.handle,
-                  sender_name: state.profile.nickname,
-                  receiver_handle: '@kodo_forum',
-                  content: `【📮 未收錄批號回報】品牌：${rep.brand} · 批號：${rep.code} · 中文標製造日期：${rep.labelDate}`,
-                  is_official: false,
-                  created_at: rep.createdAt
-                });
-              } catch (_e) {}
-            }
-            showToast('✓ 已提交批號與中文標日期回報給 @kodo_forum！');
-            batchReportForm.reset();
+        });
+        const memberNotifSwitch = document.getElementById('dm-toggle-member-notif');
+        if (memberNotifSwitch) {
+          memberNotifSwitch.addEventListener('click', () => {
+            state.notifications.memberDms = !state.notifications.memberDms;
+            saveState();
+            showToast(
+              state.notifications.memberDms
+                ? '🔔 已開啟「接收一般香友私訊通知」'
+                : '🔕 已關閉「接收一般香友私訊通知」（官方 @kodo_forum 仍強制提醒）'
+            );
+            renderApp();
           });
         }
+        const mainAnnNotifSwitch = document.getElementById('dm-toggle-ann-notif');
+        if (mainAnnNotifSwitch) {
+          mainAnnNotifSwitch.addEventListener('click', () => {
+            state.notifications.officialAnnouncements = !state.notifications.officialAnnouncements;
+            saveState();
+            showToast(
+              state.notifications.officialAnnouncements
+                ? '🔔 已開啟「接收官方公告通知」'
+                : '🔕 已關閉「接收官方公告通知」（官方 @kodo_forum 一對一私訊仍強制提醒）'
+            );
+            renderApp();
+          });
+        }
+        const msgListSearch = document.getElementById('msg-list-search');
+        if (msgListSearch) {
+          msgListSearch.addEventListener('input', (e) => {
+            state.messagesSearch = e.target.value;
+            renderApp();
+            const el = document.getElementById('msg-list-search');
+            if (el) {
+              el.focus();
+              el.setSelectionRange(el.value.length, el.value.length);
+            }
+          });
+        }
+        main.querySelectorAll('[data-msg-open-chat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeDmId = btn.getAttribute('data-msg-open-chat');
+            const th = state.dms.find((d) => d.id === state.activeDmId);
+            if (th) {
+              th.unread = false;
+              th.unreadCount = 0;
+            }
+            saveState();
+            updateHeaderChrome();
+            openModal({ type: 'dm', tab: 'private', layer: 'chat', search: '' });
+          });
+        });
+        main.querySelectorAll('[data-toggle-thread-mute]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tid = btn.getAttribute('data-toggle-thread-mute');
+            const th = state.dms.find((d) => d.id === tid);
+            if (!th) return;
+            if (isOfficialDmThread(th)) {
+              showToast('🛡️ 來自 Kodo Scent Forum 官方（@kodo_forum ✓）的私訊為強制提醒，無法靜音。');
+              return;
+            }
+            th.muted = !th.muted;
+            saveState();
+            showToast(th.muted ? `🔕 已靜音與 ${th.name} 的對話` : `🔔 已恢復 ${th.name} 的對話提醒`);
+            renderApp();
+          });
+        });
 
         // Calendar events
         const weatherForm = document.getElementById('weather-city-form');
@@ -7241,8 +6953,9 @@
             const date = calAddForm.date.value;
             const dayW = weatherState.data?.days?.find((d) => d.date === date);
             const curW = weatherState.data?.current;
-            const locInfo = resolveDefaultLocationInfo(state.defaultLocation);
-            const cityLabel = state.weatherCity.fullLabel || locInfo.fullLabel;
+            const cityLabel = (state.lang === 'en' || state.lang === 'ja')
+              ? (state.weatherCity.nameEn || state.weatherCity.name)
+              : state.weatherCity.name;
             const weatherSnap = dayW
               ? {
                   city: cityLabel,
@@ -7349,7 +7062,7 @@
                 from: prevHandle,
                 to: val,
                 changedAt: nowIso,
-                method: state.profile.handleChanges > window.SILLAGE_CONFIG.limits.freeHandleChanges ? '看廣告解鎖' : '免費額度'
+                method: state.profile.handleChanges > window.KODO_CONFIG.limits.freeHandleChanges ? '看廣告解鎖' : '免費額度'
               });
               saveState();
               cloudSync.upsertProfile();
@@ -7357,7 +7070,7 @@
               renderApp();
             };
 
-            if (state.profile.handleChanges >= window.SILLAGE_CONFIG.limits.freeHandleChanges && state.plan === 'free') {
+            if (state.profile.handleChanges >= window.KODO_CONFIG.limits.freeHandleChanges && state.plan === 'free') {
               openModal({
                 type: 'ad-unlock',
                 title: '@ID 第 3 次起需看廣告變更',
@@ -7511,7 +7224,7 @@
             }
             saveState();
             cloudSync.upsertProfile();
-            showToast(`✓ ${window.SILLAGE_CONFIG.plans[state.plan].label}`);
+            showToast(`✓ ${window.KODO_CONFIG.plans[state.plan].label}`);
             renderApp();
           });
         });
@@ -7643,58 +7356,60 @@
         const cGrid = document.getElementById('country-list-grid');
         if (cGrid) bindCountryToggleButtons(cGrid);
 
-        // 3-Level Default Location Cascading Selector (Country → City → District + Calendar Open-Meteo Sync)
-        const locCountrySel = document.getElementById('loc-country-select');
-        const locCitySel = document.getElementById('loc-city-select');
-        const locDistSel = document.getElementById('loc-district-select');
-        const locForm = document.getElementById('default-location-form');
-        if (locCountrySel) {
-          locCountrySel.addEventListener('change', (e) => {
-            const cObj = (window.LOCATION_HIERARCHY || []).find((c) => c.code === e.target.value) || window.LOCATION_HIERARCHY[0];
-            const firstCity = cObj.cities[0];
-            const firstDist = firstCity && firstCity.districts[0];
-            state.defaultLocation = {
-              countryCode: cObj.code,
-              cityId: firstCity ? firstCity.id : '',
-              districtId: firstDist ? firstDist.id : '__custom__',
-              customDistrict: ''
-            };
-            saveState();
-            renderApp();
-          });
-        }
-        if (locCitySel) {
-          locCitySel.addEventListener('change', (e) => {
-            const cObj = (window.LOCATION_HIERARCHY || []).find((c) => c.code === state.defaultLocation.countryCode) || window.LOCATION_HIERARCHY[0];
-            const ctObj = cObj.cities.find((ct) => ct.id === e.target.value) || cObj.cities[0];
-            const firstDist = ctObj && ctObj.districts[0];
-            state.defaultLocation.cityId = ctObj.id;
-            state.defaultLocation.districtId = firstDist ? firstDist.id : '__custom__';
-            state.defaultLocation.customDistrict = '';
-            saveState();
-            renderApp();
-          });
-        }
-        if (locDistSel) {
-          locDistSel.addEventListener('change', (e) => {
-            state.defaultLocation.districtId = e.target.value;
-            const wrap = document.getElementById('loc-custom-wrap');
-            if (wrap) wrap.classList.toggle('hidden', e.target.value !== '__custom__');
-            saveState();
-          });
-        }
-        if (locForm) {
-          locForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (state.defaultLocation.districtId === '__custom__') {
-              const custInp = document.getElementById('loc-custom-district-input');
-              state.defaultLocation.customDistrict = custInp ? custInp.value.trim() : '';
+        // 100% Global Open-Meteo Geocoding Live Typeahead Search in 個人設定 (Zero Exposed Coordinates)
+        const globalLocInput = document.getElementById('global-loc-search-input');
+        const globalLocDrop = document.getElementById('global-loc-dropdown');
+        let globalLocDebounce = null;
+        if (globalLocInput && globalLocDrop) {
+          globalLocInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim();
+            clearTimeout(globalLocDebounce);
+            if (!q) {
+              globalLocDrop.classList.add('hidden');
+              globalLocDrop.innerHTML = '';
+              return;
             }
-            saveState();
-            await syncWeatherFromDefaultLocation(true);
-            renderApp();
+            globalLocDrop.innerHTML = `<div class="px-3 py-2.5 text-xs" style="color: var(--muted);">${esc(t().locGlobalSearching)}</div>`;
+            globalLocDrop.classList.remove('hidden');
+            globalLocDebounce = setTimeout(async () => {
+              const results = await window.searchWeatherCities(q, state.lang);
+              if (!results || !results.length) {
+                globalLocDrop.innerHTML = `<div class="px-3 py-2.5 text-xs" style="color: var(--muted);">${esc(t().locGlobalNoResult)}</div>`;
+                return;
+              }
+              globalLocDrop.innerHTML = results
+                .map(
+                  (r, idx) => `<button type="button" data-pick-global-loc="${idx}" class="w-full px-3 py-2.5 text-left text-xs flex items-center justify-between gap-2 border-b last:border-b-0 hover:opacity-90" style="border-color: var(--border); color: var(--text);">
+                    <span class="truncate">📍 ${esc(r.name)}</span>
+                    <span class="text-[10px] font-mono shrink-0" style="color: var(--muted);">${esc(r.country || '')}</span>
+                  </button>`
+                )
+                .join('');
+              globalLocDrop.querySelectorAll('[data-pick-global-loc]').forEach((btn) => {
+                btn.addEventListener('mousedown', async (ev) => {
+                  ev.preventDefault();
+                  const chosen = results[Number(btn.getAttribute('data-pick-global-loc'))];
+                  if (!chosen) return;
+                  globalLocDrop.classList.add('hidden');
+                  globalLocInput.value = '';
+                  await setGlobalDefaultLocation(chosen, true);
+                  renderApp();
+                });
+              });
+            }, 260);
+          });
+          globalLocInput.addEventListener('blur', () => {
+            setTimeout(() => globalLocDrop.classList.add('hidden'), 180);
           });
         }
+        main.querySelectorAll('[data-global-quick-loc]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const c = window.QUICK_CITIES[Number(btn.getAttribute('data-global-quick-loc'))];
+            if (!c) return;
+            await setGlobalDefaultLocation(c, true);
+            renderApp();
+          });
+        });
       }
 
       function applyRegionShortcut(shortcutId) {
@@ -7726,7 +7441,7 @@
               }
               state.selectedCountries.splice(idx, 1);
             } else {
-              if (state.selectedCountries.length >= window.SILLAGE_CONFIG.limits.maxSelectedCountries) {
+              if (state.selectedCountries.length >= window.KODO_CONFIG.limits.maxSelectedCountries) {
                 showToast('Max 10 regions allowed');
                 return;
               }
@@ -7810,8 +7525,13 @@
         const dmBackBtn = document.getElementById('dm-back-to-list');
         if (dmBackBtn) {
           dmBackBtn.addEventListener('click', () => {
-            activeModal.layer = 'list';
-            renderModal();
+            if (state.activeTab === 'messages') {
+              closeModal();
+              renderApp();
+            } else {
+              activeModal.layer = 'list';
+              renderModal();
+            }
           });
         }
         // Per-thread Mute toggle (strictly blocked for @kodo_forum official thread)
@@ -7829,6 +7549,7 @@
             saveState();
             showToast(th.muted ? `🔕 已靜音與 ${th.name} 的對話` : `🔔 已恢復 ${th.name} 的對話提醒`);
             renderModal();
+            if (state.activeTab === 'messages') renderApp();
           });
         });
         const dmReplyForm = document.getElementById('dm-reply-form');
@@ -8070,101 +7791,121 @@
 
         const createPostForm = document.getElementById('create-post-form');
         if (createPostForm) {
+          const showPostErr = (msg) => {
+            const errEl = document.getElementById('post-form-err');
+            if (errEl) {
+              errEl.textContent = msg;
+              errEl.classList.remove('hidden');
+              errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast(msg);
+          };
+
           createPostForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const L = t();
-            const errEl = document.getElementById('post-form-err');
-            const board = createPostForm.board.value;
-            const title = createPostForm.title.value.trim();
-            const body = createPostForm.body.value.trim();
-            const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
-            let spec = null;
+            try {
+              const L = t();
+              const errEl = document.getElementById('post-form-err');
+              if (errEl) errEl.classList.add('hidden');
+              const board = (createPostForm.board && !createPostForm.board.disabled && createPostForm.board.value) || activeModal.board || 'review';
+              const title = (createPostForm.title && createPostForm.title.value || '').trim();
+              const body = (createPostForm.body && createPostForm.body.value || '').trim();
+              const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
+              let spec = null;
 
-            if (board === 'secondhand') {
-              const brand = createPostForm.specBrand.value.trim();
-              const item = createPostForm.specItem.value.trim();
-              const ml = createPostForm.specMl.value.trim();
-              const year = createPostForm.specYear.value.trim();
-              const price = Number(createPostForm.specPrice.value);
-              const negotiable = createPostForm.specNegotiable.value || '';
-              const shipping = createPostForm.specShipping ? (createPostForm.specShipping.value || '') : '';
-              const fill = createPostForm.specFill.value.trim();
-
-              if (!brand || !item || !ml || !year || !price || !fill) {
-                errEl.textContent = L.specRequiredErr;
-                errEl.classList.remove('hidden');
+              if (!title || !body) {
+                showPostErr(L.postRequiredErr);
                 return;
               }
-              if (!photos.length) {
-                errEl.textContent = L.photoRequiredErr;
-                errEl.classList.remove('hidden');
-                return;
-              }
-              const agreeCb = document.getElementById('secondhand-agree-checkbox');
-              if (agreeCb && !agreeCb.checked) {
-                errEl.textContent = L.shDisclaimerAgreeErr;
-                errEl.classList.remove('hidden');
-                return;
-              }
-              spec = { brand, item, ml, year, price, negotiable, shipping, fill };
-            }
 
-            const selectedFx = activeModal.selectedEffect || 'none';
-            const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
-            if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
-              showToast(L.fxProLockBanner);
-              return;
-            }
+              if (board === 'secondhand') {
+                const brand = (createPostForm.specBrand && createPostForm.specBrand.value || '').trim();
+                const item = (createPostForm.specItem && createPostForm.specItem.value || '').trim();
+                const ml = (createPostForm.specMl && createPostForm.specMl.value || '').trim();
+                const year = (createPostForm.specYear && createPostForm.specYear.value || '').trim();
+                const price = Number(createPostForm.specPrice && createPostForm.specPrice.value);
+                const negotiable = (createPostForm.specNegotiable && createPostForm.specNegotiable.value) || '';
+                const shipping = (createPostForm.specShipping && createPostForm.specShipping.value) || '';
+                const fill = (createPostForm.specFill && createPostForm.specFill.value || '').trim();
 
-            if (activeModal.type === 'edit-post') {
-              const target = state.posts.find((p) => p.id === activeModal.postId);
-              if (target) {
-                target.title = title;
-                target.body = body;
-                target.effect = selectedFx;
-                target.effectMeta = fxMeta;
-                target.photos = photos;
-                target.photo = photos[0] || null;
-                if (target.translations) delete target.translations;
-                if (target.board === 'secondhand' && spec) {
-                  target.spec = spec;
+                if (!brand || !item || !ml || !year || !price || Number.isNaN(price) || price <= 0 || !fill) {
+                  showPostErr(L.specRequiredErr);
+                  return;
                 }
-                cloudSync.updatePost(target);
+                if (!photos.length) {
+                  showPostErr(L.photoRequiredErr);
+                  return;
+                }
+                const agreeCb = document.getElementById('secondhand-agree-checkbox');
+                if (agreeCb && !agreeCb.checked) {
+                  showPostErr(L.shDisclaimerAgreeErr);
+                  return;
+                }
+                spec = { brand, item, ml, year, price, negotiable, shipping, fill };
               }
-              saveState();
-              closeModal();
-              showToast('✓ ' + L.saveChanges);
-              renderApp();
-              return;
-            }
 
-            const createdPost = {
-              id: genUuid(),
-              isMine: true,
-              board,
-              effect: selectedFx,
-              effectMeta: fxMeta,
-              author: state.profile.nickname,
-              handle: state.profile.handle,
-              country: state.weatherCity.country || 'TW',
-              createdAt: Date.now(),
-              origLang: state.lang,
-              title,
-              body,
-              spec,
-              photos,
-              photo: photos[0] || null,
-              likes: 0,
-              liked: false,
-              comments: []
-            };
-            state.posts.unshift(createdPost);
-            state.board = board;
-            saveState();
-            cloudSync.insertPost(createdPost);
-            closeModal();
-            showToast('✓ ' + L.publish);
-            renderApp();
+              const selectedFx = activeModal.selectedEffect || 'none';
+              const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
+              if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
+                showPostErr(L.fxProLockBanner);
+                return;
+              }
+
+              if (activeModal.type === 'edit-post') {
+                const target = state.posts.find((p) => p.id === activeModal.postId);
+                if (target) {
+                  target.title = title;
+                  target.body = body;
+                  target.effect = selectedFx;
+                  target.effectMeta = fxMeta;
+                  target.photos = photos;
+                  target.photo = photos[0] || null;
+                  if (target.translations) delete target.translations;
+                  if (target.board === 'secondhand' && spec) {
+                    target.spec = spec;
+                  }
+                  cloudSync.updatePost(target);
+                }
+                saveState();
+                closeModal();
+                showToast('✓ ' + L.saveChanges);
+                renderApp();
+                return;
+              }
+
+              const createdPost = {
+                id: genUuid(),
+                isMine: true,
+                board,
+                effect: selectedFx,
+                effectMeta: fxMeta,
+                author: state.profile.nickname,
+                handle: state.profile.handle,
+                country: (state.weatherCity && state.weatherCity.country) || 'TW',
+                createdAt: Date.now(),
+                origLang: state.lang,
+                title,
+                body,
+                spec,
+                photos,
+                photo: photos[0] || null,
+                likes: 0,
+                liked: false,
+                comments: []
+              };
+              state.posts.unshift(createdPost);
+              state.activeTab = 'forum';
+              state.board = board;
+              saveState();
+              cloudSync.insertPost(createdPost);
+              closeModal();
+              showToast('✓ ' + L.publish);
+              renderApp();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+              console.error('Publish post error:', err);
+              showToast('發布過程發生異常，請重試');
+            }
           });
         }
 
@@ -8194,34 +7935,43 @@
           }
         }
 
+        const sotdWeatherInp = document.getElementById('sotd-weather-city-input');
         const sotdWSearchBtn = document.getElementById('sotd-weather-search-btn');
-        if (sotdWSearchBtn) {
-          sotdWSearchBtn.addEventListener('click', async () => {
-            const inp = document.getElementById('sotd-weather-city-input');
-            const resEl = document.getElementById('sotd-weather-results');
-            const q = inp ? inp.value.trim() : '';
-            if (!q) return;
-            const list = await window.searchWeatherCities(q, state.lang);
-            if (!list.length) {
-              showToast(t().weatherNotFound);
-              return;
-            }
-            if (list.length === 1) {
-              fetchAndAttachSotdWeather(list[0]);
-              return;
-            }
-            if (resEl) {
-              resEl.innerHTML = `<div class="space-y-1 p-2 rounded-lg border" style="background: var(--surface); border-color: var(--border);">${list
-                .map((c, idx) => `<button type="button" data-pick-sotd-city="${idx}" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between hover:opacity-80"><span>${esc(c.name)}</span><span class="text-[10px]" style="color: var(--muted);">${esc(c.country || '')}</span></button>`)
-                .join('')}</div>`;
-              resEl.querySelectorAll('[data-pick-sotd-city]').forEach((b) => {
-                b.addEventListener('click', () => {
-                  const chosen = list[Number(b.getAttribute('data-pick-sotd-city'))];
-                  if (chosen) fetchAndAttachSotdWeather(chosen);
-                });
+        const runSotdWeatherSearch = async () => {
+          const resEl = document.getElementById('sotd-weather-results');
+          const q = sotdWeatherInp ? sotdWeatherInp.value.trim() : '';
+          if (!q) return;
+          const list = await window.searchWeatherCities(q, state.lang);
+          if (!list.length) {
+            showToast(t().weatherNotFound);
+            return;
+          }
+          if (list.length === 1) {
+            fetchAndAttachSotdWeather(list[0]);
+            return;
+          }
+          if (resEl) {
+            resEl.innerHTML = `<div class="space-y-1 p-2 rounded-lg border" style="background: var(--surface); border-color: var(--border);">${list
+              .map((c, idx) => `<button type="button" data-pick-sotd-city="${idx}" class="w-full text-left px-2 py-1.5 rounded text-xs flex justify-between hover:opacity-80"><span>📍 ${esc(c.name)}</span><span class="text-[10px]" style="color: var(--muted);">${esc(c.country || '')}</span></button>`)
+              .join('')}</div>`;
+            resEl.querySelectorAll('[data-pick-sotd-city]').forEach((b) => {
+              b.addEventListener('click', () => {
+                const chosen = list[Number(b.getAttribute('data-pick-sotd-city'))];
+                if (chosen) fetchAndAttachSotdWeather(chosen);
               });
+            });
+          }
+        };
+        if (sotdWeatherInp) {
+          sotdWeatherInp.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault();
+              runSotdWeatherSearch();
             }
           });
+        }
+        if (sotdWSearchBtn) {
+          sotdWSearchBtn.addEventListener('click', runSotdWeatherSearch);
         }
         root.querySelectorAll('[data-sotd-quick-city]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -8241,62 +7991,92 @@
 
         const createSotdForm = document.getElementById('create-sotd-form');
         if (createSotdForm) {
+          const showSotdErr = (msg) => {
+            const errEl = document.getElementById('sotd-form-err');
+            if (errEl) {
+              errEl.textContent = msg;
+              errEl.classList.remove('hidden');
+              errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast(msg);
+          };
+
           createSotdForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const L = t();
-            const selectedFx = activeModal.selectedEffect || 'none';
-            const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
-            const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
-            if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
-              showToast(L.fxProLockBanner);
-              return;
-            }
-            if (activeModal.type === 'edit-sotd') {
-              const target = state.sotdPosts.find((s) => s.id === activeModal.sotdId);
-              if (target) {
-                target.fragrance = createSotdForm.fragrance.value.trim();
-                target.layering = createSotdForm.layering.value.trim();
-                target.sprays = Number(createSotdForm.sprays.value) || 2;
-                target.note = createSotdForm.note.value.trim();
-                target.effect = selectedFx;
-                target.effectMeta = fxMeta;
-                target.photos = photos;
-                target.photo = photos[0] || null;
-                target.weather = activeModal.sotdWeather || null;
-                cloudSync.updateSotd(target);
+            try {
+              const L = t();
+              const errEl = document.getElementById('sotd-form-err');
+              if (errEl) errEl.classList.add('hidden');
+              const fragrance = (createSotdForm.fragrance && createSotdForm.fragrance.value || '').trim();
+              const layering = (createSotdForm.layering && createSotdForm.layering.value || '').trim();
+              const sprays = Number(createSotdForm.sprays && createSotdForm.sprays.value) || 2;
+              const note = (createSotdForm.note && createSotdForm.note.value || '').trim();
+
+              if (!fragrance || !note) {
+                showSotdErr(L.sotdRequiredErr);
+                return;
               }
+
+              const selectedFx = activeModal.selectedEffect || 'none';
+              const fxMeta = selectedFx === 'luxury-texture' ? { ...(activeModal.effectMeta || { texture: 'damask', color: '#d6b27c' }) } : null;
+              const photos = Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
+              if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
+                showSotdErr(L.fxProLockBanner);
+                return;
+              }
+              if (activeModal.type === 'edit-sotd') {
+                const target = state.sotdPosts.find((s) => s.id === activeModal.sotdId);
+                if (target) {
+                  target.fragrance = fragrance;
+                  target.layering = layering;
+                  target.sprays = sprays;
+                  target.note = note;
+                  target.effect = selectedFx;
+                  target.effectMeta = fxMeta;
+                  target.photos = photos;
+                  target.photo = photos[0] || null;
+                  target.weather = activeModal.sotdWeather || null;
+                  if (target.translations) delete target.translations;
+                  cloudSync.updateSotd(target);
+                }
+                saveState();
+                closeModal();
+                showToast('✓ ' + L.saveChanges);
+                renderApp();
+                return;
+              }
+              const createdSotd = {
+                id: genUuid(),
+                isMine: true,
+                effect: selectedFx,
+                effectMeta: fxMeta,
+                author: state.profile.nickname,
+                handle: state.profile.handle,
+                country: (state.weatherCity && state.weatherCity.country) || 'TW',
+                origLang: state.lang,
+                createdAt: Date.now(),
+                fragrance,
+                layering,
+                sprays,
+                note,
+                weather: activeModal.sotdWeather || null,
+                photos,
+                photo: photos[0] || null,
+                likes: 0,
+                liked: false
+              };
+              state.sotdPosts.unshift(createdSotd);
+              state.activeTab = 'sotd';
               saveState();
+              cloudSync.insertSotd(createdSotd);
               closeModal();
-              showToast('✓ ' + L.saveChanges);
+              showToast('✓ ' + L.publish);
               renderApp();
-              return;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+              console.error('Publish SOTD error:', err);
+              showToast('發布 SOTD 時發生異常，請重試');
             }
-            const createdSotd = {
-              id: genUuid(),
-              isMine: true,
-              effect: selectedFx,
-              effectMeta: fxMeta,
-              author: state.profile.nickname,
-              handle: state.profile.handle,
-              country: state.weatherCity.country || 'TW',
-              origLang: state.lang,
-              createdAt: Date.now(),
-              fragrance: createSotdForm.fragrance.value.trim(),
-              layering: createSotdForm.layering.value.trim(),
-              sprays: Number(createSotdForm.sprays.value) || 2,
-              note: createSotdForm.note.value.trim(),
-              weather: activeModal.sotdWeather || null,
-              photos,
-              photo: photos[0] || null,
-              likes: 0,
-              liked: false
-            };
-            state.sotdPosts.unshift(createdSotd);
-            saveState();
-            cloudSync.insertSotd(createdSotd);
-            closeModal();
-            showToast('✓ ' + L.publish);
-            renderApp();
           });
         }
 
@@ -8501,14 +8281,6 @@
         openModal({ type: 'country-filter', search: '' });
       });
 
-      document.getElementById('nav-dm-btn').addEventListener('click', () => {
-        syncAdminMessagesIntoState(state, true);
-        saveState();
-        updateHeaderChrome();
-        openModal({ type: 'dm', tab: 'private', layer: 'list', search: '' });
-        cloudSync.hydrateAll(true);
-      });
-
       // Real-time Cross-Tab Listener:
       // 1) Official @kodo_forum 1-on-1 DM: ALWAYS triggers mandatory banner unconditionally
       // 2) Official Announcements: strictly honors Switch A (officialAnnouncements)
@@ -8535,6 +8307,10 @@
         const btn = e.target.closest('[data-tab]');
         if (!btn) return;
         state.activeTab = btn.getAttribute('data-tab');
+        if (state.activeTab === 'messages') {
+          syncAdminMessagesIntoState(state, true);
+          cloudSync.hydrateAll(true);
+        }
         saveState();
         renderApp();
         window.scrollTo({ top: 0, behavior: 'instant' });
@@ -8608,8 +8384,8 @@
       window.addEventListener('online', () => {
         cloudSync.hydrateAll(true);
       });
-      // Pre-fetch default 3-level location Open-Meteo weather quietly in background
-      syncWeatherFromDefaultLocation(false);
+      // Pre-fetch default global location Open-Meteo weather quietly in background
+      loadWeatherForCity(state.weatherCity);
     })();
   </script>
 </body>
