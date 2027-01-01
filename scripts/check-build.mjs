@@ -107,9 +107,67 @@ try {
     w.LUXURY_COLORS.length >= 5 &&
     w.LUXURY_COLORS.every((lc) => lc.hex && (lc.label || lc.name) && langs.every((lg) => (lc.label || lc.name)[lg]));
   check('config.js Pro 特效／奢華紋理／配色資料結構 4 語系完整（防彈窗 undefined 報錯）', fxOk && texOk && colOk);
+
+  const expectedThemes = [
+    ['arashiyama-hinoki', '#031709', '#141d18', '#bdd0c6', 'forest-mist'],
+    ['kyoto-incense', '#0d0d0f', '#211b1f', '#c7c9d1', 'incense-rise'],
+    ['smoked-iris', '#0e0c12', '#1c1826', '#cac2e0', 'twilight-dust'],
+    ['sandalwood-amber', '#210000', '#4d4646', '#a68771', 'hearth-ember'],
+    ['glacier-white-tea', '#fff7eb', '#ebebeb', '#545050', 'sunbeam-glide'],
+    ['sea-mist-celadon', '#102329', '#233d2e', '#47baa1', 'celadon-tide']
+  ];
+  const themesOk = expectedThemes.every(([id, bg, surf, acc, fxId]) => {
+    const th = (w.THEMES || []).find((x) => x.id === id);
+    return (
+      th &&
+      th.fxId === fxId &&
+      th.vars['--bg'].toLowerCase() === bg &&
+      th.vars['--surface'].toLowerCase() === surf &&
+      th.vars['--accent'].toLowerCase() === acc &&
+      langs.every((lg) => th.name[lg] && th.desc[lg] && th.fxName[lg] && th.fxDesc[lg])
+    );
+  });
+  check('6 套精選主題色票、介紹與專屬主題動態特效 (Theme FX) 完整', themesOk && indexHtml.includes('id="toggle-theme-fx"') && indexHtml.includes('prefers-reduced-motion'));
 } catch (err) {
   check('config.js 執行期資料結構驗證', false, err.message);
 }
+
+// Check item 2, 3, 4, 5, 6, 7 regressions
+const settingsFnStart = indexHtml.indexOf('function renderSettingsTab()');
+const settingsSlice = settingsFnStart >= 0 ? indexHtml.slice(settingsFnStart, settingsFnStart + 9000) : '';
+const idxProfile = settingsSlice.indexOf('id="nickname-form"');
+const idxLocation = settingsSlice.indexOf('id="global-loc-search-input"');
+const idxMgmt = settingsSlice.indexOf('renderContentManagementSection(L)');
+check(
+  '個人設定區塊順序正確（個人檔案 → 預設常用地點 → 我的內容管理）',
+  idxProfile > 0 && idxLocation > idxProfile && idxMgmt > idxLocation
+);
+
+check(
+  '已徹底移除「主題模板投稿」與「自訂背景圖」功能（前後台同步清理）',
+  !indexHtml.includes('submit-theme-form') &&
+    !indexHtml.includes('pro-bg-upload') &&
+    !indexHtml.includes('custom-bg-layer') &&
+    !adminHtml.includes('themeSubmissions') &&
+    !adminHtml.includes('主題投稿審核')
+);
+
+check(
+  '前後台未讀紅點持久化已讀邏輯 ＋ 官方公告詳情彈窗完整',
+  indexHtml.includes('function markDmThreadRead(') &&
+    indexHtml.includes('function markAnnouncementRead(') &&
+    indexHtml.includes("activeModal.type === 'announcement-detail'") &&
+    indexHtml.includes('data-open-announcement=') &&
+    adminHtml.includes('ADMIN_READ_STATE_KEY') &&
+    adminHtml.includes('function markAdminChatRead(') &&
+    adminHtml.includes('function markAdminDisputeRead(')
+);
+
+check(
+  '已移除所有「LINE 雙層對話」等內部開發術語（前後台同步清理）',
+  !/\bLINE\b|LINE-Style|雙層對話|双层对话/.test(indexHtml) &&
+    !/\bLINE\b|LINE-Style|雙層對話|双层对话/.test(adminHtml)
+);
 
 check(
   'SOTD 卡片與留言一鍵翻譯函式與備援機制存在',
@@ -167,7 +225,7 @@ check(
     indexHtml.includes(".eq('owner_handle', myHandle)") &&
     indexHtml.includes('subscribeRealtime()') &&
     adminHtml.includes('window.supabase.createClient(') &&
-    adminHtml.includes('hydrateThemeSubmissionsCloud()')
+    adminHtml.includes('adminCloudSync.hydrateAll(')
 );
 
 console.log(`\n結果摘要：${passed} 通過 / ${failed} 失敗\n`);

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270101d"></script>
+  <script src="./config.js?v=20270102a"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -56,26 +56,187 @@
       letter-spacing: 0.03em;
     }
 
-    /* Custom Pro Background Layer */
-    #custom-bg-layer {
+    /* Signature Ambient Theme FX Stage (GPU-friendly, pointer-events:none, respects prefers-reduced-motion) */
+    #theme-fx-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
+      overflow: hidden;
     }
-    #custom-bg-scrim {
+    #theme-tab-veil {
       position: fixed;
       inset: 0;
-      z-index: 0;
-      background: var(--bg);
+      z-index: 2;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.35s ease, background 0.28s ease;
+      background: radial-gradient(circle at 50% 42%, rgba(202, 194, 224, 0.22), rgba(14, 12, 18, 0.36) 72%);
+      transition: opacity 0.42s ease;
+    }
+    #theme-tab-veil.is-flashing {
+      opacity: 1;
+    }
+
+    /* 1) Arashiyama Hinoki — Forest Mist Drift */
+    @keyframes kodoMistDriftA {
+      0%, 100% { transform: translate3d(-6%, -3%, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(7%, 4%, 0) scale(1.08); opacity: 0.85; }
+    }
+    @keyframes kodoMistDriftB {
+      0%, 100% { transform: translate3d(6%, 5%, 0) scale(1.05); opacity: 0.45; }
+      50% { transform: translate3d(-8%, -4%, 0) scale(0.96); opacity: 0.78; }
+    }
+    @keyframes kodoHinokiBorderBreathe {
+      0%, 100% { border-color: rgba(189, 208, 198, 0.16); box-shadow: 0 0 0 0 rgba(189, 208, 198, 0); }
+      50% { border-color: rgba(189, 208, 198, 0.34); box-shadow: 0 0 18px -6px rgba(130, 196, 158, 0.24); }
+    }
+    .tfx-mist-blob-a {
+      position: absolute;
+      top: -15%;
+      left: -20%;
+      width: 78vw;
+      height: 62vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(189, 208, 198, 0.11) 0%, rgba(44, 96, 66, 0.06) 48%, transparent 72%);
+      will-change: transform, opacity;
+      animation: kodoMistDriftA 22s ease-in-out infinite;
+    }
+    .tfx-mist-blob-b {
+      position: absolute;
+      bottom: -18%;
+      right: -18%;
+      width: 82vw;
+      height: 64vh;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(114, 173, 140, 0.09) 0%, rgba(20, 48, 32, 0.05) 52%, transparent 75%);
+      will-change: transform, opacity;
+      animation: kodoMistDriftB 28s ease-in-out infinite;
+    }
+    body.theme-fx-forest-mist .card-darkroom {
+      animation: kodoHinokiBorderBreathe 7.5s ease-in-out infinite;
+    }
+
+    /* 2) Kyoto Incense — Rising Edge Wisps */
+    @keyframes kodoIncenseEdgeRise {
+      0% { transform: translate3d(0, 16px, 0) scaleY(0.95); opacity: 0.14; }
+      50% { transform: translate3d(6px, -18px, 0) scaleY(1.04); opacity: 0.34; }
+      100% { transform: translate3d(-4px, -48px, 0) scaleY(1.08); opacity: 0.08; }
+    }
+    .tfx-incense-edge {
+      position: absolute;
+      top: 0;
+      width: 110px;
+      height: 58vh;
+      opacity: 0.25;
+      will-change: transform, opacity;
+      animation: kodoIncenseEdgeRise 17s ease-in-out infinite;
+    }
+    .tfx-incense-edge.is-left { left: -12px; }
+    .tfx-incense-edge.is-right { right: -12px; animation-duration: 21s; animation-delay: -7s; }
+
+    /* 3) Smoked Iris — Twilight Violet Dust Motes */
+    @keyframes kodoVioletMoteFloat {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.12; }
+      45% { transform: translate3d(var(--dx, 12px), var(--dy, -22px), 0); opacity: 0.58; }
+      100% { transform: translate3d(calc(var(--dx, 12px) * -0.5), calc(var(--dy, -22px) * 1.6), 0); opacity: 0.08; }
+    }
+    .tfx-iris-mote {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(226, 218, 252, 0.92), rgba(186, 170, 232, 0.2) 70%, transparent);
+      box-shadow: 0 0 8px rgba(202, 194, 224, 0.36);
+      will-change: transform, opacity;
+      animation: kodoVioletMoteFloat var(--dur, 18s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    /* 4) Sandalwood Amber — Hearth Ember Rim Pulse */
+    @keyframes kodoEmberBreathe {
+      0%, 100% { opacity: 0.28; transform: translate3d(0, 0, 0) scale(1); }
+      50% { opacity: 0.58; transform: translate3d(0, -4px, 0) scale(1.04); }
+    }
+    @keyframes kodoEmberCardRim {
+      0%, 100% { box-shadow: inset 0 1px 0 rgba(214, 152, 108, 0.16), 0 0 0 0 rgba(196, 122, 82, 0); }
+      50% { box-shadow: inset 0 1px 0 rgba(235, 172, 124, 0.44), 0 -4px 16px -8px rgba(205, 118, 72, 0.34); }
+    }
+    @keyframes kodoEmberBtnGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(196, 134, 96, 0.14); }
+      50% { box-shadow: 0 0 16px -2px rgba(214, 144, 100, 0.46); }
+    }
+    .tfx-ember-hearth {
+      position: absolute;
+      inset-x: 0;
+      bottom: -20%;
+      height: 55vh;
+      background: radial-gradient(ellipse at 50% 100%, rgba(192, 92, 54, 0.22) 0%, rgba(120, 32, 18, 0.08) 46%, transparent 72%);
+      will-change: transform, opacity;
+      animation: kodoEmberBreathe 9s ease-in-out infinite;
+    }
+    body.theme-fx-hearth-ember .card-darkroom {
+      animation: kodoEmberCardRim 6.5s ease-in-out infinite;
+    }
+    body.theme-fx-hearth-ember .btn-primary {
+      animation: kodoEmberBtnGlow 5.5s ease-in-out infinite;
+    }
+
+    /* 5) Glacier White Tea — Diagonal Sunbeam Glide */
+    @keyframes kodoSunbeamGlide {
+      0% { transform: translate3d(-34%, -8%, 0) rotate(-18deg); opacity: 0.36; }
+      50% { transform: translate3d(28%, 6%, 0) rotate(-18deg); opacity: 0.62; }
+      100% { transform: translate3d(-34%, -8%, 0) rotate(-18deg); opacity: 0.36; }
+    }
+    .tfx-sunbeam {
+      position: absolute;
+      top: -28%;
+      left: -10%;
+      width: 58vw;
+      height: 155vh;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.65) 48%, rgba(255, 245, 224, 0.38) 65%, transparent 100%);
+      will-change: transform, opacity;
+      animation: kodoSunbeamGlide 24s ease-in-out infinite;
+    }
+
+    /* 6) Sea Mist Celadon — Tidal Ripple & Card Glaze Sheen */
+    @keyframes kodoTideWave {
+      0%, 100% { transform: translate3d(-5%, 2%, 0) scale(1); opacity: 0.52; }
+      50% { transform: translate3d(6%, -4%, 0) scale(1.07); opacity: 0.82; }
+    }
+    @keyframes kodoGlazeSweep {
+      0% { transform: translate3d(-120%, 0, 0) skewX(-20deg); opacity: 0; }
+      25% { opacity: 0.45; }
+      100% { transform: translate3d(220%, 0, 0) skewX(-20deg); opacity: 0; }
+    }
+    .tfx-tide-layer {
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(ellipse 68% 42% at 24% 26%, rgba(71, 186, 161, 0.14), transparent 68%),
+        radial-gradient(ellipse 74% 48% at 78% 76%, rgba(44, 134, 118, 0.15), transparent 70%);
+      will-change: transform, opacity;
+      animation: kodoTideWave 20s ease-in-out infinite;
+    }
+    body.theme-fx-celadon-tide .card-darkroom {
+      position: relative;
+      overflow: hidden;
+    }
+    body.theme-fx-celadon-tide .card-darkroom.celadon-glaze-flash::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(164, 240, 224, 0.24), transparent);
+      animation: kodoGlazeSweep 0.68s ease-out forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #theme-fx-stage *,
+      body.theme-fx-forest-mist .card-darkroom,
+      body.theme-fx-hearth-ember .card-darkroom,
+      body.theme-fx-hearth-ember .btn-primary,
+      body.theme-fx-celadon-tide .card-darkroom.celadon-glaze-flash::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     .app-shell {
@@ -247,7 +408,7 @@
       flex-shrink: 0;
     }
 
-    /* Full-Screen Mobile-Width LINE-Style DM Overlay */
+    /* Full-Screen Mobile-Width Private Message Overlay */
     .dm-fullscreen-backdrop {
       position: fixed;
       inset: 0;
@@ -734,9 +895,9 @@
       </linearGradient>
     </defs>
   </svg>
-  <!-- Pro Custom Background Layer -->
-  <div id="custom-bg-layer"></div>
-  <div id="custom-bg-scrim"></div>
+  <!-- Signature Ambient Theme FX Stage (GPU-friendly, pointer-events: none) -->
+  <div id="theme-fx-stage" aria-hidden="true"></div>
+  <div id="theme-tab-veil" aria-hidden="true"></div>
 
   <!-- Theme Full-Page Preview Sticky Control Bar -->
   <div id="theme-preview-bar" class="hidden sticky top-0 z-50 w-full" style="background: var(--accent); color: var(--accent-ink);">
@@ -1066,34 +1227,34 @@
           billingMonthly: '月付',
           billingYearly: '年付（省更多）',
           currentPlanBadge: '✓ 當前方案',
-          themeSection: '沙龍調香主題（點擊 👁 整頁實機預覽）',
-          themeDefaultGroup: '2 款黑白預設主題',
-          themeProGroup: '6 款 Pro 專屬沙龍調香主題',
+          themeSection: '沙龍調香主題與動態特效（點擊 👁 整頁預覽）',
+          themeDefaultGroup: '2 款黑白基礎主題（Free 免費可用）',
+          themeProGroup: '6 套精選沙龍調香主題（Lite 解鎖靜態與調色 · Pro 解鎖動態特效）',
           themeCustomGroup: '我的專屬自創主題',
           themeTuneBtn: '🎨 微調色盤',
           themeCreateBtn: '＋ 創造專屬主題',
-          themeSubmitBtn: '📮 投稿主題模板給官方',
-          themeTuneTitle: '🎨 Pro 沙龍主題微調色盤',
+          themeTuneTitle: '🎨 沙龍主題微調色盤',
           themeCreateTitle: '＋ 創造個人專屬主題',
-          themeSubmitTitle: '📮 投稿主題模板給官方',
           themeColorBg: '主背景色',
           themeColorSurface: '卡片底色',
           themeColorAccent: '強調色',
           themeResetColors: '重設原配色',
           themeNameLabel: '主題名稱',
           themeNamePh: '例如：深夜雪松、京都白茶…',
-          themeInspoLabel: '靈感香調描述',
-          themeInspoPh: '描述這個主題的香氛靈感與氛圍（例：雨後檜木與冷調銀灰）…',
-          themeSubmitSend: '送出投稿給 @kodo_forum 官方',
           themeSaveApply: '儲存並套用主題',
+          themeFxToggleTitle: '✨ 主題環境動態特效',
+          themeFxToggleOn: '已開啟 · 目前套用該主題專屬環境光影與呼吸質感',
+          themeFxToggleOff: '已關閉 · 切換為純粹靜態主題介面',
+          themeFxProLockBadge: '🔒 Pro 專屬',
+          themeFxProLockHint: '升級 Pro（NT$ 100/月）即可解鎖全 6 套主題專屬動態特效',
+          themeLiteLockHint: '升級 Lite（NT$ 40/月）解鎖全 6 套沙龍靜態主題與微調色盤；升級 Pro 同步解鎖動態特效',
+          themeUpgradeGuide: '升級解鎖',
+          dmOneOnOneBadge: '一對一私訊',
+          annViewDetailHint: '點擊查看完整公告 ›',
+          annDetailModalTitle: '官方公告詳情',
+          annImportantBadge: '重要公告',
           previewBtn: '👁 整頁預覽',
           inUse: '使用中',
-          customBgTitle: 'Pro 自訂背景圖上傳',
-          customBgSub: '上傳個人暗房攝影或香瓶照片，自動疊加霧面壓暗層保持文字清晰。',
-          customBgUpload: '上傳背景圖',
-          customBgClear: '清除背景圖',
-          customBgProOnly: '切換至 Pro 方案即可啟用自訂背景圖',
-          customBgDimLabel: '霧面暗度',
           countrySection: '國家與城市動態篩選',
           countryPlainDesc: '選擇你想瀏覽的香友所在國家與城市動態（預設顯示全球 52 國，可隨時切換只看特定地區）',
           countryQuickLabel: '常用熱門國家／城市快捷列',
@@ -1355,34 +1516,34 @@
           billingMonthly: '月付',
           billingYearly: '年付（省更多）',
           currentPlanBadge: '✓ 当前方案',
-          themeSection: '沙龙调香主题（点击 👁 整页实机预览）',
-          themeDefaultGroup: '2 款黑白默认主题',
-          themeProGroup: '6 款 Pro 专属沙龙调香主题',
+          themeSection: '沙龙调香主题与动态特效（点击 👁 整页预览）',
+          themeDefaultGroup: '2 款黑白基础主题（Free 免费可用）',
+          themeProGroup: '6 套精选沙龙调香主题（Lite 解锁静态与调色 · Pro 解锁动态特效）',
           themeCustomGroup: '我的专属自创主题',
           themeTuneBtn: '🎨 微调色盘',
           themeCreateBtn: '＋ 创造专属主题',
-          themeSubmitBtn: '📮 投稿主题模板给官方',
-          themeTuneTitle: '🎨 Pro 沙龙主题微调色盘',
+          themeTuneTitle: '🎨 沙龙主题微调色盘',
           themeCreateTitle: '＋ 创造个人专属主题',
-          themeSubmitTitle: '📮 投稿主题模板给官方',
           themeColorBg: '主背景色',
           themeColorSurface: '卡片底色',
           themeColorAccent: '强调色',
           themeResetColors: '重设原配色',
           themeNameLabel: '主题名称',
           themeNamePh: '例如：深夜雪松、京都白茶…',
-          themeInspoLabel: '灵感香调描述',
-          themeInspoPh: '描述这个主题的香氛灵感与氛围（例：雨后桧木与冷调银灰）…',
-          themeSubmitSend: '提交投稿给 @kodo_forum 官方',
           themeSaveApply: '保存并应用主题',
+          themeFxToggleTitle: '✨ 主题环境动态特效',
+          themeFxToggleOn: '已开启 · 当前应用该主题专属环境光影与呼吸质感',
+          themeFxToggleOff: '已关闭 · 切换为纯粹静态主题界面',
+          themeFxProLockBadge: '🔒 Pro 专属',
+          themeFxProLockHint: '升级 Pro（NT$ 100/月）即可解锁全 6 套主题专属动态特效',
+          themeLiteLockHint: '升级 Lite（NT$ 40/月）解锁全 6 套沙龙静态主题与微调色盘；升级 Pro 同步解锁动态特效',
+          themeUpgradeGuide: '升级解锁',
+          dmOneOnOneBadge: '一对一私讯',
+          annViewDetailHint: '点击查看完整公告 ›',
+          annDetailModalTitle: '官方公告详情',
+          annImportantBadge: '重要公告',
           previewBtn: '👁 整页预览',
           inUse: '使用中',
-          customBgTitle: 'Pro 自定义背景图上传',
-          customBgSub: '上传个人暗房摄影或香瓶照片，自动叠加雾面压暗层保持文字清晰。',
-          customBgUpload: '上传背景图',
-          customBgClear: '清除背景图',
-          customBgProOnly: '切换至 Pro 方案即可启用自定义背景图',
-          customBgDimLabel: '雾面暗度',
           countrySection: '国家与城市动态筛选',
           countryPlainDesc: '选择你想浏览的香友所在国家与城市动态（默认显示全球 52 国，可随时切换只看特定地区）',
           countryQuickLabel: '常用热门国家／城市快捷列',
@@ -1644,34 +1805,34 @@
           billingMonthly: 'Monthly',
           billingYearly: 'Yearly (Save More)',
           currentPlanBadge: '✓ Current Plan',
-          themeSection: 'Salon Themes (Tap 👁 for live full-page preview)',
-          themeDefaultGroup: '2 Default B&W Themes',
-          themeProGroup: '6 Pro Salon Perfumery Themes',
+          themeSection: 'Salon Themes & Ambient FX (Tap 👁 for live preview)',
+          themeDefaultGroup: '2 Base B&W Themes (Free)',
+          themeProGroup: '6 Curated Salon Themes (Lite: Static & Tuner · Pro: Ambient FX)',
           themeCustomGroup: 'My Custom Creations',
           themeTuneBtn: '🎨 Tune Palette',
           themeCreateBtn: '＋ Create Custom Theme',
-          themeSubmitBtn: '📮 Submit Template to Official',
-          themeTuneTitle: '🎨 Tune Pro Theme Palette',
+          themeTuneTitle: '🎨 Tune Salon Theme Palette',
           themeCreateTitle: '＋ Create Personal Theme',
-          themeSubmitTitle: '📮 Submit Theme Template to Official',
           themeColorBg: 'Background',
           themeColorSurface: 'Card Surface',
           themeColorAccent: 'Accent Color',
           themeResetColors: 'Reset Default',
           themeNameLabel: 'Theme Name',
           themeNamePh: 'e.g. Midnight Cedar, Kyoto White Tea…',
-          themeInspoLabel: 'Olfactory Inspiration',
-          themeInspoPh: 'Describe the fragrance mood & palette story…',
-          themeSubmitSend: 'Send to @kodo_forum Official',
           themeSaveApply: 'Save & Apply Theme',
+          themeFxToggleTitle: '✨ Theme Ambient Dynamic FX',
+          themeFxToggleOn: 'On · Active signature ambient motion for your chosen theme',
+          themeFxToggleOff: 'Off · Pure static palette mode',
+          themeFxProLockBadge: '🔒 Pro Only',
+          themeFxProLockHint: 'Upgrade to Pro (NT$ 100/mo) to unlock all 6 signature Theme FX',
+          themeLiteLockHint: 'Upgrade to Lite (NT$ 40/mo) for all 6 static salon themes & palette tuner, or Pro for Theme FX',
+          themeUpgradeGuide: 'Upgrade',
+          dmOneOnOneBadge: '1-on-1 Messages',
+          annViewDetailHint: 'Tap to read full notice ›',
+          annDetailModalTitle: 'Official Announcement',
+          annImportantBadge: 'Important',
           previewBtn: '👁 Full Preview',
           inUse: 'Active',
-          customBgTitle: 'Pro Custom Background Upload',
-          customBgSub: 'Upload a darkroom or bottle photo with automatic frosted dim overlay.',
-          customBgUpload: 'Upload Background',
-          customBgClear: 'Clear Background',
-          customBgProOnly: 'Switch to Pro plan to activate custom background images',
-          customBgDimLabel: 'Dim Overlay',
           countrySection: 'Country & City Feed Filter',
           countryPlainDesc: 'Choose which countries and cities of fragrance collectors you want to browse (defaults to all 52 regions globally; switch anytime).',
           countryQuickLabel: 'Popular Countries & Cities Quick Bar',
@@ -1933,34 +2094,34 @@
           billingMonthly: '月払い',
           billingYearly: '年払い（お得）',
           currentPlanBadge: '✓ 現在のプラン',
-          themeSection: 'サロン調香テーマ（👁 で全画面プレビュー）',
-          themeDefaultGroup: 'モノクロ標準テーマ（2種）',
-          themeProGroup: 'Pro専用サロンテーマ（6種）',
+          themeSection: 'サロン調香テーマ＆環境FX（👁 で全画面プレビュー）',
+          themeDefaultGroup: 'モノクロ基本テーマ（2種・Free対応）',
+          themeProGroup: '厳選サロンテーマ（6種・Liteで静的＆調色／Proで環境FX解放）',
           themeCustomGroup: 'マイオリジナルテーマ',
           themeTuneBtn: '🎨 色調整',
           themeCreateBtn: '＋ オリジナルテーマ作成',
-          themeSubmitBtn: '📮 公式へテーマ投稿',
-          themeTuneTitle: '🎨 Proテーマ配色微調整',
+          themeTuneTitle: '🎨 サロンテーマ配色微調整',
           themeCreateTitle: '＋ 自分だけのテーマを作成',
-          themeSubmitTitle: '📮 テーマテンプレートを公式へ投稿',
           themeColorBg: 'メイン背景色',
           themeColorSurface: 'カード背景色',
           themeColorAccent: 'アクセント色',
           themeResetColors: '初期色に戻す',
           themeNameLabel: 'テーマ名',
           themeNamePh: '例：深夜の檜、京都白茶…',
-          themeInspoLabel: '香調インスピレーション',
-          themeInspoPh: 'このテーマの香りイメージや世界観を記入…',
-          themeSubmitSend: '@kodo_forum 公式へ投稿送信',
           themeSaveApply: '保存して適用',
+          themeFxToggleTitle: '✨ テーマ環境ダイナミックFX',
+          themeFxToggleOn: 'オン · 各テーマ専用の静謐な環境モーションを再生中',
+          themeFxToggleOff: 'オフ · 純粋な静的カラー表示',
+          themeFxProLockBadge: '🔒 Pro 限定',
+          themeFxProLockHint: 'Proプラン（NT$ 100/月）で全6テーマの専用環境FXを解放',
+          themeLiteLockHint: 'Lite（NT$ 40/月）で全6サロン静的テーマ＆色調整を解放、Proで環境FX対応',
+          themeUpgradeGuide: 'アップグレード',
+          dmOneOnOneBadge: '1対1メッセージ',
+          annViewDetailHint: 'タップして全文を表示 ›',
+          annDetailModalTitle: '公式お知らせ詳細',
+          annImportantBadge: '重要',
           previewBtn: '👁 全体プレビュー',
           inUse: '適用中',
-          customBgTitle: 'Pro カスタム背景画像',
-          customBgSub: 'お気に入りの暗室写真やボトル写真を設定（自動で読みやすい暗幕を重ねます）',
-          customBgUpload: '背景画像をアップロード',
-          customBgClear: '背景を解除',
-          customBgProOnly: 'Proプランへ切替でカスタム背景が利用可能です',
-          customBgDimLabel: '暗幕の濃さ',
           countrySection: '国・地域フィルター',
           countryPlainDesc: '閲覧したい香水仲間の国や都市を選択できます（初期設定は世界52地域・いつでも切替可能）',
           countryQuickLabel: '人気の国・都市クイック選択',
@@ -2731,7 +2892,6 @@
       const SHARED_ANNOUNCEMENTS_KEY = 'kodo_official_announcements_v1';
       const SHARED_ADMIN_DMS_KEY = 'kodo_admin_dms_v1';
       const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
-      const SHARED_THEME_SUBS_KEY = 'kodo_theme_submissions_v1';
 
       function encodeEffectForCloud(effect, effectMeta) {
         if (effect === 'luxury-texture') {
@@ -2771,17 +2931,90 @@
         return Boolean(thread.verified || thread.id === 'dm-official' || h === '@kodo_forum' || h === '@scent trail_official');
       }
 
+      function getDmMsgSignature(m) {
+        if (!m) return '';
+        return String(m.cloudId || m.adminMsgId || m.id || `${m.from || ''}:${m.time || ''}:${(m.text || '').slice(0, 48)}`);
+      }
+
+      function markDmThreadRead(thread) {
+        if (!thread) return;
+        thread.unread = false;
+        thread.unreadCount = 0;
+        if (!state.readDmMeta || typeof state.readDmMeta !== 'object') state.readDmMeta = {};
+        const seenIds = (thread.messages || []).map(getDmMsgSignature).filter(Boolean);
+        const prevSeen = Array.isArray(state.readDmMeta[thread.id]?.seenIds) ? state.readDmMeta[thread.id].seenIds : [];
+        const mergedSeen = Array.from(new Set([...prevSeen, ...seenIds])).slice(-150);
+        state.readDmMeta[thread.id] = {
+          msgCount: (thread.messages || []).length,
+          seenIds: mergedSeen,
+          readAt: Date.now()
+        };
+        saveState();
+        updateHeaderChrome();
+      }
+
+      function isDmMsgAlreadyRead(threadId, sig) {
+        if (!sig || !state.readDmMeta || !state.readDmMeta[threadId]) return false;
+        const arr = state.readDmMeta[threadId].seenIds;
+        return Array.isArray(arr) && arr.includes(sig);
+      }
+
+      function isAnnouncementUnread(annId) {
+        if (!annId) return false;
+        const readList = Array.isArray(state.readAnnouncementIds) ? state.readAnnouncementIds : [];
+        return !readList.includes(String(annId));
+      }
+
+      function recomputeUnreadAnnouncementsFlag() {
+        const anns = getEffectiveAnnouncements();
+        const readList = Array.isArray(state.readAnnouncementIds) ? state.readAnnouncementIds : [];
+        state.hasUnreadAnnouncement = anns.some((a) => a && a.id && !readList.includes(String(a.id)));
+      }
+
+      function markAnnouncementRead(annId) {
+        if (!Array.isArray(state.readAnnouncementIds)) state.readAnnouncementIds = [];
+        const sid = String(annId);
+        if (!state.readAnnouncementIds.includes(sid)) {
+          state.readAnnouncementIds.push(sid);
+        }
+        const anns = getEffectiveAnnouncements();
+        if (anns.length && String(anns[0].id) === sid) {
+          state.lastSeenAnnouncementId = sid;
+        }
+        recomputeUnreadAnnouncementsFlag();
+        saveState();
+        updateHeaderChrome();
+      }
+
+      function markAllAnnouncementsRead() {
+        const anns = getEffectiveAnnouncements();
+        if (!Array.isArray(state.readAnnouncementIds)) state.readAnnouncementIds = [];
+        anns.forEach((a) => {
+          if (a && a.id && !state.readAnnouncementIds.includes(String(a.id))) {
+            state.readAnnouncementIds.push(String(a.id));
+          }
+        });
+        if (anns.length) state.lastSeenAnnouncementId = String(anns[0].id);
+        state.hasUnreadAnnouncement = false;
+        saveState();
+        updateHeaderChrome();
+      }
+
       /* Process newly arrived Official Announcements (strictly honors Switch A: officialAnnouncements) */
       function handleIncomingAnnouncements(list, announceIfNew) {
         if (!Array.isArray(list) || !list.length) return;
         const newest = list[0];
         if (!newest || !newest.id) return;
+        const newestId = String(newest.id);
+        if (!Array.isArray(state.readAnnouncementIds)) state.readAnnouncementIds = [];
         if (!state.lastSeenAnnouncementId) {
-          state.lastSeenAnnouncementId = String(newest.id);
+          state.lastSeenAnnouncementId = newestId;
+          recomputeUnreadAnnouncementsFlag();
           saveState();
           return;
         }
-        if (String(newest.id) !== String(state.lastSeenAnnouncementId)) {
+        const alreadyRead = state.readAnnouncementIds.includes(newestId);
+        if (!alreadyRead && newestId !== String(state.lastSeenAnnouncementId)) {
           state.hasUnreadAnnouncement = true;
           saveState();
           if (announceIfNew && state.notifications.officialAnnouncements) {
@@ -2795,6 +3028,9 @@
               }
             } catch (_e) {}
           }
+          updateHeaderChrome();
+        } else {
+          recomputeUnreadAnnouncementsFlag();
           updateHeaderChrome();
         }
       }
@@ -2829,12 +3065,7 @@
             root.innerHTML = '';
             state.activeDmId = 'dm-official';
             const th = state.dms.find((d) => d.id === 'dm-official');
-            if (th) {
-              th.unread = false;
-              th.unreadCount = 0;
-            }
-            saveState();
-            updateHeaderChrome();
+            if (th) markDmThreadRead(th);
             openModal({ type: 'dm', tab: 'private', layer: 'chat', search: '' });
           });
         }
@@ -3003,7 +3234,7 @@
               }
             }
 
-            // 4) LINE Private Messages
+            // 4) Private Messages
             if (msgRes.status === 'fulfilled' && !msgRes.value.error) {
               anyOk = true;
               const mRows = msgRes.value.data || [];
@@ -3022,31 +3253,33 @@
                     peerHandle.toLowerCase() === '@kodo_forum' ||
                     peerHandle.toLowerCase() === '@scent trail_official'
                   );
+                  const tid = isOfficial ? 'dm-official' : 'dm-' + peerHandle.replace(/[^a-z0-9]/gi, '');
                   let thread = state.dms.find((d) =>
                     isOfficial ? d.id === 'dm-official' : (d.handle || '').toLowerCase() === peerHandle.toLowerCase()
                   );
                   if (!thread) {
                     thread = {
-                      id: isOfficial ? 'dm-official' : 'dm-' + peerHandle.replace(/[^a-z0-9]/gi, ''),
+                      id: tid,
                       name: isOfficial ? 'Kodo Scent Forum 官方' : (m.sender_name || peerHandle),
                       handle: isOfficial ? '@kodo_forum' : peerHandle,
                       verified: isOfficial,
-                      unread: !isMe,
-                      unreadCount: !isMe ? 1 : 0,
+                      unread: false,
+                      unreadCount: 0,
                       messages: []
                     };
                     state.dms.unshift(thread);
                   }
-                  if (!thread.messages.some((ex) => String(ex.cloudId || ex.id) === String(m.id))) {
+                  const sig = String(m.id);
+                  if (!thread.messages.some((ex) => String(ex.cloudId || ex.id) === sig)) {
                     const dt = m.created_at ? new Date(m.created_at) : new Date();
                     thread.messages.push({
-                      cloudId: String(m.id),
+                      cloudId: sig,
                       from: isMe ? 'me' : 'them',
                       time: `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`,
                       text: m.content || m.text || '',
                       read: true
                     });
-                    if (!isMe) {
+                    if (!isMe && !isDmMsgAlreadyRead(thread.id, sig)) {
                       thread.unread = true;
                       thread.unreadCount = (thread.unreadCount || 0) + 1;
                       if (isOfficial) {
@@ -3344,41 +3577,6 @@
           } catch (_e) {}
         },
 
-        async submitThemeTemplate(submission) {
-          // 1) Local shared bridge for admin.html instant review
-          try {
-            const list = JSON.parse(localStorage.getItem(SHARED_THEME_SUBS_KEY) || '[]');
-            list.unshift(submission);
-            localStorage.setItem(SHARED_THEME_SUBS_KEY, JSON.stringify(list.slice(0, 60)));
-          } catch (_e) {}
-
-          // 2) Supabase theme_submissions table (if created) + official @kodo_forum DM inbox
-          if (!supabaseClient) return;
-          try {
-            await supabaseClient.from('theme_submissions').insert({
-              id: submission.id,
-              submitter_handle: submission.submitterHandle,
-              submitter_nickname: submission.submitterNickname,
-              theme_name: submission.name,
-              inspiration: submission.inspiration,
-              colors: submission.colors,
-              created_at: new Date().toISOString()
-            });
-          } catch (_e) {}
-          try {
-            const msgText = `【📮 主題模板投稿】\n模板名稱：${submission.name}\n靈感香調：${submission.inspiration}\n配色色碼：背景 ${submission.colors.bg} · 卡片 ${submission.colors.surface} · 強調 ${submission.colors.accent}`;
-            await supabaseClient.from('messages').insert({
-              id: genUuid(),
-              sender_handle: submission.submitterHandle,
-              sender_name: submission.submitterNickname,
-              receiver_handle: '@kodo_forum',
-              content: msgText,
-              is_official: false,
-              created_at: new Date().toISOString()
-            });
-          } catch (_e) {}
-        },
-
         realtimeChannel: null,
         subscribeRealtime() {
           if (!supabaseClient || this.realtimeChannel) return;
@@ -3441,9 +3639,11 @@
                     activeModal.layer === 'chat' &&
                     state.activeDmId === thread.id;
 
-                  if (!isMe && !viewingThisChat) {
+                  if (!isMe && !viewingThisChat && !isDmMsgAlreadyRead(thread.id, String(m.id))) {
                     thread.unread = true;
                     thread.unreadCount = (thread.unreadCount || 0) + 1;
+                  } else if (viewingThisChat) {
+                    markDmThreadRead(thread);
                   }
 
                   saveState();
@@ -3542,9 +3742,14 @@
                     time: msg.time || '剛剛',
                     text: msg.text
                   });
-                  officialThread.unread = true;
-                  officialThread.unreadCount = (officialThread.unreadCount || 0) + 1;
-                  latestNewOfficialText = msg.text;
+                  const seenIds = st.readDmMeta && st.readDmMeta['dm-official'] && Array.isArray(st.readDmMeta['dm-official'].seenIds)
+                    ? st.readDmMeta['dm-official'].seenIds
+                    : [];
+                  if (!seenIds.includes(String(msg.id))) {
+                    officialThread.unread = true;
+                    officialThread.unreadCount = (officialThread.unreadCount || 0) + 1;
+                    latestNewOfficialText = msg.text;
+                  }
                 }
               });
             }
@@ -3577,10 +3782,11 @@
           billingCycle: 'monthly', // monthly | yearly
           themeId: 'darkroom',
           previewThemeId: null,
+          themeFxEnabled: true,
           themeOverrides: {}, // themeId -> { bg, surface, accent }
           customThemes: [], // [{ id, name, bg, surface, accent, mode }]
-          customBgDataUrl: null,
-          customBgDim: 0.78,
+          readDmMeta: {}, // threadId -> { msgCount, seenIds, readAt }
+          readAnnouncementIds: OFFICIAL_ANNOUNCEMENTS.slice(1).map((a) => String(a.id)),
           profile: {
             nickname: 'Kodo 創辦人',
             handle: '@kodo_forum',
@@ -3613,7 +3819,7 @@
             memberDms: true
           },
           lastSeenAnnouncementId: OFFICIAL_ANNOUNCEMENTS[0] ? OFFICIAL_ANNOUNCEMENTS[0].id : null,
-          hasUnreadAnnouncement: false
+          hasUnreadAnnouncement: OFFICIAL_ANNOUNCEMENTS.length > 0
         };
 
         try {
@@ -3622,6 +3828,12 @@
           const parsed = JSON.parse(raw);
           const merged = { ...defaults, ...parsed };
           if (merged.activeTab === 'batch') merged.activeTab = 'forum';
+          if (merged.themeId === 'aged-oud' || merged.themeId === 'cognac-amber') merged.themeId = 'sandalwood-amber';
+          if (typeof merged.themeFxEnabled !== 'boolean') merged.themeFxEnabled = true;
+          merged.readDmMeta = parsed.readDmMeta && typeof parsed.readDmMeta === 'object' ? parsed.readDmMeta : {};
+          merged.readAnnouncementIds = Array.isArray(parsed.readAnnouncementIds) ? parsed.readAnnouncementIds : defaults.readAnnouncementIds;
+          delete merged.customBgDataUrl;
+          delete merged.customBgDim;
           merged.profile = { ...defaults.profile, ...(parsed.profile || {}) };
           merged.notifications = { ...defaults.notifications, ...(parsed.notifications || {}) };
           merged.boardSearches = { ...defaults.boardSearches, ...(parsed.boardSearches || {}) };
@@ -3847,10 +4059,22 @@
         });
       }
 
+      function canUseTheme(th) {
+        if (!th) return true;
+        if (th.tier === 'free') return true;
+        if (th.tier === 'lite') return state.plan === 'lite' || state.plan === 'pro';
+        return state.plan === 'pro';
+      }
+
+      function canUseThemeFx() {
+        return state.plan === 'pro';
+      }
+
       function getThemeById(id) {
-        const custom = getAllCustomThemeObjects().find((th) => th.id === id);
+        const mappedId = id === 'aged-oud' || id === 'cognac-amber' ? 'sandalwood-amber' : id;
+        const custom = getAllCustomThemeObjects().find((th) => th.id === mappedId);
         if (custom) return custom;
-        const base = window.THEMES.find((th) => th.id === id) || window.THEMES[0];
+        const base = window.THEMES.find((th) => th.id === mappedId) || window.THEMES[0];
         const ov = state.themeOverrides && state.themeOverrides[base.id];
         if (ov && (ov.bg || ov.surface || ov.accent)) {
           const bg = ov.bg || base.swatch[0];
@@ -3871,6 +4095,12 @@
       }
       function getThemeDesc(th) {
         return (th.desc && (th.desc[state.lang] || th.desc.en || th.desc['zh-TW'])) || '';
+      }
+      function getThemeFxLabel(th) {
+        return (th.fxName && (th.fxName[state.lang] || th.fxName.en || th.fxName['zh-TW'])) || '';
+      }
+      function getThemeFxDesc(th) {
+        return (th.fxDesc && (th.fxDesc[state.lang] || th.fxDesc.en || th.fxDesc['zh-TW'])) || '';
       }
 
       function getPostEffectById(id) {
@@ -4102,6 +4332,73 @@
         </div>`;
       }
 
+      const THEME_FX_CLASSES = [
+        'theme-fx-forest-mist',
+        'theme-fx-incense-rise',
+        'theme-fx-twilight-dust',
+        'theme-fx-hearth-ember',
+        'theme-fx-sunbeam-glide',
+        'theme-fx-celadon-tide'
+      ];
+      let activeRenderedThemeFx = '';
+
+      function renderThemeFxStage(fxId) {
+        const stage = document.getElementById('theme-fx-stage');
+        if (!stage) return;
+        THEME_FX_CLASSES.forEach((cls) => document.body.classList.remove(cls));
+        if (!fxId) {
+          if (activeRenderedThemeFx !== '') {
+            stage.innerHTML = '';
+            activeRenderedThemeFx = '';
+          }
+          return;
+        }
+        document.body.classList.add(`theme-fx-${fxId}`);
+        if (activeRenderedThemeFx === fxId) return;
+        activeRenderedThemeFx = fxId;
+
+        if (fxId === 'forest-mist') {
+          stage.innerHTML = `<div class="tfx-mist-blob-a"></div><div class="tfx-mist-blob-b"></div>`;
+        } else if (fxId === 'incense-rise') {
+          stage.innerHTML = `
+            <svg class="tfx-incense-edge is-left" viewBox="0 0 110 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26 375 C14 310 46 262 22 198 C4 142 42 88 18 14" stroke="#d5d7df" stroke-width="2.2" stroke-linecap="round" opacity="0.48"/>
+              <path d="M36 375 C24 322 52 276 32 214 C18 164 46 110 28 32" stroke="#c7c9d1" stroke-width="1.1" stroke-linecap="round" opacity="0.34"/>
+            </svg>
+            <svg class="tfx-incense-edge is-right" viewBox="0 0 110 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84 375 C96 312 64 260 88 194 C104 138 68 86 90 12" stroke="#d5d7df" stroke-width="2.2" stroke-linecap="round" opacity="0.44"/>
+              <path d="M72 375 C84 320 58 272 78 212 C92 162 64 108 82 30" stroke="#c7c9d1" stroke-width="1.1" stroke-linecap="round" opacity="0.30"/>
+            </svg>`;
+        } else if (fxId === 'twilight-dust') {
+          const motes = [
+            { l: '8%', t: '18%', s: 2.6, dur: '16s', d: '-2s', dx: '12px', dy: '-24px' },
+            { l: '22%', t: '62%', s: 2.1, dur: '20s', d: '-8s', dx: '-10px', dy: '-18px' },
+            { l: '36%', t: '28%', s: 1.9, dur: '18s', d: '-5s', dx: '14px', dy: '-26px' },
+            { l: '52%', t: '76%', s: 2.4, dur: '22s', d: '-11s', dx: '-12px', dy: '-20px' },
+            { l: '68%', t: '20%', s: 2.2, dur: '17s', d: '-4s', dx: '9px', dy: '-22px' },
+            { l: '84%', t: '44%', s: 2.8, dur: '19s', d: '-9s', dx: '-14px', dy: '-28px' },
+            { l: '91%', t: '72%', s: 2.0, dur: '21s', d: '-13s', dx: '-8px', dy: '-18px' },
+            { l: '14%', t: '84%', s: 2.3, dur: '23s', d: '-6s', dx: '11px', dy: '-24px' },
+            { l: '74%', t: '86%', s: 1.8, dur: '18s', d: '-15s', dx: '-9px', dy: '-21px' },
+            { l: '46%', t: '12%', s: 2.0, dur: '20s', d: '-3s', dx: '10px', dy: '-16px' }
+          ];
+          stage.innerHTML = motes
+            .map(
+              (m) =>
+                `<span class="tfx-iris-mote" style="left:${m.l};top:${m.t};width:${m.s}px;height:${m.s}px;--dur:${m.dur};--delay:${m.d};--dx:${m.dx};--dy:${m.dy};"></span>`
+            )
+            .join('');
+        } else if (fxId === 'hearth-ember') {
+          stage.innerHTML = `<div class="tfx-ember-hearth"></div>`;
+        } else if (fxId === 'sunbeam-glide') {
+          stage.innerHTML = `<div class="tfx-sunbeam"></div>`;
+        } else if (fxId === 'celadon-tide') {
+          stage.innerHTML = `<div class="tfx-tide-layer"></div>`;
+        } else {
+          stage.innerHTML = '';
+        }
+      }
+
       function applyActiveTheme() {
         const effectiveId = state.previewThemeId || state.themeId;
         const theme = getThemeById(effectiveId);
@@ -4111,18 +4408,13 @@
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', theme.vars['--bg']);
 
-        // Pro Custom Background
-        const bgLayer = document.getElementById('custom-bg-layer');
-        const scrim = document.getElementById('custom-bg-scrim');
-        if (state.plan === 'pro' && state.customBgDataUrl) {
-          bgLayer.style.backgroundImage = `url(${state.customBgDataUrl})`;
-          bgLayer.style.opacity = '1';
-          scrim.style.opacity = String(state.customBgDim);
-        } else {
-          bgLayer.style.backgroundImage = 'none';
-          bgLayer.style.opacity = '0';
-          scrim.style.opacity = '0';
-        }
+        // Signature Theme Ambient FX (Pro unlocked when toggle ON; also live-previewable during full-page preview)
+        const shouldShowFx = Boolean(
+          theme.fxId &&
+          state.themeFxEnabled !== false &&
+          (state.previewThemeId || state.plan === 'pro')
+        );
+        renderThemeFxStage(shouldShowFx ? theme.fxId : '');
 
         // Theme Preview Control Bar
         const bar = document.getElementById('theme-preview-bar');
@@ -4132,8 +4424,8 @@
           bar.classList.remove('hidden');
           document.getElementById('preview-bar-label').textContent = L.previewing(getThemeLabel(pTh));
           document.getElementById('preview-bar-hint').textContent = '· ' + L.previewHint;
-          const canApply = pTh.tier === 'free' || state.plan === 'pro';
-          document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.unlockPro;
+          const canApply = canUseTheme(pTh);
+          document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.themeUpgradeGuide;
           document.getElementById('preview-exit-btn').textContent = L.exitPreview;
         } else {
           bar.classList.add('hidden');
@@ -4870,7 +5162,7 @@
       }
 
       /* ======================================================================
-         10. Tab 3 (Center Slot): 【✉️ 訊息】 LINE-Style 2-Layer Messages & Official Announcements
+         10. Tab 3 (Center Slot): 【✉️ 訊息】 One-on-One Private Messages & Official Announcements
              Includes Master Toggle for Member DMs + Per-Chat 🔔 提醒中 / 🔕 已靜音 + Official Mandatory Lock
          ====================================================================== */
       function renderMessagesTab() {
@@ -4898,7 +5190,7 @@
                 <h2 class="font-editorial text-xl font-semibold">✉️ ${esc(L.dmHeading)}</h2>
                 ${totalUnread > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-rose-500 text-white leading-none">${totalUnread}</span>` : ''}
               </div>
-              <span class="text-[10.5px]" style="color: var(--muted);">LINE 雙層對話</span>
+              <span class="text-[10.5px]" style="color: var(--muted);">${esc(L.dmOneOnOneBadge)}</span>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
@@ -4933,7 +5225,7 @@
                   </div>
                 </div>
 
-                <!-- Vertical LINE Contact List with Per-Member 🔔 提醒中 / 🔕 已靜音 Toggle -->
+                <!-- Vertical Private Conversation List with Per-Member 🔔 提醒中 / 🔕 已靜音 Toggle -->
                 <div class="divide-y" style="border-color: var(--border);">
                   ${
                     filteredThreads.length
@@ -4999,16 +5291,21 @@
                 </div>
                 <div class="p-4 space-y-3">
                   ${getEffectiveAnnouncements()
-                    .map(
-                      (a) => `<article class="card-subtle p-3.5 space-y-2">
+                    .map((a) => {
+                      const unreadAnn = isAnnouncementUnread(a.id);
+                      return `<button type="button" data-open-announcement="${esc(a.id)}" class="card-subtle w-full text-left p-3.5 space-y-2 transition-all hover:opacity-95 active:scale-[0.995]" style="border-color: ${unreadAnn ? 'var(--border-strong)' : 'var(--border)'};">
                         <div class="flex items-center justify-between text-[10.5px] gap-2">
                           <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium inline-flex items-center gap-1"><span class="verified-tick">✓</span> ${esc(a.author || 'Kodo Scent Forum 官方')} · ${esc(a.tag)}</span>
-                          <span style="color: var(--muted);">${esc(a.date)}</span>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            ${unreadAnn ? `<span class="w-2 h-2 rounded-full bg-rose-500" title="Unread"></span>` : ''}
+                            <span style="color: var(--muted);">${esc(a.date)}</span>
+                          </div>
                         </div>
                         <div class="text-sm font-semibold">${esc(a.title)}</div>
-                        <p class="text-xs leading-relaxed whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
-                      </article>`
-                    )
+                        <p class="text-xs leading-relaxed line-clamp-2 whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
+                        <div class="text-[10.5px] font-medium pt-0.5" style="color: var(--accent);">${esc(L.annViewDetailHint)}</div>
+                      </button>`;
+                    })
                     .join('')}
                 </div>`
           }
@@ -5436,11 +5733,14 @@
       function renderSettingsTab() {
         const L = t();
         const defaultThemes = window.THEMES.filter((th) => th.tier === 'free');
-        const proThemes = window.THEMES.filter((th) => th.tier === 'pro').map((th) => getThemeById(th.id));
+        const salonThemes = window.THEMES.filter((th) => th.tier !== 'free').map((th) => getThemeById(th.id));
         const customThemeObjs = getAllCustomThemeObjects();
+        const activeThemeObj = getThemeById(state.previewThemeId || state.themeId);
+        const activeFxName = getThemeFxLabel(activeThemeObj);
         const activeLocName = (state.lang === 'en' || state.lang === 'ja')
           ? (state.weatherCity.nameEn || state.weatherCity.name)
           : state.weatherCity.name;
+        const isPro = state.plan === 'pro';
 
         return `
         <!-- 1. Profile: Unlimited Nickname + @ID Rename Limit (3rd+ Ad) -->
@@ -5477,11 +5777,39 @@
           </form>
         </section>
 
-        <!-- 1.5 My Content Management Center -->
+        <!-- 2. Default Location (100% Global Open-Meteo Geocoding Live Typeahead — Clean Place Names Only, Zero Coordinates Shown) -->
+        <section class="card-darkroom p-4 space-y-3">
+          <div class="space-y-1">
+            <h2 class="text-sm font-semibold">📍 ${esc(L.locSection)}</h2>
+            <p class="text-[11px] leading-relaxed" style="color: var(--muted);">${esc(L.locSub)}</p>
+          </div>
+
+          <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background: var(--surface-2); border-color: var(--border);">
+            <span class="text-[11px]" style="color: var(--muted);">${esc(L.locGlobalCurrent)}</span>
+            <span id="global-loc-current-label" class="font-semibold truncate">📍 ${esc(activeLocName)}</span>
+          </div>
+
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+            <input id="global-loc-search-input" type="search" autocomplete="off" placeholder="${esc(L.locGlobalPh)}" class="input-darkroom w-full pl-8 pr-3 py-2.5 text-xs" />
+            <div id="global-loc-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.locQuickLabel)}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(window.QUICK_CITIES || [])
+                .map((qc, idx) => `<button type="button" data-global-quick-loc="${idx}" class="px-2.5 py-1 rounded-full text-[11px] border transition-colors" style="background: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--surface-2)'}; color: ${qc.name === state.weatherCity.name ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--border)'};">${esc(state.lang === 'en' ? qc.nameEn : qc.name)}</button>`)
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. My Content Management Center -->
         ${renderContentManagementSection(L)}
 
-        <!-- 2. Free / Lite / Pro Plan Switcher (Monthly / Yearly Capsule Toggle) -->
-        <section class="card-darkroom p-4 space-y-3.5">
+        <!-- 4. Free / Lite / Pro Plan Switcher (Monthly / Yearly Capsule Toggle) -->
+        <section id="settings-plan-section" class="card-darkroom p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <h2 class="text-sm font-semibold">${esc(L.planSection)}</h2>
             <div class="inline-flex items-center p-0.5 rounded-full border" style="background: var(--surface-2); border-color: var(--border);">
@@ -5519,9 +5847,31 @@
           </div>
         </section>
 
-        <!-- 3. Salon Themes (2 B&W + 6 Pro w/ Palette Tuner + Create Custom Theme + Official Template Submission) & Custom BG -->
+        <!-- 5. Curated Salon Themes (2 Base + 6 Salon Themes + Signature Ambient Theme FX Toggle + Custom Theme) -->
         <section class="card-darkroom p-4 space-y-4">
           <h2 class="text-sm font-semibold">${esc(L.themeSection)}</h2>
+
+          <!-- Theme Ambient Dynamic FX Independent Toggle (Pro unlocked; Lite/Free shows Pro Lock + Upgrade Hint) -->
+          <div class="p-3 rounded-xl border flex items-center justify-between gap-3" style="background: var(--surface-2); border-color: ${isPro ? 'var(--border-strong)' : 'var(--border)'};">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-semibold">${esc(L.themeFxToggleTitle)}</span>
+                ${!isPro ? `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-semibold border" style="background: rgba(214,178,124,0.12); border-color: rgba(214,178,124,0.34); color: #e8cfa4;">${esc(L.themeFxProLockBadge)}</span>` : ''}
+              </div>
+              <div class="text-[10.5px] leading-snug" style="color: var(--muted);">
+                ${
+                  isPro
+                    ? (state.themeFxEnabled !== false
+                        ? esc(activeFxName ? `${activeFxName} · ${getThemeFxDesc(activeThemeObj)}` : L.themeFxToggleOn)
+                        : esc(L.themeFxToggleOff))
+                    : esc(L.themeFxProLockHint)
+                }
+              </div>
+            </div>
+            <button type="button" id="toggle-theme-fx" role="switch" aria-checked="${isPro && state.themeFxEnabled !== false ? 'true' : 'false'}" class="toggle-track shrink-0 ${isPro && state.themeFxEnabled !== false ? 'is-on' : ''} ${!isPro ? 'opacity-65' : ''}">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
 
           <div class="space-y-2">
             <div class="text-[11px] font-medium" style="color: var(--muted);">${esc(L.themeDefaultGroup)}</div>
@@ -5533,7 +5883,7 @@
           <div class="space-y-2.5 pt-2 border-t" style="border-color: var(--border);">
             <div class="text-[11px] font-medium" style="color: var(--muted);">${esc(L.themeProGroup)}</div>
             <div class="grid grid-cols-2 gap-2">
-              ${proThemes.map((th) => renderThemeCard(th, L)).join('')}
+              ${salonThemes.map((th) => renderThemeCard(th, L)).join('')}
             </div>
 
             ${
@@ -5547,73 +5897,13 @@
                 : ''
             }
 
-            <!-- Pro Theme Studio Actions: Create Custom Theme & Submit Theme Template to Official -->
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" id="open-create-theme-btn" class="btn-primary py-2 px-3 text-[11.5px] font-semibold text-center">${esc(L.themeCreateBtn)}</button>
-              <button type="button" id="open-submit-theme-btn" class="btn-ghost py-2 px-3 text-[11.5px] font-medium text-center">${esc(L.themeSubmitBtn)}</button>
-            </div>
-          </div>
-
-          <!-- Pro Custom Background Image Upload -->
-          <div class="pt-3 border-t space-y-2.5" style="border-color: var(--border);">
-            <div class="flex items-center justify-between">
-              <div class="text-xs font-semibold">${esc(L.customBgTitle)}</div>
-              <span class="text-[10px] px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--text-soft);">PRO</span>
-            </div>
-            <p class="text-[11px]" style="color: var(--muted);">${esc(L.customBgSub)}</p>
-            <div class="flex items-center gap-2 flex-wrap">
-              <label class="btn-ghost px-3.5 py-2 text-xs cursor-pointer inline-flex items-center gap-1.5">
-                <span>🖼 ${esc(L.customBgUpload)}</span>
-                <input id="pro-bg-upload" type="file" accept="image/*" class="hidden" />
-              </label>
-              ${
-                state.customBgDataUrl
-                  ? `<button id="pro-bg-clear" type="button" class="btn-ghost px-3 py-2 text-xs">${esc(L.customBgClear)}</button>`
-                  : ''
-              }
-            </div>
-            ${
-              state.plan !== 'pro'
-                ? `<div class="text-[11px]" style="color: var(--muted);">${esc(L.customBgProOnly)}</div>`
-                : state.customBgDataUrl
-                ? `<div class="flex items-center gap-2 text-[11px]" style="color: var(--muted);">
-                    <span>${esc(L.customBgDimLabel)}</span>
-                    <input id="pro-bg-dim-range" type="range" min="0.45" max="0.92" step="0.03" value="${state.customBgDim}" class="flex-1" />
-                  </div>`
-                : ''
-            }
-          </div>
-        </section>
-
-        <!-- 4. Default Location (100% Global Open-Meteo Geocoding Live Typeahead — Clean Place Names Only, Zero Coordinates Shown) -->
-        <section class="card-darkroom p-4 space-y-3">
-          <div class="space-y-1">
-            <h2 class="text-sm font-semibold">📍 ${esc(L.locSection)}</h2>
-            <p class="text-[11px] leading-relaxed" style="color: var(--muted);">${esc(L.locSub)}</p>
-          </div>
-
-          <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background: var(--surface-2); border-color: var(--border);">
-            <span class="text-[11px]" style="color: var(--muted);">${esc(L.locGlobalCurrent)}</span>
-            <span id="global-loc-current-label" class="font-semibold truncate">📍 ${esc(activeLocName)}</span>
-          </div>
-
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
-            <input id="global-loc-search-input" type="search" autocomplete="off" placeholder="${esc(L.locGlobalPh)}" class="input-darkroom w-full pl-8 pr-3 py-2.5 text-xs" />
-            <div id="global-loc-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);"></div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.locQuickLabel)}</div>
-            <div class="flex flex-wrap gap-1.5">
-              ${(window.QUICK_CITIES || [])
-                .map((qc, idx) => `<button type="button" data-global-quick-loc="${idx}" class="px-2.5 py-1 rounded-full text-[11px] border transition-colors" style="background: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--surface-2)'}; color: ${qc.name === state.weatherCity.name ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${qc.name === state.weatherCity.name ? 'var(--accent)' : 'var(--border)'};">${esc(state.lang === 'en' ? qc.nameEn : qc.name)}</button>`)
-                .join('')}
+            <div class="pt-1">
+              <button type="button" id="open-create-theme-btn" class="btn-primary w-full py-2.5 px-3 text-[11.5px] font-semibold text-center">${esc(L.themeCreateBtn)}</button>
             </div>
           </div>
         </section>
 
-        <!-- 5. 52-Country & City Feed Filter (Plain Description + Popular Quick Bar) -->
+        <!-- 6. 52-Country & City Feed Filter (Plain Description + Popular Quick Bar) -->
         <section id="settings-country-section" class="card-darkroom p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-semibold">🌐 ${esc(L.countrySection)}</h2>
@@ -5642,7 +5932,7 @@
           }
         </section>
 
-        <!-- 6. Brand Philosophy Card (Monthly Almanac removed; notifications centralized in ✉️ 訊息) -->
+        <!-- 7. Brand Philosophy Card -->
         <section class="card-darkroom p-4 text-center space-y-1.5">
           <div class="text-[10px] uppercase tracking-[0.24em]" style="color: var(--muted);">KODO SCENT FORUM · ${esc(L.brandSub)}</div>
           <p class="font-editorial text-[14.5px] leading-relaxed" style="color: var(--text-soft);">「${esc(L.brandPhilosophy)}」</p>
@@ -5652,7 +5942,8 @@
       function renderThemeCard(th, L) {
         const isCurrent = state.themeId === th.id;
         const isPreviewing = state.previewThemeId === th.id;
-        const locked = th.tier === 'pro' && state.plan !== 'pro';
+        const locked = !canUseTheme(th);
+        const fxLabel = getThemeFxLabel(th);
 
         return `<div class="p-3 rounded-xl border space-y-2.5 flex flex-col justify-between" style="background: var(--surface-2); border-color: ${isPreviewing || isCurrent ? 'var(--accent)' : 'var(--border)'};">
           <div>
@@ -5665,7 +5956,7 @@
                   isCurrent
                     ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded font-medium" style="background: var(--accent); color: var(--accent-ink);">${esc(L.inUse)}</span>`
                     : locked
-                    ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">PRO</span>`
+                    ? `<span class="text-[9px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">🔒 ${th.tier === 'lite' ? 'LITE+' : 'PRO'}</span>`
                     : ''
                 }
                 ${
@@ -5675,8 +5966,16 @@
                 }
               </div>
             </div>
-            <div class="text-xs font-semibold">${esc(getThemeLabel(th))}</div>
-            <div class="text-[10.5px] leading-snug mt-0.5" style="color: var(--muted);">${esc(getThemeDesc(th))}</div>
+            <div class="text-xs font-semibold leading-snug">${esc(getThemeLabel(th))}</div>
+            <div class="text-[10.5px] leading-snug mt-1" style="color: var(--muted);">${esc(getThemeDesc(th))}</div>
+            ${
+              fxLabel
+                ? `<div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] border max-w-full truncate" style="background: var(--surface); border-color: var(--border); color: ${state.plan === 'pro' ? 'var(--accent)' : 'var(--muted)'};">
+                    <span>${state.plan === 'pro' ? '✨' : '🔒'}</span>
+                    <span class="truncate">${esc(fxLabel)}${state.plan !== 'pro' ? ' · Pro' : ''}</span>
+                  </div>`
+                : ''
+            }
           </div>
 
           <div class="flex flex-col gap-1.5 pt-1">
@@ -5684,13 +5983,13 @@
               ${esc(L.previewBtn)}
             </button>
             ${
-              th.tier === 'pro' && !th.isCustom
+              th.tier !== 'free' && !th.isCustom
                 ? `<button type="button" data-tune-theme="${th.id}" class="w-full py-1 rounded-lg text-[10.5px] border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${esc(L.themeTuneBtn)}</button>`
                 : ''
             }
             ${
-              !isCurrent && !locked
-                ? `<button type="button" data-apply-theme="${th.id}" class="w-full py-1 rounded-lg text-[10.5px]" style="background: var(--accent-soft); color: var(--text-soft);">${esc(L.applyTheme)}</button>`
+              !isCurrent
+                ? `<button type="button" data-apply-theme="${th.id}" class="w-full py-1 rounded-lg text-[10.5px]" style="background: var(--accent-soft); color: var(--text-soft);">${locked ? '🔒 ' + esc(L.themeUpgradeGuide) : esc(L.applyTheme)}</button>`
                 : ''
             }
           </div>
@@ -5898,7 +6197,7 @@
         const L = t();
         let inner = '';
 
-        /* --- LINE-Style Full-Screen Two-Layer DM & Official Announcements --- */
+        /* --- Full-Screen One-on-One Private Messages & Official Announcements --- */
         if (activeModal.type === 'dm') {
           const tab = activeModal.tab || 'private';
           const layer = activeModal.layer || 'list'; // 'list' | 'chat'
@@ -5919,7 +6218,7 @@
             <div class="dm-fullscreen-shell">
               ${
                 isChatLayer
-                  ? `<!-- Layer 2: LINE-Style Chat Room -->
+                  ? `<!-- One-on-One Chat Room -->
                     <div class="shrink-0 px-3.5 py-3 border-b flex items-center justify-between gap-2 glass-nav" style="border-color: var(--border);">
                       <div class="flex items-center gap-2 min-w-0">
                         <button type="button" id="dm-back-to-list" class="px-2.5 py-1.5 rounded-full text-xs font-medium border shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text);">${esc(L.backToList)}</button>
@@ -6004,7 +6303,7 @@
 
                     ${
                       tab === 'private'
-                        ? `<!-- Layer 1: LINE-Style Search + Vertical Contact List (Centralized Per-Chat Mute Control) -->
+                        ? `<!-- Private Conversation Search + Vertical Contact List (Centralized Per-Chat Mute Control) -->
                           <div class="shrink-0 px-4 py-2.5 border-b space-y-2" style="border-color: var(--border);">
                             <div class="relative">
                               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
@@ -6080,16 +6379,21 @@
                           </div>
                           <div class="flex-1 overflow-y-auto p-4 space-y-3">
                             ${getEffectiveAnnouncements()
-                              .map(
-                                (a) => `<div class="card-darkroom p-4 space-y-2">
-                                  <div class="flex items-center justify-between text-[10.5px]">
+                              .map((a) => {
+                                const unreadAnn = isAnnouncementUnread(a.id);
+                                return `<button type="button" data-open-announcement="${esc(a.id)}" class="card-darkroom w-full text-left p-4 space-y-2 hover:opacity-95">
+                                  <div class="flex items-center justify-between text-[10.5px] gap-2">
                                     <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium inline-flex items-center gap-1"><span class="verified-tick">✓</span> ${esc(a.author || 'Kodo Scent Forum 官方')} · ${esc(a.tag)}</span>
-                                    <span style="color: var(--muted);">${esc(a.date)}</span>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                      ${unreadAnn ? `<span class="w-2 h-2 rounded-full bg-rose-500"></span>` : ''}
+                                      <span style="color: var(--muted);">${esc(a.date)}</span>
+                                    </div>
                                   </div>
                                   <div class="text-sm font-semibold">${esc(a.title)}</div>
-                                  <p class="text-xs leading-relaxed whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
-                                </div>`
-                              )
+                                  <p class="text-xs leading-relaxed line-clamp-2 whitespace-pre-line" style="color: var(--text-soft);">${esc(a.body)}</p>
+                                  <div class="text-[10.5px] font-medium pt-0.5" style="color: var(--accent);">${esc(L.annViewDetailHint)}</div>
+                                </button>`;
+                              })
                               .join('')}
                           </div>`
                     }`
@@ -6412,41 +6716,34 @@
           </form>`;
         }
 
-        /* --- Submit Theme Template to Official (@kodo_forum) Modal --- */
-        if (activeModal.type === 'submit-theme') {
-          inner = `
-          <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border);">
-            <h3 class="text-sm font-semibold">${esc(L.themeSubmitTitle)}</h3>
-            <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center" style="border-color: var(--border);">✕</button>
+        /* --- Official Announcement Full Detail Modal --- */
+        if (activeModal.type === 'announcement-detail') {
+          const anns = getEffectiveAnnouncements();
+          const ann = anns.find((x) => String(x.id) === String(activeModal.announcementId)) || anns[0];
+          const isImportant = ann && /交易安全|系統公告|重要|規範/.test(String(ann.tag || ''));
+          inner = ann
+            ? `
+          <div class="p-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border);">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="verified-tick">✓</span>
+              <h3 class="text-sm font-semibold truncate">${esc(L.annDetailModalTitle)}</h3>
+            </div>
+            <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center shrink-0" style="border-color: var(--border);">✕</button>
           </div>
-          <form id="submit-theme-form" class="p-4 space-y-3.5">
-            <div>
-              <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.themeNameLabel)}</label>
-              <input name="themeName" required type="text" placeholder="${esc(L.themeNamePh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
+          <div class="p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap text-[11px]">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-medium inline-flex items-center gap-1"><span class="verified-tick">✓</span> ${esc(ann.author || 'Kodo Scent Forum 官方')}</span>
+                <span class="px-2 py-0.5 rounded-full border text-[10.5px]" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">${esc(ann.tag || '官方公告')}</span>
+                ${isImportant ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/35 text-[10px] font-semibold">★ ${esc(L.annImportantBadge)}</span>` : ''}
+              </div>
+              <span class="font-mono text-[10.5px]" style="color: var(--muted);">${esc(ann.date || '')}</span>
             </div>
-            <div>
-              <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.themeInspoLabel)}</label>
-              <textarea name="inspiration" required rows="3" placeholder="${esc(L.themeInspoPh)}" class="input-darkroom w-full px-3 py-2 text-xs"></textarea>
-            </div>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="card-subtle p-2.5 text-center space-y-1.5 cursor-pointer">
-                <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.themeColorBg)}</div>
-                <input name="bg" type="color" value="#0c0e11" class="w-10 h-10 mx-auto block rounded cursor-pointer border-0 bg-transparent" />
-              </label>
-              <label class="card-subtle p-2.5 text-center space-y-1.5 cursor-pointer">
-                <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.themeColorSurface)}</div>
-                <input name="surface" type="color" value="#161920" class="w-10 h-10 mx-auto block rounded cursor-pointer border-0 bg-transparent" />
-              </label>
-              <label class="card-subtle p-2.5 text-center space-y-1.5 cursor-pointer">
-                <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.themeColorAccent)}</div>
-                <input name="accent" type="color" value="#d6b27c" class="w-10 h-10 mx-auto block rounded cursor-pointer border-0 bg-transparent" />
-              </label>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" data-close-modal class="btn-ghost flex-1 py-2.5 text-xs">${esc(L.cancel)}</button>
-              <button type="submit" class="btn-primary flex-1 py-2.5 text-xs font-semibold">${esc(L.themeSubmitSend)}</button>
-            </div>
-          </form>`;
+            <h4 class="text-base font-semibold leading-snug">${esc(ann.title)}</h4>
+            <div class="p-3.5 rounded-xl border text-xs leading-relaxed whitespace-pre-line" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">${esc(ann.body)}</div>
+            <button type="button" data-close-modal class="btn-primary w-full py-2.5 text-xs font-semibold">${esc(L.close)}</button>
+          </div>`
+            : `<div class="p-6 text-center text-xs" style="color: var(--muted);">${esc(L.dmEmpty)}</div>`;
         }
 
         /* --- Two-Step Delete Confirmation Modal --- */
@@ -6909,17 +7206,24 @@
           });
         });
 
-        // Center Tab: Messages (LINE 2-Layer Contact List + Master Member DM Switch + Per-Chat Mute + Announcements Switch)
+        // Center Tab: Messages (Private Conversations + Master Member DM Switch + Per-Chat Mute + Official Announcements)
         main.querySelectorAll('[data-msg-tab]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.messagesSubTab = btn.getAttribute('data-msg-tab');
             if (state.messagesSubTab === 'official') {
               const anns = getEffectiveAnnouncements();
               if (anns.length) state.lastSeenAnnouncementId = String(anns[0].id);
-              state.hasUnreadAnnouncement = false;
             }
             saveState();
             renderApp();
+          });
+        });
+        main.querySelectorAll('[data-open-announcement]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const annId = btn.getAttribute('data-open-announcement');
+            markAnnouncementRead(annId);
+            renderApp();
+            openModal({ type: 'announcement-detail', announcementId: annId });
           });
         });
         const memberNotifSwitch = document.getElementById('dm-toggle-member-notif');
@@ -6964,12 +7268,8 @@
           btn.addEventListener('click', () => {
             state.activeDmId = btn.getAttribute('data-msg-open-chat');
             const th = state.dms.find((d) => d.id === state.activeDmId);
-            if (th) {
-              th.unread = false;
-              th.unreadCount = 0;
-            }
-            saveState();
-            updateHeaderChrome();
+            if (th) markDmThreadRead(th);
+            renderApp();
             openModal({ type: 'dm', tab: 'private', layer: 'chat', search: '' });
           });
         });
@@ -7311,7 +7611,8 @@
         main.querySelectorAll('[data-select-plan]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.plan = btn.getAttribute('data-select-plan');
-            if (state.plan !== 'pro' && getThemeById(state.themeId).tier === 'pro') {
+            const curTh = getThemeById(state.themeId);
+            if (!canUseTheme(curTh)) {
               state.themeId = 'darkroom';
             }
             saveState();
@@ -7321,7 +7622,25 @@
           });
         });
 
-        // Theme live full-page preview, apply, Pro Palette Tuner, Create Custom Theme & Official Template Submission
+        // Signature Theme Ambient FX Toggle (Pro unlocked; Lite/Free shows Pro upgrade prompt)
+        const themeFxToggleBtn = document.getElementById('toggle-theme-fx');
+        if (themeFxToggleBtn) {
+          themeFxToggleBtn.addEventListener('click', () => {
+            if (!canUseThemeFx()) {
+              showToast(t().themeFxProLockHint);
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+            state.themeFxEnabled = state.themeFxEnabled === false ? true : false;
+            saveState();
+            applyActiveTheme();
+            renderApp();
+            showToast(state.themeFxEnabled ? '✨ 已開啟主題環境動態特效' : '已關閉主題環境動態特效（靜態模式）');
+          });
+        }
+
+        // Theme live full-page preview, apply, Palette Tuner & Create Custom Theme
         main.querySelectorAll('[data-preview-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-preview-theme');
@@ -7334,18 +7653,27 @@
         main.querySelectorAll('[data-apply-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-apply-theme');
+            const th = getThemeById(tid);
+            if (!canUseTheme(th)) {
+              showToast(t().themeLiteLockHint);
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
             state.themeId = tid;
             state.previewThemeId = null;
             saveState();
             renderApp();
-            showToast(`✓ ${getThemeLabel(getThemeById(tid))}`);
+            showToast(`✓ ${getThemeLabel(th)}`);
           });
         });
         main.querySelectorAll('[data-tune-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-tune-theme');
-            if (state.plan !== 'pro') {
-              showToast(t().fxProLockBanner);
+            if (state.plan === 'free') {
+              showToast(t().themeLiteLockHint);
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
               return;
             }
             openModal({ type: 'tune-theme', themeId: tid });
@@ -7364,56 +7692,13 @@
         const openCreateThemeBtn = document.getElementById('open-create-theme-btn');
         if (openCreateThemeBtn) {
           openCreateThemeBtn.addEventListener('click', () => {
-            if (state.plan !== 'pro') {
-              showToast(t().fxProLockBanner);
+            if (state.plan === 'free') {
+              showToast(t().themeLiteLockHint);
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
               return;
             }
             openModal({ type: 'create-theme' });
-          });
-        }
-        const openSubmitThemeBtn = document.getElementById('open-submit-theme-btn');
-        if (openSubmitThemeBtn) {
-          openSubmitThemeBtn.addEventListener('click', () => {
-            openModal({ type: 'submit-theme' });
-          });
-        }
-
-        // Pro Custom Background Upload
-        const bgUpload = document.getElementById('pro-bg-upload');
-        if (bgUpload) {
-          bgUpload.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            if (state.plan !== 'pro') {
-              showToast('請先切換至 Pro 方案以啟用自訂背景圖！');
-              e.target.value = '';
-              return;
-            }
-            const reader = new FileReader();
-            reader.onload = () => {
-              state.customBgDataUrl = reader.result;
-              saveState();
-              applyActiveTheme();
-              renderApp();
-              showToast('Pro 自訂背景圖已套用！');
-            };
-            reader.readAsDataURL(file);
-          });
-        }
-        const bgClear = document.getElementById('pro-bg-clear');
-        if (bgClear) {
-          bgClear.addEventListener('click', () => {
-            state.customBgDataUrl = null;
-            saveState();
-            renderApp();
-          });
-        }
-        const bgDimRange = document.getElementById('pro-bg-dim-range');
-        if (bgDimRange) {
-          bgDimRange.addEventListener('input', (e) => {
-            state.customBgDim = parseFloat(e.target.value);
-            applyActiveTheme();
-            saveState();
           });
         }
 
@@ -7558,7 +7843,7 @@
           btn.addEventListener('click', closeModal);
         });
 
-        // LINE-Style Two-Layer DM Modal tabs, search, open chat, back & reply
+        // Private Message Modal tabs, search, open chat, back & reply
         root.querySelectorAll('[data-dm-tab]').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeModal.tab = btn.getAttribute('data-dm-tab');
@@ -7566,11 +7851,18 @@
             if (activeModal.tab === 'official') {
               const anns = getEffectiveAnnouncements();
               if (anns.length) state.lastSeenAnnouncementId = String(anns[0].id);
-              state.hasUnreadAnnouncement = false;
-              saveState();
-              updateHeaderChrome();
             }
+            saveState();
+            updateHeaderChrome();
             renderModal();
+          });
+        });
+        root.querySelectorAll('[data-open-announcement]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const annId = btn.getAttribute('data-open-announcement');
+            markAnnouncementRead(annId);
+            renderApp();
+            openModal({ type: 'announcement-detail', announcementId: annId });
           });
         });
         const dmAnnNotifToggle = document.getElementById('dm-toggle-ann-notif');
@@ -7604,13 +7896,8 @@
           btn.addEventListener('click', () => {
             state.activeDmId = btn.getAttribute('data-dm-open-chat');
             const th = state.dms.find((d) => d.id === state.activeDmId);
-            if (th) {
-              th.unread = false;
-              th.unreadCount = 0;
-            }
+            if (th) markDmThreadRead(th);
             activeModal.layer = 'chat';
-            saveState();
-            updateHeaderChrome();
             renderModal();
           });
         });
@@ -8259,45 +8546,6 @@
           });
         }
 
-        // Submit Theme Template to Official (@kodo_forum) Modal Events
-        const submitThemeForm = document.getElementById('submit-theme-form');
-        if (submitThemeForm) {
-          submitThemeForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = submitThemeForm.themeName.value.trim();
-            const inspiration = submitThemeForm.inspiration.value.trim();
-            if (!name || !inspiration) return;
-            const submission = {
-              id: genUuid(),
-              submitterHandle: state.profile.handle,
-              submitterNickname: state.profile.nickname,
-              name,
-              inspiration,
-              colors: {
-                bg: submitThemeForm.bg.value,
-                surface: submitThemeForm.surface.value,
-                accent: submitThemeForm.accent.value
-              },
-              submittedAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
-            };
-            await cloudSync.submitThemeTemplate(submission);
-            // Also reflect sent submission inside local official DM thread
-            const offThread = state.dms.find((d) => d.id === 'dm-official');
-            if (offThread) {
-              const now = new Date();
-              offThread.messages.push({
-                from: 'me',
-                time: `${pad2(now.getHours())}:${pad2(now.getMinutes())}`,
-                text: `📮 主題模板投稿：${name}（${submission.colors.bg} / ${submission.colors.surface} / ${submission.colors.accent}）— ${inspiration}`,
-                read: true
-              });
-            }
-            saveState();
-            closeModal();
-            showToast('📮 ✓ @kodo_forum');
-          });
-        }
-
         // Two-Step Delete Confirmation Modal Action
         const confirmDelBtn = document.getElementById('confirm-delete-final-btn');
         if (confirmDelBtn) {
@@ -8411,7 +8659,15 @@
       document.getElementById('bottom-nav-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-tab]');
         if (!btn) return;
-        state.activeTab = btn.getAttribute('data-tab');
+        const nextTab = btn.getAttribute('data-tab');
+        if (nextTab !== state.activeTab && document.body.classList.contains('theme-fx-twilight-dust')) {
+          const veil = document.getElementById('theme-tab-veil');
+          if (veil) {
+            veil.classList.add('is-flashing');
+            setTimeout(() => veil.classList.remove('is-flashing'), 260);
+          }
+        }
+        state.activeTab = nextTab;
         if (state.activeTab === 'messages') {
           syncAdminMessagesIntoState(state, true);
           cloudSync.hydrateAll(true);
@@ -8424,17 +8680,31 @@
         }
       });
 
+      // Sea Mist Celadon glaze shimmer micro-interaction on card click
+      document.addEventListener('click', (e) => {
+        if (!document.body.classList.contains('theme-fx-celadon-tide')) return;
+        const card = e.target.closest('.card-darkroom');
+        if (!card) return;
+        card.classList.remove('celadon-glaze-flash');
+        void card.offsetWidth;
+        card.classList.add('celadon-glaze-flash');
+        setTimeout(() => card.classList.remove('celadon-glaze-flash'), 720);
+      });
+
       // Sticky Theme Preview Bar controls
       document.getElementById('preview-apply-btn').addEventListener('click', () => {
         if (!state.previewThemeId) return;
         const th = getThemeById(state.previewThemeId);
-        if (th.tier === 'pro' && state.plan !== 'pro') {
-          state.plan = 'pro';
-          state.themeId = th.id;
+        if (!canUseTheme(th)) {
           state.previewThemeId = null;
-          saveState();
-          showToast(`✓ Pro · ${getThemeLabel(th)}`);
+          state.activeTab = 'settings';
+          applyActiveTheme();
           renderApp();
+          showToast(t().themeLiteLockHint);
+          setTimeout(() => {
+            const planSec = document.getElementById('settings-plan-section');
+            if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
         } else {
           state.themeId = th.id;
           state.previewThemeId = null;

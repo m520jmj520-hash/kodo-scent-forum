@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270101c"></script>
+  <script src="./config.js?v=20270102a"></script>
   <style>
     :root {
       --bg: #0d0f12;
@@ -127,7 +127,7 @@
       -webkit-backdrop-filter: blur(18px);
     }
 
-    /* Full-Screen Layer 2 LINE-Style Official Chat Room */
+    /* Full-Screen One-on-One Official Chat Room */
     .chat-overlay {
       position: fixed;
       inset: 0;
@@ -255,7 +255,7 @@
     </div>
   </nav>
 
-  <!-- Layer 2 LINE-Style Official Blue-Check ✓ Chat Room Overlay -->
+  <!-- One-on-One Official Blue-Check ✓ Chat Room Overlay -->
   <div id="chat-room-root" class="hidden"></div>
 
   <!-- Two-Step Permanent Ban Confirmation Modal -->
@@ -272,80 +272,67 @@
       const SHARED_ANNOUNCEMENTS_KEY = 'kodo_official_announcements_v1';
       const SHARED_ADMIN_DMS_KEY = 'kodo_admin_dms_v1';
       const SHARED_BANNED_KEY = 'kodo_banned_handles_v1';
-      const SHARED_THEME_SUBS_KEY = 'kodo_theme_submissions_v1';
       const ADMIN_USERS_KEY = 'kodo_admin_users_v2';
-      let previewingSubId = null;
+      const ADMIN_READ_STATE_KEY = 'kodo_admin_read_state_v1';
 
-      function normalizeThemeSub(raw) {
-        if (!raw) return null;
-        const cols = raw.colors || {};
-        return {
-          id: String(raw.id || genUuid()),
-          name: raw.name || raw.theme_name || '未命名主題',
-          inspiration: raw.inspiration || '',
-          submitterHandle: raw.submitterHandle || raw.submitter_handle || raw.handle || '@member',
-          submitterNickname: raw.submitterNickname || raw.submitter_nickname || '',
-          bg: cols.bg || raw.bg || '#0d0f12',
-          surface: cols.surface || raw.surface || '#161a20',
-          accent: cols.accent || raw.accent || '#d6b27c',
-          submittedAt: raw.submittedAt || raw.date || (raw.created_at ? String(raw.created_at).slice(0, 16).replace('T', ' ') : nowFullStr()),
-          status: raw.status || 'pending' // 'pending' | 'approved'
-        };
-      }
-
-      function loadThemeSubmissions() {
-        let list = [];
+      function loadAdminReadState() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(SHARED_THEME_SUBS_KEY) || '[]');
-          if (Array.isArray(parsed)) list = parsed.map(normalizeThemeSub).filter(Boolean);
-        } catch (_e) {}
-        if (!list.length) {
-          list = [
-            normalizeThemeSub({
-              id: 'sub-demo-1',
-              name: '雨後苔蘚檜木 (Rainy Moss Hinoki)',
-              inspiration: '以京都梅雨季古寺木廊與冷濕苔蘚為靈感，偏灰綠墨黑底搭配冷銀月光字。',
-              submitterHandle: '@yanqing_noir',
-              submitterNickname: '林硯青',
-              colors: { bg: '#090d0b', surface: '#121a16', accent: '#b7cec2' },
-              submittedAt: '2027-01-01 19:20',
-              status: 'pending'
-            })
-          ];
-          saveThemeSubmissions(list);
-        }
-        return list;
-      }
-
-      function saveThemeSubmissions(list) {
-        try {
-          localStorage.setItem(SHARED_THEME_SUBS_KEY, JSON.stringify(list));
-        } catch (_e) {}
-      }
-
-      let themeSubmissions = loadThemeSubmissions();
-
-      async function hydrateThemeSubmissionsCloud() {
-        if (!supabaseClient) return;
-        try {
-          const { data, error } = await supabaseClient
-            .from('theme_submissions')
-            .select('*')
-            .order('created_at', { ascending: false })
-            .limit(40);
-          if (!error && Array.isArray(data) && data.length) {
-            const localMap = new Map(themeSubmissions.map((s) => [s.id, s]));
-            data.forEach((row) => {
-              const norm = normalizeThemeSub(row);
-              if (norm && !localMap.has(norm.id)) {
-                localMap.set(norm.id, norm);
-              }
-            });
-            themeSubmissions = Array.from(localMap.values());
-            saveThemeSubmissions(themeSubmissions);
-            renderAll();
+          const parsed = JSON.parse(localStorage.getItem(ADMIN_READ_STATE_KEY) || 'null');
+          if (parsed && typeof parsed === 'object') {
+            return {
+              seenDmIds: parsed.seenDmIds && typeof parsed.seenDmIds === 'object' ? parsed.seenDmIds : {},
+              seenDisputeKeys: parsed.seenDisputeKeys && typeof parsed.seenDisputeKeys === 'object' ? parsed.seenDisputeKeys : {}
+            };
           }
         } catch (_e) {}
+        return { seenDmIds: {}, seenDisputeKeys: {} };
+      }
+
+      let adminReadState = loadAdminReadState();
+
+      function saveAdminReadState() {
+        try {
+          localStorage.setItem(ADMIN_READ_STATE_KEY, JSON.stringify(adminReadState));
+        } catch (_e) {}
+      }
+
+      function getAdminMsgSig(msg) {
+        if (!msg) return '';
+        return String(msg.id || `${msg.from || ''}:${msg.time || ''}:${(msg.text || '').slice(0, 48)}`);
+      }
+
+      function getMemberDisputeSig(m) {
+        if (!m || !m.dispute) return '';
+        return `${m.dispute.status || ''}:${m.dispute.caseId || ''}:${m.dispute.summary || ''}`;
+      }
+
+      function isAdminMsgSeen(memberId, sig) {
+        const arr = adminReadState.seenDmIds && adminReadState.seenDmIds[memberId];
+        return Array.isArray(arr) && arr.includes(String(sig));
+      }
+
+      function markAdminChatRead(member) {
+        if (!member) return;
+        member.pendingReply = false;
+        const prev = Array.isArray(adminReadState.seenDmIds[member.id]) ? adminReadState.seenDmIds[member.id] : [];
+        const sigs = (member.messages || []).map(getAdminMsgSig).filter(Boolean);
+        adminReadState.seenDmIds[member.id] = Array.from(new Set([...prev, ...sigs])).slice(-150);
+        saveAdminReadState();
+        saveMembers(members);
+      }
+
+      function isMemberDisputeUnread(m) {
+        if (!m || m.banned || !m.dispute) return false;
+        if (m.dispute.status !== 'overdue' && m.dispute.status !== 'pending') return false;
+        const sig = getMemberDisputeSig(m);
+        return adminReadState.seenDisputeKeys[m.id] !== sig;
+      }
+
+      function markAdminDisputeRead(member) {
+        if (!member || !member.dispute) return;
+        if (member.dispute.status !== 'overdue' && member.dispute.status !== 'pending') return;
+        adminReadState.seenDisputeKeys[member.id] = getMemberDisputeSig(member);
+        saveAdminReadState();
       }
 
       /* ----------------------------------------------------------------------
@@ -426,7 +413,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         Seed Announcements & Members (with bidirectional LINE messages + handle_history)
+         Seed Announcements & Members (with bidirectional private messages + handle_history)
          ---------------------------------------------------------------------- */
       const DEFAULT_ANNOUNCEMENTS = [
         {
@@ -739,14 +726,13 @@
               });
             }
 
-            // 2) Messages (LINE Official <-> Member)
+            // 2) Private Messages (Official <-> Member)
             if (msgRes.status === 'fulfilled' && !msgRes.value.error) {
               anyOk = true;
               const mRows = msgRes.value.data || [];
               mRows.forEach((row) => {
                 const isOfficial = Boolean(
                   row.is_official ||
-                  (row.sender_handle || '').toLowerCase() === '@kodo_forum' ||
                   (row.sender_handle || '').toLowerCase() === '@kodo_forum'
                 );
                 const targetHandle = isOfficial ? (row.receiver_handle || '') : (row.sender_handle || '');
@@ -762,23 +748,26 @@
                     isOfficial: false,
                     banned: false,
                     banInfo: null,
-                    pendingReply: !isOfficial,
+                    pendingReply: false,
                     dispute: { status: 'clean', caseId: null, summary: '雲端私訊會員', remainingHours: null },
                     handle_history: [],
                     messages: []
                   };
                   members.unshift(mem);
                 }
-                if (!mem.messages.some((ex) => String(ex.id) === String(row.id))) {
+                const sig = String(row.id);
+                if (!mem.messages.some((ex) => String(ex.id) === sig)) {
                   const dt = row.created_at ? new Date(row.created_at) : new Date();
                   mem.messages.push({
-                    id: String(row.id),
+                    id: sig,
                     from: isOfficial ? 'official' : 'member',
                     time: `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`,
                     text: row.content || row.text || '',
                     read: true
                   });
-                  if (!isOfficial) mem.pendingReply = true;
+                  if (!isOfficial && !isAdminMsgSeen(mem.id, sig)) {
+                    mem.pendingReply = true;
+                  }
                 }
               });
             }
@@ -918,9 +907,14 @@
                     text: txt,
                     read: true
                   });
+                  const sig = String(row.id);
                   if (!isOfficial) {
-                    mem.pendingReply = true;
-                    showToast(`✉️ ${mem.nickname}（${mem.handle}）傳來新私訊`);
+                    if (activeChatMemberId === mem.id) {
+                      markAdminChatRead(mem);
+                    } else if (!isAdminMsgSeen(mem.id, sig)) {
+                      mem.pendingReply = true;
+                      showToast(`✉️ ${mem.nickname}（${mem.handle}）傳來新私訊`);
+                    }
                   }
                   saveMembers(members);
                   renderAll();
@@ -987,12 +981,13 @@
          ---------------------------------------------------------------------- */
       function renderChrome() {
         const pendingReplies = members.filter((m) => m.pendingReply && !m.banned).length;
-        const overdueCount = members.filter((m) => !m.banned && (m.dispute.status === 'overdue' || m.dispute.status === 'pending')).length;
+        const unreadDisputes = members.filter((m) => isMemberDisputeUnread(m)).length;
+        const activeDisputes = members.filter((m) => !m.banned && (m.dispute.status === 'overdue' || m.dispute.status === 'pending')).length;
         const bannedCount = members.filter((m) => m.banned).length;
 
         const kpis = [
           { label: '待回覆', val: pendingReplies, highlight: pendingReplies > 0 ? '#38bdf8' : 'var(--text)' },
-          { label: '棄單舉證', val: overdueCount, highlight: overdueCount > 0 ? '#fbbf24' : 'var(--text)' },
+          { label: '棄單舉證', val: activeDisputes, highlight: activeDisputes > 0 ? '#fbbf24' : 'var(--text)' },
           { label: '已封鎖', val: bannedCount, highlight: bannedCount > 0 ? '#fb7185' : 'var(--text)' },
           { label: '全站公告', val: announcements.length, highlight: 'var(--text)' }
         ];
@@ -1007,7 +1002,7 @@
 
         const tabs = [
           { id: 'dm', icon: '✉️', label: '官方私訊', badge: pendingReplies },
-          { id: 'members', icon: '⚖️', label: '會員與棄單', badge: overdueCount },
+          { id: 'members', icon: '⚖️', label: '會員與棄單', badge: unreadDisputes },
           { id: 'announce', icon: '📢', label: '發布公告', badge: 0 }
         ];
 
@@ -1026,6 +1021,10 @@
           btn.addEventListener('click', () => {
             activeTab = btn.getAttribute('data-admin-tab');
             activeChatMemberId = null;
+            if (activeTab === 'members' && expandedMemberId) {
+              const expM = members.find((x) => x.id === expandedMemberId);
+              if (expM) markAdminDisputeRead(expM);
+            }
             renderAll();
             window.scrollTo({ top: 0, behavior: 'instant' });
           });
@@ -1033,7 +1032,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         Tab 1: 【官方私訊】 Layer 1 (LINE-Style Member Conversation List)
+         Tab 1: 【官方私訊】 Member One-on-One Conversation List
          ---------------------------------------------------------------------- */
       function renderDmListTab() {
         const q = dmSearch.trim().toLowerCase();
@@ -1092,7 +1091,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         Tab 1 Layer 2: LINE-Style Official Blue-Check ✓ Chat Room
+         Tab 1 Detail: Official Blue-Check ✓ One-on-One Chat Room
          ---------------------------------------------------------------------- */
       function renderChatRoomOverlay() {
         const root = document.getElementById('chat-room-root');
@@ -1192,6 +1191,7 @@
 
         document.getElementById('chat-inspect-audit-btn').addEventListener('click', () => {
           expandedMemberId = m.id;
+          markAdminDisputeRead(m);
           activeChatMemberId = null;
           activeTab = 'members';
           renderChatRoomOverlay();
@@ -1286,11 +1286,15 @@
                 ? list
                     .map((m) => {
                       const isOpen = expandedMemberId === m.id;
+                      const isDisputeUnread = isMemberDisputeUnread(m);
                       const hist = m.handle_history || [];
                       return `<article class="card-darkroom overflow-hidden">
                         <button type="button" data-expand-member="${m.id}" class="w-full text-left p-3.5 flex items-center justify-between gap-2">
                           <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-semibold border shrink-0" style="background: var(--surface-2); border-color: var(--border-strong);">${esc(m.nickname.slice(0, 1))}</div>
+                            <div class="relative shrink-0">
+                              <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-semibold border" style="background: var(--surface-2); border-color: var(--border-strong);">${esc(m.nickname.slice(0, 1))}</div>
+                              ${isDisputeUnread ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border-2" style="border-color: var(--surface);"></span>` : ''}
+                            </div>
                             <div class="min-w-0">
                               <div class="flex items-center gap-1.5">
                                 <span class="text-[13.5px] font-semibold truncate">${esc(m.nickname)}</span>
@@ -1442,66 +1446,6 @@
               </article>`
             )
             .join('')}
-        </section>
-
-        <!-- Pro Theme Template Submissions Review Queue -->
-        <section class="space-y-2.5 pt-2">
-          <div class="flex items-center justify-between px-1 text-xs">
-            <span class="font-semibold">📮 主題投稿審核 (${themeSubmissions.length})</span>
-            <span class="text-[10.5px]" style="color: var(--muted);">來自前台投稿 · 核准 / 預覽 / 駁回</span>
-          </div>
-          ${(() => {
-            if (!themeSubmissions.length) {
-              return `<div class="card-darkroom p-4 text-center text-xs" style="color: var(--muted);">目前尚無會員投稿主題模板</div>`;
-            }
-            return themeSubmissions
-              .map((sub) => {
-                const isApproved = sub.status === 'approved';
-                const isPreviewing = previewingSubId === sub.id;
-                return `<article class="card-darkroom p-3.5 space-y-2.5">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-semibold">${esc(sub.name)}</span>
-                        <span class="px-2 py-0.5 rounded-full text-[9.5px] font-medium border ${
-                          isApproved
-                            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
-                            : 'bg-amber-500/15 text-amber-200 border-amber-400/35'
-                        }">${isApproved ? '✓ 已核准處理' : '⏳ 待審核'}</span>
-                      </div>
-                      <div class="text-[10.5px] font-mono mt-0.5" style="color: var(--muted);">
-                        ${esc(sub.submitterNickname ? sub.submitterNickname + ' ' : '')}${esc(sub.submitterHandle)} · ${esc(sub.submittedAt)}
-                      </div>
-                    </div>
-                  </div>
-                  <p class="text-[11.5px] leading-relaxed" style="color: var(--text-soft);">${esc(sub.inspiration)}</p>
-                  <div class="flex items-center gap-1.5 flex-wrap text-[10.5px] font-mono">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border" style="border-color: var(--border);"><span class="w-3 h-3 rounded-full inline-block border border-white/25" style="background:${esc(sub.bg)};"></span>BG ${esc(sub.bg)}</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border" style="border-color: var(--border);"><span class="w-3 h-3 rounded-full inline-block border border-white/25" style="background:${esc(sub.surface)};"></span>CARD ${esc(sub.surface)}</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border" style="border-color: var(--border);"><span class="w-3 h-3 rounded-full inline-block border border-white/25" style="background:${esc(sub.accent)};"></span>ACC ${esc(sub.accent)}</span>
-                  </div>
-                  ${
-                    isPreviewing
-                      ? `<div class="rounded-xl p-3 border space-y-1.5" style="background:${esc(sub.bg)}; border-color:${esc(sub.accent)}55;">
-                          <div class="text-[10px] uppercase tracking-widest opacity-70" style="color:${esc(sub.accent)};">LIVE THEME PREVIEW</div>
-                          <div class="rounded-lg p-2.5 border space-y-1" style="background:${esc(sub.surface)}; border-color:${esc(sub.accent)}40;">
-                            <div class="text-xs font-semibold" style="color:${esc(sub.accent)};">${esc(sub.name)}</div>
-                            <div class="text-[11px] opacity-85" style="color:#e5e7eb;">Kodo Scent Forum 暗房主題卡片實景預覽效果</div>
-                          </div>
-                        </div>`
-                      : ''
-                  }
-                  <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t" style="border-color: var(--border);">
-                    <button type="button" data-sub-approve="${esc(sub.id)}" class="py-1.5 px-2 rounded-lg text-[10.5px] font-medium border ${
-                      isApproved ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' : 'bg-sky-500/15 border-sky-400/35 text-sky-200'
-                    }">${isApproved ? '✓ 已核准' : '✓ 核准處理'}</button>
-                    <button type="button" data-sub-preview="${esc(sub.id)}" class="py-1.5 px-2 rounded-lg text-[10.5px] font-medium border" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">🎨 複製色碼預覽</button>
-                    <button type="button" data-sub-reject="${esc(sub.id)}" class="py-1.5 px-2 rounded-lg text-[10.5px] font-medium border bg-rose-500/12 border-rose-400/35 text-rose-300">✕ 駁回刪除</button>
-                  </div>
-                </article>`;
-              })
-              .join('');
-          })()}
         </section>`;
       }
 
@@ -1626,7 +1570,11 @@
         }
         main.querySelectorAll('[data-open-chat]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            activeChatMemberId = btn.getAttribute('data-open-chat');
+            const mid = btn.getAttribute('data-open-chat');
+            activeChatMemberId = mid;
+            const mem = members.find((x) => x.id === mid);
+            if (mem) markAdminChatRead(mem);
+            renderAll();
             renderChatRoomOverlay();
           });
         });
@@ -1653,13 +1601,18 @@
         main.querySelectorAll('[data-expand-member]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-expand-member');
+            const mem = members.find((x) => x.id === id);
+            if (mem) markAdminDisputeRead(mem);
             expandedMemberId = expandedMemberId === id ? null : id;
             renderAll();
           });
         });
         main.querySelectorAll('[data-jump-chat]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            activeChatMemberId = btn.getAttribute('data-jump-chat');
+            const mid = btn.getAttribute('data-jump-chat');
+            activeChatMemberId = mid;
+            const mem = members.find((x) => x.id === mid);
+            if (mem) markAdminChatRead(mem);
             activeTab = 'dm';
             renderAll();
             renderChatRoomOverlay();
@@ -1728,52 +1681,6 @@
             renderAll();
           });
         });
-
-        // Theme Template Submissions Review Actions (Approve / Copy & Preview / Reject & Delete)
-        main.querySelectorAll('[data-sub-approve]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const id = btn.getAttribute('data-sub-approve');
-            const item = themeSubmissions.find((s) => s.id === id);
-            if (!item) return;
-            item.status = item.status === 'approved' ? 'pending' : 'approved';
-            saveThemeSubmissions(themeSubmissions);
-            if (supabaseClient) {
-              try {
-                await supabaseClient.from('theme_submissions').update({ status: item.status }).eq('id', id);
-              } catch (_e) {}
-            }
-            showToast(item.status === 'approved' ? `✓ 已核准並標記處理「${item.name}」` : `已改回待審核「${item.name}」`);
-            renderAll();
-          });
-        });
-        main.querySelectorAll('[data-sub-preview]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-sub-preview');
-            const item = themeSubmissions.find((s) => s.id === id);
-            if (!item) return;
-            previewingSubId = previewingSubId === id ? null : id;
-            const codeStr = `${item.name} | BG: ${item.bg} | CARD: ${item.surface} | ACCENT: ${item.accent}`;
-            navigator.clipboard?.writeText(codeStr).catch(() => {});
-            showToast(`🎨 已複製色碼並${previewingSubId ? '開啟' : '收合'}預覽：${item.bg} / ${item.surface} / ${item.accent}`);
-            renderAll();
-          });
-        });
-        main.querySelectorAll('[data-sub-reject]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const id = btn.getAttribute('data-sub-reject');
-            const item = themeSubmissions.find((s) => s.id === id);
-            themeSubmissions = themeSubmissions.filter((s) => s.id !== id);
-            if (previewingSubId === id) previewingSubId = null;
-            saveThemeSubmissions(themeSubmissions);
-            if (supabaseClient) {
-              try {
-                await supabaseClient.from('theme_submissions').delete().eq('id', id);
-              } catch (_e) {}
-            }
-            showToast(`已駁回並刪除投稿${item ? '「' + item.name + '」' : ''}`);
-            renderAll();
-          });
-        });
       }
 
       const refreshBtn = document.getElementById('admin-refresh-btn');
@@ -1782,9 +1689,7 @@
           refreshBtn.disabled = true;
           refreshBtn.textContent = '↻ 刷新中…';
           try {
-            themeSubmissions = loadThemeSubmissions();
             await adminCloudSync.hydrateAll(false);
-            await hydrateThemeSubmissionsCloud();
           } finally {
             refreshBtn.disabled = false;
             refreshBtn.textContent = '↻ 刷新';
@@ -1792,17 +1697,9 @@
         });
       }
 
-      window.addEventListener('storage', (e) => {
-        if (e.key === SHARED_THEME_SUBS_KEY) {
-          themeSubmissions = loadThemeSubmissions();
-          renderAll();
-        }
-      });
-
       renderAll();
       updateCloudStatusPill();
       adminCloudSync.hydrateAll(true);
-      hydrateThemeSubmissionsCloud();
       adminCloudSync.subscribeRealtime();
       // Silent resync when returning from mobile background or reconnecting online
       document.addEventListener('visibilitychange', () => {
