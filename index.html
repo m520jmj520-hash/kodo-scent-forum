@@ -2316,6 +2316,7 @@
           board: 'all',
           searchQuery: '',
           secondhandSort: 'default',
+          covenantExpanded: false,
           plan: 'free', // free | lite | pro
           billingCycle: 'monthly', // monthly | yearly
           themeId: 'darkroom',
@@ -2760,7 +2761,7 @@
             .join('')}
         </div>`;
 
-        // Secondhand Covenant Box + Pinned "📌 售出記得刪文" Reminder + Price Sort (when board === 'secondhand')
+        // Secondhand Safety & Disclaimer Box (Two-Tier Collapsible) + Pinned "📌 售出記得刪文" + Price Sort
         if (state.board === 'secondhand') {
           html += `
           <div class="rounded-2xl p-3.5 border space-y-2.5" style="background: rgba(214, 178, 116, 0.08); border-color: rgba(214, 178, 116, 0.28);">
@@ -2768,13 +2769,42 @@
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: rgba(235, 198, 134, 0.18); color: #f0d39a;">📌 售出記得刪文</span>
               <span class="text-[10.5px]" style="color: var(--muted);">可至「我的與設定 → 內容管理」一鍵下架</span>
             </div>
-            <div class="flex items-start gap-2.5">
-              <span class="text-sm mt-0.5">⚖️</span>
-              <div>
-                <div class="text-xs font-semibold tracking-wide" style="color: #e4c589;">${esc(L.covenantTitle)}</div>
-                <p class="text-xs mt-0.5 leading-relaxed" style="color: var(--text-soft);">${esc(L.covenantBody)}</p>
-              </div>
+
+            <!-- Compact Default Safety & Disclaimer Summary -->
+            <div class="space-y-2">
+              <p class="text-xs leading-relaxed" style="color: var(--text-soft);">
+                <span class="font-semibold" style="color: #e4c589;">⚖️ 二手交易安全與免責提醒：</span>本站僅提供資訊交流，不涉入交易、不負責商品真偽鑑定與詐騙賠償。購買前請自行核對批號與實拍細節（假貨風險自負），建議優先面交或貨到付款；惡意棄單經舉證且 120 小時（5 天）內未回覆說明者，將永久封鎖帳號。
+              </p>
+
+              <button type="button" id="toggle-covenant-terms" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors" style="background: rgba(214, 178, 116, 0.12); border-color: rgba(214, 178, 116, 0.34); color: #f0d39a;">
+                <span>${state.covenantExpanded ? '收合完整條款 ▴' : '查看完整條款 ▾'}</span>
+              </button>
+
+              <!-- Collapsible 4-Point Plain-Language Terms -->
+              ${
+                state.covenantExpanded
+                  ? `<div class="p-3 rounded-xl border space-y-2 text-[11.5px] leading-relaxed" style="background: var(--surface); border-color: rgba(214, 178, 116, 0.24); color: var(--text-soft);">
+                      <div>
+                        <span class="font-semibold" style="color: #e4c589;">（1）平台免責與真偽自負：</span>
+                        Kodo Scent Forum（香道氣味論壇）僅提供資訊刊登與同好交流空間，不涉入任何買賣磋商、物流或私下金流。商品真偽（假貨風險）、液體保存狀況與任何私下匯款／詐騙糾紛，本平台概不負責與賠償；購買前請務必自行查驗實拍瓶身、噴頭細節與批號並自負風險。
+                      </div>
+                      <div>
+                        <span class="font-semibold" style="color: #e4c589;">（2）防詐騙與開箱錄影建議：</span>
+                        強烈建議優先選擇「當面驗貨交易」或「超商貨到付款」，切勿輕易私下先匯款予陌生帳號；寄送交易取件後請從未拆封包裹狀態起「全程一鏡到底開箱錄影」，保障雙方權益。
+                      </div>
+                      <div>
+                        <span class="font-semibold" style="color: #e4c589;">（3）惡意棄單 120 小時（5 天）舉證與永久封帳說明：</span>
+                        約定面交無故失聯爽約，或貨到付款惡意未取件導致退回者，賣家可檢附完整對話與物流截圖提出檢舉。官方將以 <span class="font-mono">@kodo_forum ✓</span> 發出強制通知，若自通知起 <strong>120 小時（5 天）內未回覆說明或未妥善處理</strong>，系統將永久封鎖該帳號（連同歷史 @ID 軌跡存證）。
+                      </div>
+                      <div>
+                        <span class="font-semibold" style="color: #e4c589;">（4）售出刪文提醒：</span>
+                        香品一旦售出或暫停釋出，請立即至「我的與設定 → 我的內容管理 → 二手」刪除貼文下架，節省香友私訊詢問的時間。
+                      </div>
+                    </div>`
+                  : ''
+              }
             </div>
+
             <div class="flex items-center justify-between pt-2 border-t gap-2" style="border-color: rgba(214, 178, 116, 0.2);">
               <span class="text-[11px]" style="color: var(--muted);">⇅ 價格排序</span>
               <div class="flex items-center gap-1">
@@ -4338,6 +4368,12 @@
             <!-- Per-Post Pro Visual Effect Selector & Live Preview -->
             ${renderPostEffectPickerBlock(selFx, curTitle || 'Diptyque Philosykos EDP 試香心得', curBody || '前調青翠無花果葉與微微椰奶木質尾韻，雨後貼膚極具氣質…')}
 
+            <!-- Secondhand Pre-Publish Disclaimer Confirmation -->
+            <label id="secondhand-disclaimer-agree" class="${b === 'secondhand' ? 'flex' : 'hidden'} items-start gap-2 p-2.5 rounded-xl border text-[11px] leading-snug cursor-pointer" style="background: rgba(214, 178, 116, 0.08); border-color: rgba(214, 178, 116, 0.30); color: #ebd1a7;">
+              <input id="secondhand-agree-checkbox" type="checkbox" checked class="mt-0.5 shrink-0 accent-amber-400" />
+              <span>發布即代表同意自行承擔商品真偽與交易責任，平台不負擔保之責</span>
+            </label>
+
             <div id="post-form-err" class="hidden text-xs text-rose-400"></div>
 
             <div class="flex gap-2 pt-1">
@@ -4600,7 +4636,14 @@
           });
         });
 
-        // Secondhand sort
+        // Secondhand collapsible terms toggle & price sort
+        const toggleCovenantBtn = document.getElementById('toggle-covenant-terms');
+        if (toggleCovenantBtn) {
+          toggleCovenantBtn.addEventListener('click', () => {
+            state.covenantExpanded = !state.covenantExpanded;
+            renderApp();
+          });
+        }
         main.querySelectorAll('[data-sort]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.secondhandSort = btn.getAttribute('data-sort');
@@ -5414,8 +5457,14 @@
         if (postBoardSel) {
           postBoardSel.addEventListener('change', (e) => {
             activeModal.board = e.target.value;
+            const isSh = e.target.value === 'secondhand';
             const box = document.getElementById('secondhand-spec-fields');
-            if (box) box.classList.toggle('hidden', e.target.value !== 'secondhand');
+            if (box) box.classList.toggle('hidden', !isSh);
+            const agreeBox = document.getElementById('secondhand-disclaimer-agree');
+            if (agreeBox) {
+              agreeBox.classList.toggle('hidden', !isSh);
+              agreeBox.classList.toggle('flex', isSh);
+            }
           });
         }
         const shPhotoInput = document.getElementById('secondhand-photo-input');
@@ -5463,6 +5512,12 @@
               }
               if (!activeModal.uploadedPhoto) {
                 errEl.textContent = t().photoRequiredErr;
+                errEl.classList.remove('hidden');
+                return;
+              }
+              const agreeCb = document.getElementById('secondhand-agree-checkbox');
+              if (agreeCb && !agreeCb.checked) {
+                errEl.textContent = '請先勾選同意「自行承擔商品真偽與交易責任，平台不負擔保之責」。';
                 errEl.classList.remove('hidden');
                 return;
               }
