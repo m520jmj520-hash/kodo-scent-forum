@@ -51,10 +51,10 @@
         yearlyPrice: { 'zh-TW': 'NT$ 0 / 年', 'zh-CN': 'NT$ 0 / 年', en: 'NT$ 0 / yr', ja: 'NT$ 0 / 年' },
         yearlySave: null,
         perks: {
-          'zh-TW': '2 款黑白預設主題 · 完整論壇／SOTD／私人用香日曆 · 含廣告位',
-          'zh-CN': '2 款黑白默认主题 · 完整论坛／SOTD／私人用香日历 · 含广告位',
-          en: '2 B&W Themes · Full Forum, SOTD & Private Calendar · Ads',
-          ja: 'モノクロ標準2テーマ・フォーラム／SOTD／非公開香り日記・広告あり'
+          'zh-TW': '全套預設主題（固定色票）· 完整論壇／SOTD／私人用香日曆 · 含廣告位',
+          'zh-CN': '全套默认主题（固定色票）· 完整论坛／SOTD／私人用香日历 · 含广告位',
+          en: 'All Preset Themes (fixed palette) · Full Forum, SOTD & Private Calendar · Ads',
+          ja: '全プリセットテーマ（固定配色）・フォーラム／SOTD／非公開香り日記・広告あり'
         },
         proThemes: false,
         proEffects: false,
@@ -69,12 +69,12 @@
         yearlyPrice: { 'zh-TW': 'NT$ 400 / 年', 'zh-CN': 'NT$ 400 / 年', en: 'NT$ 400 / yr', ja: 'NT$ 400 / 年' },
         yearlySave: { 'zh-TW': '年付省 NT$ 80', 'zh-CN': '年付省 NT$ 80', en: 'Save NT$ 80/yr', ja: '年払いで NT$ 80 お得' },
         perks: {
-          'zh-TW': '全站去廣告 · 解鎖全 6 套沙龍靜態主題與微調色盤',
-          'zh-CN': '全站去广告 · 解锁全 6 套沙龙静态主题与微调色盘',
-          en: 'Ad-free · Unlock all 6 static salon themes & custom palette tuner',
-          ja: '広告非表示・全6種の静的サロンテーマ＆配色微調整を解放'
+          'zh-TW': '全站去廣告 · 全套預設主題自由切換',
+          'zh-CN': '全站去广告 · 全套默认主题自由切换',
+          en: 'Ad-free across the site · Switch all preset themes freely',
+          ja: '全サイト広告非表示・全プリセットテーマ切替'
         },
-        proThemes: true,
+        proThemes: false,
         proEffects: false,
         adFree: true
       },
@@ -87,10 +87,10 @@
         yearlyPrice: { 'zh-TW': 'NT$ 900 / 年', 'zh-CN': 'NT$ 900 / 年', en: 'NT$ 900 / yr', ja: 'NT$ 900 / 年' },
         yearlySave: { 'zh-TW': '年付省 NT$ 300', 'zh-CN': '年付省 NT$ 300', en: 'Save NT$ 300/yr', ja: '年払いで NT$ 300 お得' },
         perks: {
-          'zh-TW': '全站去廣告 · 6 套沙龍主題＋專屬動態環境特效 · 自訂色盤與貼文卡片特效',
-          'zh-CN': '全站去广告 · 6 套沙龙主题＋专属动态环境特效 · 自订色盘与帖子卡片特效',
-          en: 'Ad-free · 6 Salon Themes + Signature Ambient Theme FX · Custom Palette & Post Card FX',
-          ja: '広告非表示・6種サロンテーマ＋専用環境モーションFX・カスタム配色＆投稿カードFX'
+          'zh-TW': '全站去廣告 · 永久環境動態特效 · 調色盤自訂與專屬主題 · 全站字體切換 · 貼文卡片特效與紋理',
+          'zh-CN': '全站去广告 · 永久环境动态特效 · 调色盘自订与专属主题 · 全站字体切换 · 帖子卡片特效与纹理',
+          en: 'Ad-free · Permanent Ambient FX · Custom Palette & Themes · Site Typography · Post Card FX & Textures',
+          ja: '広告非表示・環境モーションFX常時ON・配色カスタム＆独自テーマ・書体切替・投稿カードFX＆質感'
         },
         proThemes: true,
         proEffects: true,
@@ -163,11 +163,11 @@
     },
     {
       id: 'arashiyama-hinoki',
-      tier: 'lite',
+      tier: 'free',
       mode: 'dark',
       fxId: 'forest-aurora',
       fxName: { 'zh-TW': '極光冷杉林海', 'zh-CN': '极光冷杉林海', en: 'Aurora Hinoki Canopy', ja: '極光・冷杉の林海' },
-      fxDesc: { 'zh-TW': '流動的翡翠綠極光光幕＋飄落的銀綠林間光點', 'zh-CN': '流动的翡翠绿极光光幕＋飘落的银绿林间光点', en: 'Flowing emerald aurora veil & falling silver-green woodland motes', ja: '揺らめく翡翠の極光幕と舞い落ちる銀緑の光の粒' },
+      fxDesc: { 'zh-TW': '翡翠薄霧光幕＋緩慢飄落的細長冷杉銀綠光塵', 'zh-CN': '翡翠薄雾光幕＋缓慢飘落的细长冷杉银绿光尘', en: 'Emerald mist veil & drifting slender silver-green conifer motes', ja: '翡翠の薄霧幕と静かに舞う銀緑の針葉光粒' },
       swatch: ['#031709', '#141d18', '#bdd0c6'],
       name: { 'zh-TW': '嵐山冷杉 (Arashiyama Hinoki)', 'zh-CN': '岚山冷杉 (Arashiyama Hinoki)', en: 'Arashiyama Hinoki', ja: '嵐山冷杉 (Arashiyama Hinoki)' },
       desc: { 'zh-TW': '雨後針葉林與濕潤苔蘚，冷冽安靜的深綠暗房。', 'zh-CN': '雨后针叶林与湿润苔藓，冷冽安静的深绿暗房。', en: 'Rain-soaked conifers and damp moss in a quiet deep-green darkroom.', ja: '雨上がりの針葉樹林と湿った苔、静謐な深緑の暗室。' },
@@ -196,11 +196,11 @@
     },
     {
       id: 'smoked-iris',
-      tier: 'lite',
+      tier: 'free',
       mode: 'dark',
       fxId: 'iris-nebula',
       fxName: { 'zh-TW': '星塵紫霧殿堂', 'zh-CN': '星尘紫雾殿堂', en: 'Amethyst Stardust Hall', ja: '星塵・紫霧の殿堂' },
-      fxDesc: { 'zh-TW': '紫晶星塵粒子閃爍浮動＋天鵝絨紫羅蘭星雲流動光暈', 'zh-CN': '紫晶星尘粒子闪烁浮动＋天鹅绒紫罗兰星云流动光晕', en: 'Twinkling amethyst stardust & velvet violet nebula aura', ja: '煌めく紫水晶の星塵とベルベット紫星雲の揺らぎ' },
+      fxDesc: { 'zh-TW': '細膩紫晶粉霧粒子懸浮微閃＋深紫暗夜光暈', 'zh-CN': '细腻紫晶粉雾粒子悬浮微闪＋深紫暗夜光晕', en: 'Fine amethyst powder mist & deep twilight violet glow', ja: '繊細な紫水晶の粉霧と深紫の夜光' },
       swatch: ['#0e0c12', '#1c1826', '#cac2e0'],
       name: { 'zh-TW': '煙燻鳶尾 (Smoked Iris)', 'zh-CN': '烟熏鸢尾 (Smoked Iris)', en: 'Smoked Iris', ja: '燻製アイリス (Smoked Iris)' },
       desc: { 'zh-TW': '粉霧鳶尾根與夜色天鵝絨，帶一點冷調紫灰的疏離感。', 'zh-CN': '粉雾鸢尾根与夜色天鹅绒，带一点冷调紫灰的疏离感。', en: 'Powdery orris root and midnight velvet with cool plum-gray poise.', ja: '粉霧のイリス根と夜色のベルベット、冷紫灰の静かな距離感。' },
@@ -229,11 +229,11 @@
     },
     {
       id: 'sandalwood-amber',
-      tier: 'lite',
+      tier: 'free',
       mode: 'dark',
       fxId: 'amber-embers',
       fxName: { 'zh-TW': '金箔餘燼聖殿', 'zh-CN': '金箔余烬圣殿', en: 'Gilded Ember Sanctuary', ja: '金箔・余燼の聖殿' },
-      fxDesc: { 'zh-TW': '如燃燒紅木與金箔般向上飛舞的璀璨暖金火星＋卡片邊框琥珀流光', 'zh-CN': '如燃烧红木与金箔般向上飞舞的璀璨暖金火星＋卡片边框琥珀流光', en: 'Radiant warm-gold ember sparks rising with amber card rim shimmer', ja: '燃える紅木と金箔のように昇る暖金の火の粉と琥珀の縁光' },
+      fxDesc: { 'zh-TW': '由下往上飄升的暖金火星＋琥珀微光', 'zh-CN': '由下往上飘升的暖金火星＋琥珀微光', en: 'Rising warm-gold ember sparks & subtle amber rim glow', ja: '下から静かに昇る暖金の火の粉と琥珀の縁光' },
       swatch: ['#210000', '#3b2727', '#507558'],
       name: { 'zh-TW': '檀木血珀 (Sandalwood Amber)', 'zh-CN': '檀木血珀 (Sandalwood Amber)', en: 'Sandalwood Amber', ja: '檀木血珀 (Sandalwood Amber)' },
       desc: { 'zh-TW': '陳年紅木與溫潤琥珀，像老派沙龍木櫃裡的暖暗光影。', 'zh-CN': '陈年红木与温润琥珀，像老派沙龙木柜里的暖暗光影。', en: 'Aged rosewood and warm amber — dusk light inside a heritage perfumery cabinet.', ja: '熟成紅木と温潤な琥珀、老舗サロンの木棚に宿る暖暗の光影。' },
@@ -262,11 +262,11 @@
     },
     {
       id: 'sea-mist-celadon',
-      tier: 'lite',
+      tier: 'free',
       mode: 'dark',
       fxId: 'celadon-aurora',
       fxName: { 'zh-TW': '深海極光潮汐', 'zh-CN': '深海极光潮汐', en: 'Abyssal Celadon Tide', ja: '深海極光の潮汐' },
-      fxDesc: { 'zh-TW': '青藍水波光影層層折射＋緩緩上升的珍珠氣泡光斑', 'zh-CN': '青蓝水波光影层层折射＋缓缓上升的珍珠气泡光斑', en: 'Layered teal caustic waves & luminous rising pearl bubbles', ja: '幾重にも屈折する青藍の波光と静かに昇る真珠の気泡' },
+      fxDesc: { 'zh-TW': '青藍水波光影折射＋緩緩上浮的細小珍珠氣泡光斑', 'zh-CN': '青蓝水波光影折射＋缓缓上浮的细小珍珠气泡光斑', en: 'Layered teal caustic waves & rising fine pearl bubble glints', ja: '屈折する青藍の波光と静かに浮かぶ真珠の気泡' },
       swatch: ['#102329', '#324b63', '#58a6b8'],
       name: { 'zh-TW': '海霧青瓷 (Sea Mist Celadon)', 'zh-CN': '海雾青瓷 (Sea Mist Celadon)', en: 'Sea Mist Celadon', ja: '海霧青磁 (Sea Mist Celadon)' },
       desc: { 'zh-TW': '潮汐、青瓷釉面與海風草本，深海青藍配礦物霧感。', 'zh-CN': '潮汐、青瓷釉面与海风草本，深海青蓝配矿物雾感。', en: 'Tides, celadon glaze, and sea-breeze botanicals — deep ocean teal with mineral mist.', ja: '潮汐と青磁の釉薬、海風ハーブ。深海青藍と鉱物の涼感。' },
@@ -294,15 +294,15 @@
       }
     },
     {
-      id: 'glacier-white-tea',
-      tier: 'lite',
+      id: 'sakura-white-tea',
+      tier: 'free',
       mode: 'light',
-      fxId: 'glacier-prism',
-      fxName: { 'zh-TW': '水晶稜鏡晨光', 'zh-CN': '水晶棱镜晨光', en: 'Crystal Prism Daylight', ja: '水晶プリズムの朝光' },
-      fxDesc: { 'zh-TW': '斜向穿過畫面的青瓷光束折射＋如花瓣與冰晶般飄落的珠光微粒', 'zh-CN': '斜向穿过画面的青瓷光束折射＋如花瓣与冰晶般飘落的珠光微粒', en: 'Diagonal celadon prism sunbeams & pearlescent ice-petal motes', ja: '斜めに差し込む青磁の光束と花弁・氷晶のように舞う真珠光粒' },
+      fxId: 'sakura-morning',
+      fxName: { 'zh-TW': '初櫻晨光飄落', 'zh-CN': '初樱晨光飘落', en: 'Sakura Morning Drift', ja: '初桜の朝光' },
+      fxDesc: { 'zh-TW': '斜向柔和晨光光束＋淡櫻粉與珠光花瓣微粒緩緩斜飄落下', 'zh-CN': '斜向柔和晨光光束＋淡樱粉与珠光花瓣微粒缓缓斜飘落下', en: 'Soft diagonal morning sunbeams & blush sakura petals drifting gently', ja: '斜めに差し込む朝の光と淡桜色の花びら微粒の舞い落ち' },
       swatch: ['#ffffff', '#fff2fe', '#82b3ac'],
-      name: { 'zh-TW': '冰川白茶 (Glacier White Tea)', 'zh-CN': '冰川白茶 (Glacier White Tea)', en: 'Glacier White Tea', ja: '氷河白茶 (Glacier White Tea)' },
-      desc: { 'zh-TW': '晨間白毫銀針與清冽空氣，全站唯一的日照留白主題。', 'zh-CN': '晨间白毫银针与清冽空气，全站唯一的日照留白主题。', en: 'Morning silver-needle white tea and crisp air — the sole sunlit gallery theme.', ja: '朝の白毫銀針と清冽な空気、全サイト唯一の陽光ホワイトテーマ。' },
+      name: { 'zh-TW': '初櫻白茶 (Sakura White Tea)', 'zh-CN': '初樱白茶 (Sakura White Tea)', en: 'Sakura White Tea', ja: '初桜白茶 (Sakura White Tea)' },
+      desc: { 'zh-TW': '淡櫻粉卡片與清冷白底，晨間茶湯般的透光留白主題。', 'zh-CN': '淡樱粉卡片与清冷白底，晨间茶汤般的透光留白主题。', en: 'Soft blush-pink cards over crisp white — sunlit morning white tea minimalism.', ja: '淡い桜色のカードと清らかな白底、朝の白茶のように透き通るテーマ。' },
       vars: {
         '--bg': '#ffffff',
         '--surface': '#fff2fe',
@@ -328,14 +328,14 @@
     },
     {
       id: 'nocturne-rose',
-      tier: 'lite',
+      tier: 'free',
       mode: 'dark',
       fxId: 'nocturne-rose',
       fxName: { 'zh-TW': '天鵝絨玫瑰星雨', 'zh-CN': '天鹅绒玫瑰星雨', en: 'Velvet Rose Stardust', ja: 'ベルベット薔薇の星雨' },
-      fxDesc: { 'zh-TW': '酒紅暗夜中流動的深紫紅絲絨光暈＋金紅交織的華麗光塵飄落', 'zh-CN': '酒红暗夜中流动的深紫红丝绒光晕＋金红交织的华丽光尘飘落', en: 'Flowing crimson-velvet midnight aura & gilded rose stardust rain', ja: '深紅の暗夜に揺らぐ紫紅ベルベット光と金紅の星塵の雨' },
+      fxDesc: { 'zh-TW': '酒紅暗夜絲絨光暈＋深紅與暗金交織的玫瑰光塵飄落', 'zh-CN': '酒红暗夜丝绒光晕＋深红与暗金交织的玫瑰光尘飘落', en: 'Burgundy velvet midnight aura & crimson-gold rose dust falling', ja: '深紅の暗夜ベルベット光と深紅・暗金の薔薇光塵の雨' },
       swatch: ['#210000', '#421c2e', '#68755e'],
       name: { 'zh-TW': '暗夜薔薇 (Nocturne Rose)', 'zh-CN': '暗夜蔷薇 (Nocturne Rose)', en: 'Nocturne Rose', ja: '暗夜薔薇 (Nocturne Rose)' },
-      desc: { 'zh-TW': '酒紅絲絨、荊棘葉與午夜玫瑰，深邃華麗的暗房玫瑰莊園。', 'zh-CN': '酒红丝绒、荆棘叶与午夜玫瑰，深邃华丽的暗房玫瑰庄园。', en: 'Burgundy velvet, thorn-stem moss, and midnight rose in an opulent darkroom.', ja: 'ワインレッドのベルベットと荊の葉、深夜の薔薇が咲く濃密な暗室。' },
+      desc: { 'zh-TW': '酒紅絲絨、荊棘葉與午夜玫瑰，深邃克制的暗房玫瑰調。', 'zh-CN': '酒红丝绒、荆棘叶与午夜玫瑰，深邃克制的暗房玫瑰调。', en: 'Burgundy velvet, thorn-stem moss, and midnight rose in a poised darkroom.', ja: 'ワインレッドのベルベットと荊の葉、深夜の薔薇が咲く静かな暗室。' },
       vars: {
         '--bg': '#210000',
         '--surface': '#421c2e',
@@ -423,6 +423,47 @@
     }
   ];
 
+  /* --------------------------------------------------------------------------
+     Site Typography Presets (Default Free + 3 Pro Fonts)
+     -------------------------------------------------------------------------- */
+  const SITE_FONTS = [
+    {
+      id: 'sans-cool',
+      tier: 'free',
+      name: { 'zh-TW': '冷調黑體', 'zh-CN': '冷调黑体', en: 'Cool Sans', ja: 'クール・ゴシック' },
+      sample: { 'zh-TW': '清晰克制 · 預設閱讀字體', 'zh-CN': '清晰克制 · 默认阅读字体', en: 'Crisp & restrained · Default', ja: '端正で見やすい標準書体' },
+      family: "'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    {
+      id: 'ming-classic',
+      tier: 'pro',
+      name: { 'zh-TW': '古典明體／宋體', 'zh-CN': '古典明体／宋体', en: 'Classic Ming Serif', ja: '古典明朝体' },
+      sample: { 'zh-TW': '書卷溫潤 · 香譜誌刊感', 'zh-CN': '书卷温润 · 香谱志刊感', en: 'Refined editorial Ming serif', ja: '香譜のような静謐な明朝' },
+      family: "'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif"
+    },
+    {
+      id: 'editorial-serif',
+      tier: 'pro',
+      name: { 'zh-TW': '書卷襯線', 'zh-CN': '书卷衬线', en: 'Editorial Serif', ja: 'エディトリアル・セリフ' },
+      sample: { 'zh-TW': '歐陸沙龍 · 細緻英文襯線', 'zh-CN': '欧陆沙龙 · 细致英文衬线', en: 'European salon literary serif', ja: '欧州サロン風の繊細なセリフ' },
+      family: "'Cormorant Garamond', 'Noto Serif TC', Georgia, serif"
+    },
+    {
+      id: 'minimal-mono',
+      tier: 'pro',
+      name: { 'zh-TW': '極簡等寬', 'zh-CN': '极简等宽', en: 'Minimal Mono', ja: 'ミニマル等幅' },
+      sample: { 'zh-TW': '實驗室配方箋 · 冷靜俐落', 'zh-CN': '实验室配方笺 · 冷静利落', en: 'Apothecary formula monospace', ja: '調香処方箋のような等幅' },
+      family: "'JetBrains Mono', 'Noto Sans TC', ui-monospace, SFMono-Regular, monospace"
+    }
+  ];
+
+  /* 3-Mode Universal Texture Options for Every Pro Post Visual Effect */
+  const POST_FX_TEXTURES = [
+    { id: '0', name: { 'zh-TW': '0 紋理（無紋理）', 'zh-CN': '0 纹理（无纹理）', en: '0 Texture (Clean)', ja: '0 質感（なし）' } },
+    { id: '1', name: { 'zh-TW': '紋理 1（細紙紋）', 'zh-CN': '纹理 1（细纸纹）', en: 'Texture 1 (Fine Paper)', ja: '質感 1（細和紙）' } },
+    { id: '2', name: { 'zh-TW': '紋理 2（絲絨織紋）', 'zh-CN': '纹理 2（丝绒织纹）', en: 'Texture 2 (Silk Weave)', ja: '質感 2（絹織紋）' } }
+  ];
+
   const LUXURY_TEXTURES = [
     { id: 'damask', name: { 'zh-TW': '大馬士革暗紋', 'zh-CN': '大马士革暗纹', en: 'Damask Relief', ja: 'ダマスク暗紋' } },
     { id: 'marble', name: { 'zh-TW': '黑曜石大理石金脈', 'zh-CN': '黑曜石大理石金脉', en: 'Obsidian Marble Veins', ja: '黒曜大理石・金脈' } },
@@ -437,11 +478,11 @@
     { hex: '#BBAEE0', label: { 'zh-TW': '暮紫', 'zh-CN': '暮紫', en: 'Iris Violet', ja: '鳶尾紫' } }
   ];
 
-  /* Popular Country / City Quick Shortcuts for Region Filter */
+  /* Popular Country Quick Shortcuts (Country-Only Filter) */
   const POPULAR_REGION_SHORTCUTS = [
-    { id: 'all', mode: 'all', codes: [], label: { 'zh-TW': '🌐 全部 52 國', 'zh-CN': '🌐 全部 52 国', en: '🌐 All 52 Regions', ja: '🌐 全52地域' } },
-    { id: 'tw', mode: 'custom', codes: ['TW'], label: { 'zh-TW': '🇹🇼 台灣（台北／新北／台中／高雄）', 'zh-CN': '🇹🇼 台湾（台北／新北／台中／高雄）', en: '🇹🇼 Taiwan (Taipei / New Taipei / Taichung / Kaohsiung)', ja: '🇹🇼 台湾（台北・新北・台中・高雄）' } },
-    { id: 'jp', mode: 'custom', codes: ['JP'], label: { 'zh-TW': '🇯🇵 日本（東京／京都／大阪）', 'zh-CN': '🇯🇵 日本（东京／京都／大阪）', en: '🇯🇵 Japan (Tokyo / Kyoto / Osaka)', ja: '🇯🇵 日本（東京・京都・大阪）' } },
+    { id: 'all', mode: 'all', codes: [], label: { 'zh-TW': '🌐 全部 52 國', 'zh-CN': '🌐 全部 52 国', en: '🌐 All 52 Countries', ja: '🌐 全52カ国' } },
+    { id: 'tw', mode: 'custom', codes: ['TW'], label: { 'zh-TW': '🇹🇼 台灣', 'zh-CN': '🇹🇼 台湾', en: '🇹🇼 Taiwan', ja: '🇹🇼 台湾' } },
+    { id: 'jp', mode: 'custom', codes: ['JP'], label: { 'zh-TW': '🇯🇵 日本', 'zh-CN': '🇯🇵 日本', en: '🇯🇵 Japan', ja: '🇯🇵 日本' } },
     { id: 'hk', mode: 'custom', codes: ['HK'], label: { 'zh-TW': '🇭🇰 香港', 'zh-CN': '🇭🇰 香港', en: '🇭🇰 Hong Kong', ja: '🇭🇰 香港' } },
     { id: 'sg', mode: 'custom', codes: ['SG'], label: { 'zh-TW': '🇸🇬 新加坡', 'zh-CN': '🇸🇬 新加坡', en: '🇸🇬 Singapore', ja: '🇸🇬 シンガポール' } },
     { id: 'us', mode: 'custom', codes: ['US'], label: { 'zh-TW': '🇺🇸 美國', 'zh-CN': '🇺🇸 美国', en: '🇺🇸 United States', ja: '🇺🇸 アメリカ' } },
@@ -618,6 +659,200 @@
     };
   }
 
+  /* --------------------------------------------------------------------------
+     Place Name Sanitizer (Traditional Chinese Normalization & Sensitive Term Strip)
+     -------------------------------------------------------------------------- */
+  const PLACE_SIMPLIFIED_MAP = [
+    [/中国台湾省|中國台灣省|中國臺灣省/g, '台灣'],
+    [/中国台湾|中國台灣|中國臺灣|中国臺灣/g, '台灣'],
+    [/中国台北|中國台北|中國臺北|中华台北|中華台北|中華臺北/g, '台北'],
+    [/台湾省|台灣省|臺灣省/g, '台灣'],
+    [/Taiwan,\s*Province of China/gi, 'Taiwan'],
+    [/Chinese Taipei/gi, 'Taipei'],
+    [/台湾|臺灣/g, '台灣'],
+    [/台北|臺北/g, '台北'],
+    [/台中|臺中/g, '台中'],
+    [/台南|臺南/g, '台南'],
+    [/台东|臺東/g, '台東'],
+    [/桃园/g, '桃園'],
+    [/云林/g, '雲林'],
+    [/嘉义/g, '嘉義'],
+    [/屏东/g, '屏東'],
+    [/花莲/g, '花蓮'],
+    [/连江/g, '連江'],
+    [/马祖/g, '馬祖'],
+    [/万华/g, '萬華'],
+    [/内湖/g, '內湖'],
+    [/信义/g, '信義'],
+    [/南港/g, '南港'],
+    [/文山/g, '文山'],
+    [/板桥/g, '板橋'],
+    [/新庄/g, '新莊'],
+    [/芦洲/g, '蘆洲'],
+    [/树林/g, '樹林'],
+    [/莺歌/g, '鶯歌'],
+    [/三峡/g, '三峽'],
+    [/万里/g, '萬里'],
+    [/乌来/g, '烏來'],
+    [/中坜/g, '中壢'],
+    [/平镇/g, '平鎮'],
+    [/龟山/g, '龜山'],
+    [/芦竹/g, '蘆竹'],
+    [/大园/g, '大園'],
+    [/丰原/g, '豐原'],
+    [/雾峰/g, '霧峰'],
+    [/乌日/g, '烏日'],
+    [/员林/g, '員林'],
+    [/新营/g, '新營'],
+    [/凤山/g, '鳳山'],
+    [/左营/g, '左營'],
+    [/前镇/g, '前鎮'],
+    [/冈山/g, '岡山'],
+    [/恒春/g, '恆春'],
+    [/罗东/g, '羅東'],
+    [/头城/g, '頭城'],
+    [/苏澳/g, '蘇澳'],
+    [/关山/g, '關山'],
+    [/澳门/g, '澳門'],
+    [/东京/g, '東京'],
+    [/福冈/g, '福岡'],
+    [/冲绳/g, '沖繩'],
+    [/首尔/g, '首爾'],
+    [/伦敦/g, '倫敦'],
+    [/纽约/g, '紐約'],
+    [/旧金山/g, '舊金山'],
+    [/洛杉矶/g, '洛杉磯'],
+    [/多伦多/g, '多倫多'],
+    [/温哥华/g, '溫哥華'],
+    [/马来西亚/g, '馬來西亞'],
+    [/悉尼/g, '雪梨'],
+    [/墨尔本/g, '墨爾本'],
+    [/米兰/g, '米蘭'],
+    [/罗马/g, '羅馬'],
+    [/苏黎世/g, '蘇黎世'],
+    [/维也纳/g, '維也納'],
+    [/马德里/g, '馬德里'],
+    [/巴塞罗那/g, '巴塞隆納'],
+    [/广州/g, '廣州'],
+    [/厦门/g, '廈門'],
+    [/重庆/g, '重慶'],
+    [/苏州/g, '蘇州'],
+    [/武汉/g, '武漢'],
+    [/区/g, '區'],
+    [/县/g, '縣'],
+    [/镇/g, '鎮'],
+    [/乡/g, '鄉'],
+    [/东/g, '東'],
+    [/国/g, '國'],
+    [/韩/g, '韓'],
+    [/门/g, '門']
+  ];
+
+  function sanitizePlaceName(raw) {
+    if (!raw) return '';
+    let out = String(raw).trim();
+    PLACE_SIMPLIFIED_MAP.forEach(([re, rep]) => {
+      out = out.replace(re, rep);
+    });
+    // Remove duplicate adjacent segments separated by '·'
+    const segs = out.split(/\s*·\s*/).map((s) => s.trim()).filter(Boolean);
+    const dedup = [];
+    segs.forEach((seg) => {
+      if (!dedup.length || dedup[dedup.length - 1] !== seg) {
+        dedup.push(seg);
+      }
+    });
+    return dedup.join(' · ');
+  }
+
+  /* Comprehensive Taiwan Counties, Cities, Districts, Aliases & Postal Codes */
+  const TW_LOCATIONS_INDEX = [
+    // 台北市 (100-116)
+    { name: '台灣 · 台北市 · 中正區', nameEn: 'Zhongzheng, Taipei, Taiwan', country: 'TW', lat: 25.0324, lon: 121.5180, timezone: 'Asia/Taipei', aliases: ['100', '台北', '台灣', 'taiwan', 'taipei', '北車', '台北車站', '中正'] },
+    { name: '台灣 · 台北市 · 大安區', nameEn: 'Da’an, Taipei, Taiwan', country: 'TW', lat: 25.0267, lon: 121.5435, timezone: 'Asia/Taipei', aliases: ['106', '台北', '台灣', 'taiwan', 'taipei', '東區', '永康街', '大安'] },
+    { name: '台灣 · 台北市 · 信義區', nameEn: 'Xinyi, Taipei, Taiwan', country: 'TW', lat: 25.0306, lon: 121.5701, timezone: 'Asia/Taipei', aliases: ['110', '台北', '台灣', 'taiwan', 'taipei', '101', '信義'] },
+    { name: '台灣 · 台北市 · 中山區', nameEn: 'Zhongshan, Taipei, Taiwan', country: 'TW', lat: 25.0644, lon: 121.5335, timezone: 'Asia/Taipei', aliases: ['104', '台北', '台灣', 'taiwan', 'taipei', '赤峰街', '大直', '中山'] },
+    { name: '台灣 · 台北市 · 松山區', nameEn: 'Songshan, Taipei, Taiwan', country: 'TW', lat: 25.0500, lon: 121.5576, timezone: 'Asia/Taipei', aliases: ['105', '台北', '台灣', 'taiwan', 'taipei', '民生社區', '松山'] },
+    { name: '台灣 · 台北市 · 大同區', nameEn: 'Datong, Taipei, Taiwan', country: 'TW', lat: 25.0635, lon: 121.5130, timezone: 'Asia/Taipei', aliases: ['103', '台北', '台灣', '大稻埕', '迪化街', '大同'] },
+    { name: '台灣 · 台北市 · 萬華區', nameEn: 'Wanhua, Taipei, Taiwan', country: 'TW', lat: 25.0319, lon: 121.4993, timezone: 'Asia/Taipei', aliases: ['108', '台北', '台灣', '西門町', '萬華', '万华'] },
+    { name: '台灣 · 台北市 · 士林區', nameEn: 'Shilin, Taipei, Taiwan', country: 'TW', lat: 25.0928, lon: 121.5246, timezone: 'Asia/Taipei', aliases: ['111', '台北', '台灣', '天母', '士林'] },
+    { name: '台灣 · 台北市 · 北投區', nameEn: 'Beitou, Taipei, Taiwan', country: 'TW', lat: 25.1320, lon: 121.5030, timezone: 'Asia/Taipei', aliases: ['112', '台北', '台灣', '北投'] },
+    { name: '台灣 · 台北市 · 內湖區', nameEn: 'Neihu, Taipei, Taiwan', country: 'TW', lat: 25.0697, lon: 121.5889, timezone: 'Asia/Taipei', aliases: ['114', '台北', '台灣', '內湖', '内湖'] },
+    { name: '台灣 · 台北市 · 南港區', nameEn: 'Nangang, Taipei, Taiwan', country: 'TW', lat: 25.0547, lon: 121.6069, timezone: 'Asia/Taipei', aliases: ['115', '台北', '台灣', '南港'] },
+    { name: '台灣 · 台北市 · 文山區', nameEn: 'Wenshan, Taipei, Taiwan', country: 'TW', lat: 24.9896, lon: 121.5704, timezone: 'Asia/Taipei', aliases: ['116', '台北', '台灣', '木柵', '景美', '文山'] },
+    // 新北市 (207-253)
+    { name: '台灣 · 新北市 · 中和區', nameEn: 'Zhonghe, New Taipei, Taiwan', country: 'TW', lat: 24.9994, lon: 121.4988, timezone: 'Asia/Taipei', aliases: ['235', '新北', '雙北', '台灣', 'taiwan', '中和'] },
+    { name: '台灣 · 新北市 · 永和區', nameEn: 'Yonghe, New Taipei, Taiwan', country: 'TW', lat: 25.0079, lon: 121.5159, timezone: 'Asia/Taipei', aliases: ['234', '新北', '雙北', '台灣', '永和'] },
+    { name: '台灣 · 新北市 · 板橋區', nameEn: 'Banqiao, New Taipei, Taiwan', country: 'TW', lat: 25.0114, lon: 121.4590, timezone: 'Asia/Taipei', aliases: ['220', '新北', '雙北', '台灣', '板橋', '板桥'] },
+    { name: '台灣 · 新北市 · 新莊區', nameEn: 'Xinzhuang, New Taipei, Taiwan', country: 'TW', lat: 25.0359, lon: 121.4326, timezone: 'Asia/Taipei', aliases: ['242', '新北', '台灣', '新莊', '新庄'] },
+    { name: '台灣 · 新北市 · 三重區', nameEn: 'Sanchong, New Taipei, Taiwan', country: 'TW', lat: 25.0615, lon: 121.4867, timezone: 'Asia/Taipei', aliases: ['241', '新北', '台灣', '三重'] },
+    { name: '台灣 · 新北市 · 新店區', nameEn: 'Xindian, New Taipei, Taiwan', country: 'TW', lat: 24.9675, lon: 121.5417, timezone: 'Asia/Taipei', aliases: ['231', '新北', '台灣', '新店'] },
+    { name: '台灣 · 新北市 · 土城區', nameEn: 'Tucheng, New Taipei, Taiwan', country: 'TW', lat: 24.9722, lon: 121.4434, timezone: 'Asia/Taipei', aliases: ['236', '新北', '台灣', '土城'] },
+    { name: '台灣 · 新北市 · 蘆洲區', nameEn: 'Luzhou, New Taipei, Taiwan', country: 'TW', lat: 25.0849, lon: 121.4737, timezone: 'Asia/Taipei', aliases: ['247', '新北', '台灣', '蘆洲', '芦洲'] },
+    { name: '台灣 · 新北市 · 汐止區', nameEn: 'Xizhi, New Taipei, Taiwan', country: 'TW', lat: 25.0630, lon: 121.6620, timezone: 'Asia/Taipei', aliases: ['221', '新北', '台灣', '汐止'] },
+    { name: '台灣 · 新北市 · 樹林區', nameEn: 'Shulin, New Taipei, Taiwan', country: 'TW', lat: 24.9907, lon: 121.4205, timezone: 'Asia/Taipei', aliases: ['238', '新北', '台灣', '樹林', '树林'] },
+    { name: '台灣 · 新北市 · 淡水區', nameEn: 'Tamsui, New Taipei, Taiwan', country: 'TW', lat: 25.1719, lon: 121.4433, timezone: 'Asia/Taipei', aliases: ['251', '新北', '台灣', '淡水'] },
+    { name: '台灣 · 新北市 · 林口區', nameEn: 'Linkou, New Taipei, Taiwan', country: 'TW', lat: 25.0775, lon: 121.3916, timezone: 'Asia/Taipei', aliases: ['244', '新北', '台灣', '林口'] },
+    { name: '台灣 · 新北市 · 三峽區', nameEn: 'Sanxia, New Taipei, Taiwan', country: 'TW', lat: 24.9344, lon: 121.3689, timezone: 'Asia/Taipei', aliases: ['237', '新北', '台灣', '三峽', '三峡'] },
+    { name: '台灣 · 新北市 · 鶯歌區', nameEn: 'Yingge, New Taipei, Taiwan', country: 'TW', lat: 24.9554, lon: 121.3545, timezone: 'Asia/Taipei', aliases: ['239', '新北', '台灣', '鶯歌', '莺歌'] },
+    { name: '台灣 · 新北市 · 五股區', nameEn: 'Wugu, New Taipei, Taiwan', country: 'TW', lat: 25.0828, lon: 121.4381, timezone: 'Asia/Taipei', aliases: ['248', '新北', '台灣', '五股'] },
+    { name: '台灣 · 新北市 · 泰山區', nameEn: 'Taishan, New Taipei, Taiwan', country: 'TW', lat: 25.0588, lon: 121.4308, timezone: 'Asia/Taipei', aliases: ['243', '新北', '台灣', '泰山'] },
+    { name: '台灣 · 新北市 · 瑞芳區', nameEn: 'Ruifang, New Taipei, Taiwan', country: 'TW', lat: 25.1091, lon: 121.8058, timezone: 'Asia/Taipei', aliases: ['224', '新北', '台灣', '九份', '瑞芳'] },
+    { name: '台灣 · 新北市 · 三芝區', nameEn: 'Sanzhi, New Taipei, Taiwan', country: 'TW', lat: 25.2581, lon: 121.5008, timezone: 'Asia/Taipei', aliases: ['252', '新北', '台灣', '三芝'] },
+    // 基隆市
+    { name: '台灣 · 基隆市 · 仁愛區', nameEn: 'Keelung, Taiwan', country: 'TW', lat: 25.1283, lon: 121.7419, timezone: 'Asia/Taipei', aliases: ['200', '201', '202', '203', '204', '205', '206', '基隆', '台灣'] },
+    // 桃園市
+    { name: '台灣 · 桃園市 · 桃園區', nameEn: 'Taoyuan Dist., Taoyuan, Taiwan', country: 'TW', lat: 24.9937, lon: 121.3010, timezone: 'Asia/Taipei', aliases: ['330', '桃園', '桃园', '台灣', 'taiwan', 'taoyuan'] },
+    { name: '台灣 · 桃園市 · 中壢區', nameEn: 'Zhongli, Taoyuan, Taiwan', country: 'TW', lat: 24.9537, lon: 121.2258, timezone: 'Asia/Taipei', aliases: ['320', '桃園', '中壢', '中坜', '青埔', '台灣'] },
+    { name: '台灣 · 桃園市 · 平鎮區', nameEn: 'Pingzhen, Taoyuan, Taiwan', country: 'TW', lat: 24.9457, lon: 121.2183, timezone: 'Asia/Taipei', aliases: ['324', '桃園', '平鎮', '平镇', '台灣'] },
+    { name: '台灣 · 桃園市 · 龜山區', nameEn: 'Guishan, Taoyuan, Taiwan', country: 'TW', lat: 24.9927, lon: 121.3380, timezone: 'Asia/Taipei', aliases: ['333', '桃園', '龜山', '龟山', '台灣'] },
+    { name: '台灣 · 桃園市 · 八德區', nameEn: 'Bade, Taoyuan, Taiwan', country: 'TW', lat: 24.9285, lon: 121.2847, timezone: 'Asia/Taipei', aliases: ['334', '桃園', '八德', '台灣'] },
+    { name: '台灣 · 桃園市 · 蘆竹區', nameEn: 'Luzhu, Taoyuan, Taiwan', country: 'TW', lat: 25.0454, lon: 121.2929, timezone: 'Asia/Taipei', aliases: ['338', '桃園', '南崁', '蘆竹', '芦竹', '台灣'] },
+    { name: '台灣 · 桃園市 · 大溪區', nameEn: 'Daxi, Taoyuan, Taiwan', country: 'TW', lat: 24.8807, lon: 121.2869, timezone: 'Asia/Taipei', aliases: ['335', '桃園', '大溪', '台灣'] },
+    // 新竹市 / 新竹縣 / 苗栗縣
+    { name: '台灣 · 新竹市 · 東區', nameEn: 'Hsinchu City, Taiwan', country: 'TW', lat: 24.8039, lon: 120.9647, timezone: 'Asia/Taipei', aliases: ['300', '新竹', '新竹市', '台灣', 'hsinchu'] },
+    { name: '台灣 · 新竹縣 · 竹北市', nameEn: 'Zhubei, Hsinchu, Taiwan', country: 'TW', lat: 24.8387, lon: 121.0177, timezone: 'Asia/Taipei', aliases: ['302', '新竹', '竹北', '台灣'] },
+    { name: '台灣 · 苗栗縣 · 苗栗市', nameEn: 'Miaoli, Taiwan', country: 'TW', lat: 24.5602, lon: 120.8214, timezone: 'Asia/Taipei', aliases: ['360', '350', '351', '苗栗', '頭份', '竹南', '台灣'] },
+    // 台中市
+    { name: '台灣 · 台中市 · 西區', nameEn: 'West Dist., Taichung, Taiwan', country: 'TW', lat: 24.1422, lon: 120.6635, timezone: 'Asia/Taipei', aliases: ['403', '400', '台中', '臺中', '勤美', '草悟道', '台灣', 'taichung'] },
+    { name: '台灣 · 台中市 · 西屯區', nameEn: 'Xitun, Taichung, Taiwan', country: 'TW', lat: 24.1631, lon: 120.6406, timezone: 'Asia/Taipei', aliases: ['407', '台中', '逢甲', '七期', '西屯', '台灣'] },
+    { name: '台灣 · 台中市 · 北屯區', nameEn: 'Beitun, Taichung, Taiwan', country: 'TW', lat: 24.1823, lon: 120.6860, timezone: 'Asia/Taipei', aliases: ['406', '台中', '北屯', '台灣'] },
+    { name: '台灣 · 台中市 · 南屯區', nameEn: 'Nantun, Taichung, Taiwan', country: 'TW', lat: 24.1380, lon: 120.6401, timezone: 'Asia/Taipei', aliases: ['408', '台中', '南屯', '台灣'] },
+    { name: '台灣 · 台中市 · 北區', nameEn: 'North Dist., Taichung, Taiwan', country: 'TW', lat: 24.1578, lon: 120.6818, timezone: 'Asia/Taipei', aliases: ['404', '台中', '一中街', '台灣'] },
+    { name: '台灣 · 台中市 · 大里區', nameEn: 'Dali, Taichung, Taiwan', country: 'TW', lat: 24.0992, lon: 120.6775, timezone: 'Asia/Taipei', aliases: ['412', '台中', '大里', '台灣'] },
+    { name: '台灣 · 台中市 · 太平區', nameEn: 'Taiping, Taichung, Taiwan', country: 'TW', lat: 24.1264, lon: 120.7185, timezone: 'Asia/Taipei', aliases: ['411', '台中', '太平', '台灣'] },
+    { name: '台灣 · 台中市 · 豐原區', nameEn: 'Fengyuan, Taichung, Taiwan', country: 'TW', lat: 24.2521, lon: 120.7222, timezone: 'Asia/Taipei', aliases: ['420', '台中', '豐原', '丰原', '台灣'] },
+    { name: '台灣 · 台中市 · 沙鹿區', nameEn: 'Shalu, Taichung, Taiwan', country: 'TW', lat: 24.2332, lon: 120.5656, timezone: 'Asia/Taipei', aliases: ['433', '台中', '沙鹿', '台灣'] },
+    // 彰化 / 南投 / 雲林 / 嘉義
+    { name: '台灣 · 彰化縣 · 彰化市', nameEn: 'Changhua, Taiwan', country: 'TW', lat: 24.0815, lon: 120.5387, timezone: 'Asia/Taipei', aliases: ['500', '510', '彰化', '員林', '员林', '台灣'] },
+    { name: '台灣 · 彰化縣 · 鹿港鎮', nameEn: 'Lukang, Changhua, Taiwan', country: 'TW', lat: 24.0566, lon: 120.4354, timezone: 'Asia/Taipei', aliases: ['505', '彰化', '鹿港', '台灣'] },
+    { name: '台灣 · 南投縣 · 南投市', nameEn: 'Nantou, Taiwan', country: 'TW', lat: 23.9157, lon: 120.6869, timezone: 'Asia/Taipei', aliases: ['540', '542', '545', '南投', '草屯', '埔里', '日月潭', '台灣'] },
+    { name: '台灣 · 雲林縣 · 斗六市', nameEn: 'Douliu, Yunlin, Taiwan', country: 'TW', lat: 23.7094, lon: 120.5432, timezone: 'Asia/Taipei', aliases: ['640', '632', '雲林', '云林', '斗六', '虎尾', '台灣'] },
+    { name: '台灣 · 嘉義市 · 東區', nameEn: 'Chiayi City, Taiwan', country: 'TW', lat: 23.4801, lon: 120.4491, timezone: 'Asia/Taipei', aliases: ['600', '嘉義', '嘉义', '台灣'] },
+    // 台南市
+    { name: '台灣 · 台南市 · 中西區', nameEn: 'West Central, Tainan, Taiwan', country: 'TW', lat: 22.9917, lon: 120.1973, timezone: 'Asia/Taipei', aliases: ['700', '台南', '臺南', '中西區', '台灣', 'tainan'] },
+    { name: '台灣 · 台南市 · 東區', nameEn: 'East Dist., Tainan, Taiwan', country: 'TW', lat: 22.9803, lon: 120.2255, timezone: 'Asia/Taipei', aliases: ['701', '台南', '臺南', '台灣'] },
+    { name: '台灣 · 台南市 · 安平區', nameEn: 'Anping, Tainan, Taiwan', country: 'TW', lat: 22.9990, lon: 120.1647, timezone: 'Asia/Taipei', aliases: ['708', '台南', '安平', '台灣'] },
+    { name: '台灣 · 台南市 · 永康區', nameEn: 'Yongkang, Tainan, Taiwan', country: 'TW', lat: 23.0260, lon: 120.2571, timezone: 'Asia/Taipei', aliases: ['710', '台南', '永康', '台灣'] },
+    { name: '台灣 · 台南市 · 安南區', nameEn: 'Annan, Tainan, Taiwan', country: 'TW', lat: 23.0472, lon: 120.1846, timezone: 'Asia/Taipei', aliases: ['709', '台南', '安南', '台灣'] },
+    // 高雄市
+    { name: '台灣 · 高雄市 · 鼓山區', nameEn: 'Gushan, Kaohsiung, Taiwan', country: 'TW', lat: 22.6566, lon: 120.2816, timezone: 'Asia/Taipei', aliases: ['804', '高雄', '美術館', '鼓山', '台灣', 'kaohsiung'] },
+    { name: '台灣 · 高雄市 · 左營區', nameEn: 'Zuoying, Kaohsiung, Taiwan', country: 'TW', lat: 22.6889, lon: 120.2949, timezone: 'Asia/Taipei', aliases: ['813', '高雄', '巨蛋', '左營', '左营', '台灣'] },
+    { name: '台灣 · 高雄市 · 三民區', nameEn: 'Sanmin, Kaohsiung, Taiwan', country: 'TW', lat: 22.6462, lon: 120.3121, timezone: 'Asia/Taipei', aliases: ['807', '高雄', '三民', '台灣'] },
+    { name: '台灣 · 高雄市 · 苓雅區', nameEn: 'Lingya, Kaohsiung, Taiwan', country: 'TW', lat: 22.6219, lon: 120.3126, timezone: 'Asia/Taipei', aliases: ['802', '高雄', '苓雅', '台灣'] },
+    { name: '台灣 · 高雄市 · 鳳山區', nameEn: 'Fengshan, Kaohsiung, Taiwan', country: 'TW', lat: 22.6272, lon: 120.3574, timezone: 'Asia/Taipei', aliases: ['830', '高雄', '鳳山', '凤山', '台灣'] },
+    { name: '台灣 · 高雄市 · 前鎮區', nameEn: 'Qianzhen, Kaohsiung, Taiwan', country: 'TW', lat: 22.5880, lon: 120.3155, timezone: 'Asia/Taipei', aliases: ['806', '高雄', '前鎮', '前镇', '台灣'] },
+    { name: '台灣 · 高雄市 · 新興區', nameEn: 'Xinxing, Kaohsiung, Taiwan', country: 'TW', lat: 22.6285, lon: 120.3065, timezone: 'Asia/Taipei', aliases: ['800', '801', '803', '高雄', '新興', '鹽埕', '駁二', '台灣'] },
+    // 屏東 / 宜蘭 / 花蓮 / 台東 / 離島
+    { name: '台灣 · 屏東縣 · 屏東市', nameEn: 'Pingtung, Taiwan', country: 'TW', lat: 22.6761, lon: 120.4941, timezone: 'Asia/Taipei', aliases: ['900', '946', '屏東', '屏东', '恆春', '墾丁', '台灣'] },
+    { name: '台灣 · 宜蘭縣 · 宜蘭市', nameEn: 'Yilan, Taiwan', country: 'TW', lat: 24.7570, lon: 121.7530, timezone: 'Asia/Taipei', aliases: ['260', '262', '265', '宜蘭', '羅東', '礁溪', '台灣'] },
+    { name: '台灣 · 花蓮縣 · 花蓮市', nameEn: 'Hualien, Taiwan', country: 'TW', lat: 23.9872, lon: 121.6016, timezone: 'Asia/Taipei', aliases: ['970', '花蓮', '花莲', '台灣'] },
+    { name: '台灣 · 台東縣 · 台東市', nameEn: 'Taitung, Taiwan', country: 'TW', lat: 22.7583, lon: 121.1444, timezone: 'Asia/Taipei', aliases: ['950', '台東', '臺東', '台东', '池上', '台灣'] },
+    { name: '台灣 · 澎湖縣 · 馬公市', nameEn: 'Magong, Penghu, Taiwan', country: 'TW', lat: 23.5696, lon: 119.5794, timezone: 'Asia/Taipei', aliases: ['880', '澎湖', '馬公', '台灣'] },
+    { name: '台灣 · 金門縣 · 金城鎮', nameEn: 'Jincheng, Kinmen, Taiwan', country: 'TW', lat: 24.4321, lon: 118.3171, timezone: 'Asia/Taipei', aliases: ['893', '890', '金門', '金门', '台灣'] },
+    { name: '台灣 · 連江縣 · 南竿鄉', nameEn: 'Matsu, Lienchiang, Taiwan', country: 'TW', lat: 26.1561, lon: 119.9367, timezone: 'Asia/Taipei', aliases: ['209', '馬祖', '马祖', '連江', '连江', '台灣'] }
+  ];
+
   function formatCleanPlaceLabel(r, lang) {
     const parts = [];
     const countryName = r.country || r.country_code || '';
@@ -625,14 +860,15 @@
     if (r.admin1 && r.admin1 !== r.name) parts.push(r.admin1);
     if (r.admin2 && r.admin2 !== r.admin1 && r.admin2 !== r.name) parts.push(r.admin2);
     if (r.name) parts.push(r.name);
-    return parts.filter(Boolean).join(' · ') || r.name || '';
+    const joined = parts.filter(Boolean).join(' · ') || r.name || '';
+    return sanitizePlaceName(joined);
   }
 
   async function searchWeatherCities(query, lang) {
     const q = (query || '').trim();
     if (!q) {
       return QUICK_CITIES.slice(0, 8).map((c) => ({
-        name: c.name,
+        name: sanitizePlaceName(c.name),
         nameEn: c.nameEn,
         country: c.country,
         lat: c.lat,
@@ -641,12 +877,50 @@
       }));
     }
 
+    const qSanitized = sanitizePlaceName(q);
     const qLower = q.toLowerCase();
-    const localHits = QUICK_CITIES.filter(
+    const qSanLower = qSanitized.toLowerCase();
+
+    const twHits = TW_LOCATIONS_INDEX.filter((c) => {
+      if (c.name.toLowerCase().includes(qLower) || c.name.toLowerCase().includes(qSanLower)) return true;
+      if (c.nameEn.toLowerCase().includes(qLower)) return true;
+      return (c.aliases || []).some((a) => {
+        const al = a.toLowerCase();
+        return al.includes(qLower) || qLower.includes(al) || al.includes(qSanLower);
+      });
+    }).map((c) => ({
+      name: sanitizePlaceName(c.name),
+      nameEn: c.nameEn,
+      country: c.country,
+      lat: c.lat,
+      lon: c.lon,
+      timezone: c.timezone
+    }));
+
+    const quickHits = QUICK_CITIES.filter(
       (c) =>
         c.name.toLowerCase().includes(qLower) ||
+        c.name.toLowerCase().includes(qSanLower) ||
         c.nameEn.toLowerCase().includes(qLower)
-    );
+    ).map((c) => ({
+      name: sanitizePlaceName(c.name),
+      nameEn: c.nameEn,
+      country: c.country,
+      lat: c.lat,
+      lon: c.lon,
+      timezone: c.timezone || 'auto'
+    }));
+
+    const localHits = [...twHits];
+    quickHits.forEach((qh) => {
+      const dup = localHits.some((lh) => Math.abs(lh.lat - qh.lat) < 0.03 && Math.abs(lh.lon - qh.lon) < 0.03);
+      if (!dup) localHits.push(qh);
+    });
+
+    // If query is strictly a Taiwan postal code or pure "台灣"/"臺灣", return localHits immediately without confusing remote geocoder
+    if (/^(台灣|臺灣|taiwan|tw|\d{3,5})$/i.test(q) && localHits.length) {
+      return localHits.slice(0, 12);
+    }
 
     try {
       const apiLang = lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'zh';
@@ -664,36 +938,41 @@
         return {
           name: cleanLabel,
           nameEn: cleanLabel,
-          shortName: r.name || cleanLabel,
+          shortName: sanitizePlaceName(r.name || cleanLabel),
           country: r.country_code || '',
-          countryName: r.country || '',
-          admin1: r.admin1 || '',
+          countryName: sanitizePlaceName(r.country || ''),
+          admin1: sanitizePlaceName(r.admin1 || ''),
           lat: r.latitude,
           lon: r.longitude,
           timezone: r.timezone || 'auto'
         };
       });
-      const merged = [...remoteHits];
-      localHits.forEach((lh) => {
+      // Prioritize exact/local Taiwan hits first, then deduplicated remote results
+      const merged = [...localHits.slice(0, 6)];
+      remoteHits.forEach((rh) => {
         const dup = merged.some(
-          (m) => Math.abs(m.lat - lh.lat) < 0.04 && Math.abs(m.lon - lh.lon) < 0.04
+          (m) => Math.abs(m.lat - rh.lat) < 0.04 && Math.abs(m.lon - rh.lon) < 0.04
         );
-        if (!dup) merged.push(lh);
+        if (!dup) merged.push(rh);
       });
-      return merged.slice(0, 10);
+      return merged.slice(0, 12);
     } catch (_err) {
-      return localHits;
+      return localHits.slice(0, 12);
     }
   }
 
   global.KODO_CONFIG = KODO_CONFIG;
   global.THEMES = THEMES;
+  global.SITE_FONTS = SITE_FONTS;
   global.POST_VISUAL_EFFECTS = POST_VISUAL_EFFECTS;
+  global.POST_FX_TEXTURES = POST_FX_TEXTURES;
   global.LUXURY_TEXTURES = LUXURY_TEXTURES;
   global.LUXURY_COLORS = LUXURY_COLORS;
   global.POPULAR_REGION_SHORTCUTS = POPULAR_REGION_SHORTCUTS;
   global.COUNTRIES_52 = COUNTRIES_52;
   global.QUICK_CITIES = QUICK_CITIES;
+  global.TW_LOCATIONS_INDEX = TW_LOCATIONS_INDEX;
+  global.sanitizePlaceName = sanitizePlaceName;
   global.mapWmoWeather = mapWmoWeather;
   global.getScentWeatherTip = getScentWeatherTip;
   global.fetchWeeklyWeather = fetchWeeklyWeather;

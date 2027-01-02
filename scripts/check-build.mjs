@@ -113,13 +113,14 @@ try {
     ['smoked-iris', '#0e0c12', '#1c1826', '#cac2e0', 'iris-nebula'],
     ['sandalwood-amber', '#210000', '#3b2727', '#507558', 'amber-embers'],
     ['sea-mist-celadon', '#102329', '#324b63', '#58a6b8', 'celadon-aurora'],
-    ['glacier-white-tea', '#ffffff', '#fff2fe', '#82b3ac', 'glacier-prism'],
+    ['sakura-white-tea', '#ffffff', '#fff2fe', '#82b3ac', 'sakura-morning'],
     ['nocturne-rose', '#210000', '#421c2e', '#68755e', 'nocturne-rose']
   ];
   const themesOk = expectedThemes.every(([id, bg, surf, acc, fxId]) => {
     const th = (w.THEMES || []).find((x) => x.id === id);
     return (
       th &&
+      th.tier === 'free' &&
       th.fxId === fxId &&
       th.vars['--bg'].toLowerCase() === bg &&
       th.vars['--surface'].toLowerCase() === surf &&
@@ -128,31 +129,77 @@ try {
     );
   });
   check(
-    '6 套最新定案主題色票、Canvas 動態粒子特效與 10 秒一鍵預覽完整',
+    '6 套主題含初櫻白茶 (Sakura White Tea)、無煙燻鳶尾閃白層、15 秒統一預覽與 Pro 上鎖完整',
     themesOk &&
+      !indexHtml.includes('theme-tab-veil') &&
+      configJs.includes('初櫻白茶 (Sakura White Tea)') &&
+      indexHtml.includes('const PREVIEW_DURATION_SEC = 15;') &&
       indexHtml.includes('id="theme-fx-canvas"') &&
       indexHtml.includes('function startThemeFxCanvas(') &&
       indexHtml.includes('function startThemeFxPreview(') &&
+      indexHtml.includes('function startThemeFullPreview(') &&
+      indexHtml.includes('function startFontPreview(') &&
       indexHtml.includes('data-preview-fx-theme=') &&
       indexHtml.includes('id="toggle-theme-fx"') &&
       indexHtml.includes('prefers-reduced-motion')
+  );
+
+  const sanitizedSample = typeof w.sanitizePlaceName === 'function'
+    ? w.sanitizePlaceName('中国台湾省 · 中国台北 · 中正区')
+    : '';
+  const fontsOk = Array.isArray(w.SITE_FONTS) && w.SITE_FONTS.length === 4;
+  const fxTexOk = Array.isArray(w.POST_FX_TEXTURES) && w.POST_FX_TEXTURES.length === 3;
+  const countryOnlyShortcuts = Array.isArray(w.POPULAR_REGION_SHORTCUTS) &&
+    w.POPULAR_REGION_SHORTCUTS.every((sc) => !/[（(].*台北|東京/.test(sc.label['zh-TW'] || ''));
+  check(
+    '地點淨化繁體化／台灣郵遞區號索引／純國家篩選／4 款可選字體／3 紋理模式完整',
+    sanitizedSample === '台灣 · 台北 · 中正區' &&
+      Array.isArray(w.TW_LOCATIONS_INDEX) &&
+      w.TW_LOCATIONS_INDEX.length >= 40 &&
+      fontsOk &&
+      fxTexOk &&
+      countryOnlyShortcuts &&
+      indexHtml.includes('function renderFontSelectorSection(') &&
+      indexHtml.includes('data-pick-fx-texture-mode=') &&
+      indexHtml.includes('compositionstart') &&
+      indexHtml.includes('compositionend') &&
+      indexHtml.includes('id="forum-search-btn"') &&
+      indexHtml.includes('id="global-loc-search-btn"')
   );
 } catch (err) {
   check('config.js 執行期資料結構驗證', false, err.message);
 }
 
 check(
-  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與真實音檔播放',
+  '頂部主標題旁含「ⓘ 關於 Kōdō」彈窗 ＋ 雙音檔 (.m4a + .wav) ＋ AudioContext 解鎖',
   indexHtml.includes('>Kōdō Scent Forum</h1>') &&
+    indexHtml.includes('id="nav-about-kodo-btn"') &&
+    indexHtml.includes("activeModal.type === 'about-kodo'") &&
     indexHtml.includes('<title>Kodo Scent Forum — 香道氣味論壇</title>') &&
     indexHtml.includes('id="kodo-brand-manifesto-card"') &&
     indexHtml.includes('Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道') &&
     indexHtml.includes('id="kodo-pronounce-btn"') &&
     indexHtml.includes('id="kodo-pronounce-audio"') &&
     indexHtml.includes('./assets/kodo-ja.m4a') &&
+    indexHtml.includes('./assets/kodo-ja.wav') &&
+    indexHtml.includes('unlockKodoAudioContext') &&
     indexHtml.includes('kodo-wave-bars') &&
     fs.existsSync(path.join(rootDir, 'assets/kodo-ja.m4a')) &&
-    fs.statSync(path.join(rootDir, 'assets/kodo-ja.m4a')).size > 4000
+    fs.statSync(path.join(rootDir, 'assets/kodo-ja.m4a')).size > 4000 &&
+    fs.existsSync(path.join(rootDir, 'assets/kodo-ja.wav')) &&
+    fs.statSync(path.join(rootDir, 'assets/kodo-ja.wav')).size > 10000
+);
+
+check(
+  'SOTD 瘦身（移除噴灑次數）、先選樣式再發、可逆天氣卡開關與去 AI 文案完成',
+  !indexHtml.includes('name="sprays"') &&
+    !indexHtml.includes('item.sprays') &&
+    !indexHtml.includes('s.sprays') &&
+    !indexHtml.includes('穿香牆') &&
+    !indexHtml.includes('穿香強') &&
+    indexHtml.includes('data-pick-sotd-style=') &&
+    indexHtml.includes('id="sotd-wall-weather-toggle"') &&
+    indexHtml.includes('id="sotd-restore-weather-btn"')
 );
 
 check(

@@ -8,12 +8,13 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js?v=20270102b"></script>
+  <script src="./config.js?v=20270102c"></script>
   <style>
     :root {
+      --font-body: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       --bg: #0d0f12;
       --bg-main: #0d0f12;
       --surface: #14171c;
@@ -47,13 +48,13 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main, var(--bg));
+      color: var(--text-primary, var(--text));
+      font-family: var(--font-body);
       font-size: 14px;
       line-height: 1.55;
       min-height: 100vh;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .font-editorial {
@@ -76,18 +77,6 @@
       height: 100%;
       z-index: 0;
       pointer-events: none;
-    }
-    #theme-tab-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at 50% 42%, rgba(202, 194, 224, 0.28), rgba(14, 12, 18, 0.42) 72%);
-      transition: opacity 0.42s ease;
-    }
-    #theme-tab-veil.is-flashing {
-      opacity: 1;
     }
 
     /* (1) Arashiyama Hinoki — Aurora Hinoki Canopy */
@@ -247,46 +236,46 @@
       animation: kodoGlazeSweep 0.68s ease-out forwards;
     }
 
-    /* (5) Glacier White Tea — Crystal Prism Daylight */
-    @keyframes kodoPrismBeam {
-      0% { transform: translate3d(-32%, -6%, 0) rotate(-20deg); opacity: 0.62; }
-      50% { transform: translate3d(26%, 6%, 0) rotate(-20deg); opacity: 0.94; }
-      100% { transform: translate3d(-32%, -6%, 0) rotate(-20deg); opacity: 0.62; }
+    /* (5) Sakura White Tea — Sakura Morning Drift */
+    @keyframes kodoSakuraBeam {
+      0% { transform: translate3d(-26%, -4%, 0) rotate(-22deg); opacity: 0.56; }
+      50% { transform: translate3d(22%, 4%, 0) rotate(-22deg); opacity: 0.88; }
+      100% { transform: translate3d(-26%, -4%, 0) rotate(-22deg); opacity: 0.56; }
     }
-    .tfx-prism-beam-a {
+    .tfx-sakura-beam-a {
       position: absolute;
       top: -28%;
       left: -14%;
-      width: 68vw;
+      width: 66vw;
       height: 160vh;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(130, 179, 172, 0.24) 30%,
-        rgba(220, 244, 242, 0.44) 50%,
-        rgba(246, 206, 238, 0.26) 72%,
+        rgba(244, 192, 218, 0.24) 28%,
+        rgba(255, 240, 248, 0.42) 50%,
+        rgba(130, 179, 172, 0.20) 74%,
         transparent 100%
       );
       filter: blur(18px);
       will-change: transform, opacity;
-      animation: kodoPrismBeam 18s ease-in-out infinite;
+      animation: kodoSakuraBeam 18s ease-in-out infinite;
     }
-    .tfx-prism-beam-b {
+    .tfx-sakura-beam-b {
       position: absolute;
       top: -20%;
       right: -12%;
-      width: 58vw;
+      width: 56vw;
       height: 148vh;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(142, 204, 198, 0.20) 44%,
-        rgba(255, 224, 248, 0.26) 66%,
+        rgba(130, 179, 172, 0.18) 38%,
+        rgba(255, 216, 236, 0.28) 64%,
         transparent 100%
       );
       filter: blur(22px);
       will-change: transform, opacity;
-      animation: kodoPrismBeam 23s ease-in-out -9s infinite reverse;
+      animation: kodoSakuraBeam 23s ease-in-out -9s infinite reverse;
     }
 
     /* (6) Nocturne Rose — Velvet Rose Stardust */
@@ -968,6 +957,54 @@
       color: #254038;
     }
 
+    /* Universal 3-Mode Subtle Post FX Texture Layers (0=Clean, 1=Fine Paper, 2=Silk Weave) */
+    .post-fx-tex-1 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.085;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.72) 0.55px, transparent 0.6px),
+        radial-gradient(rgba(255, 255, 255, 0.45) 0.45px, transparent 0.5px);
+      background-size: 10px 10px, 16px 16px;
+      background-position: 0 0, 5px 5px;
+    }
+    .theme-light .post-fx-tex-1 {
+      opacity: 0.075;
+      background-image:
+        radial-gradient(rgba(20, 24, 28, 0.6) 0.55px, transparent 0.6px),
+        radial-gradient(rgba(20, 24, 28, 0.35) 0.45px, transparent 0.5px);
+    }
+    .post-fx-tex-2 {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.09;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.36) 0 1px, transparent 1px 12px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 12px);
+    }
+    .theme-light .post-fx-tex-2 {
+      opacity: 0.07;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(20, 24, 28, 0.36) 0 1px, transparent 1px 12px),
+        repeating-linear-gradient(-45deg, rgba(20, 24, 28, 0.22) 0 1px, transparent 1px 12px);
+    }
+
+    /* SOTD Layout Presets (Chosen Explicitly Before Publish) */
+    .sotd-style-editorial .sotd-fragrance-box {
+      border-left: 2.5px solid var(--accent);
+      border-radius: 8px;
+      background: transparent !important;
+      padding-left: 12px;
+    }
+    .sotd-style-poetic .sotd-note-text {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      line-height: 1.75;
+    }
+
     /* Audio Wave Indicator for Kōdō Pronunciation Button */
     @keyframes kodoWavePulse {
       0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
@@ -980,7 +1017,7 @@
       height: 11px;
       margin-left: 2px;
     }
-    #kodo-pronounce-btn.is-playing .kodo-wave-bars {
+    [data-kodo-pronounce].is-playing .kodo-wave-bars {
       display: inline-flex;
     }
     .kodo-wave-bars span {
@@ -1009,16 +1046,15 @@
   <!-- Opulent Ambient Theme FX Stage + Lightweight Full-Screen Canvas Particle Layer -->
   <div id="theme-fx-stage" aria-hidden="true"></div>
   <canvas id="theme-fx-canvas" aria-hidden="true"></canvas>
-  <div id="theme-tab-veil" aria-hidden="true"></div>
 
-  <!-- Theme Full-Page & 10-Second FX Preview Sticky Control Bar -->
+  <!-- Unified 15-Second Timed Preview Sticky Control Bar (Theme / Theme FX / Font) -->
   <div id="theme-preview-bar" class="hidden sticky top-0 z-50 w-full shadow-lg" style="background: var(--accent); color: var(--accent-ink);">
     <div class="max-w-[500px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 min-w-0">
         <span id="preview-bar-icon" class="text-sm shrink-0">👁</span>
         <div class="truncate">
           <span class="font-semibold" id="preview-bar-label"></span>
-          <span id="preview-countdown-pill" class="hidden ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold" style="background: rgba(0,0,0,0.22);">10s</span>
+          <span id="preview-countdown-pill" class="hidden ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-semibold" style="background: rgba(0,0,0,0.22);">15s</span>
           <span class="opacity-75 ml-1 hidden sm:inline" id="preview-bar-hint"></span>
         </div>
       </div>
@@ -1037,7 +1073,12 @@
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-7 h-7 rounded-full flex items-center justify-center border text-xs font-editorial font-semibold shrink-0" style="border-color: var(--border-strong); background: var(--surface-2);">K</div>
           <div class="min-w-0">
-            <h1 class="font-editorial text-[17.5px] leading-none font-semibold tracking-wide truncate">Kōdō Scent Forum</h1>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h1 class="font-editorial text-[17px] leading-none font-semibold tracking-wide truncate">Kōdō Scent Forum</h1>
+              <button id="nav-about-kodo-btn" type="button" class="px-1.5 py-0.5 rounded-full text-[10px] font-medium border inline-flex items-center gap-0.5 shrink-0 transition-opacity hover:opacity-100 opacity-85" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);" title="關於 Kōdō">
+                <span>ⓘ</span><span id="nav-about-kodo-label" class="hidden sm:inline">關於 Kōdō</span>
+              </button>
+            </div>
             <div id="header-brand-sub" class="text-[9.5px] tracking-[0.10em] mt-0.5 truncate" style="color: var(--muted);">香道氣味論壇 · 聽香的冷調暗房</div>
           </div>
         </div>
@@ -1047,7 +1088,7 @@
           <button id="nav-theme-quick-toggle" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-xs border transition-colors shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" title="切換預設暗房 / 極簡白紙" aria-label="Toggle Dark / Light Theme">☀</button>
 
           <!-- Country Filter Status Badge -->
-          <button id="nav-country-badge" type="button" class="flex items-center gap-1 px-2 py-1.5 rounded-full text-[11px] font-medium border max-w-[106px]" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" title="國家篩選">
+          <button id="nav-country-badge" type="button" class="flex items-center gap-1 px-2 py-1.5 rounded-full text-[11px] font-medium border max-w-[100px]" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" title="國家篩選">
             <span>🌐</span>
             <span id="nav-country-text" class="truncate">全部 52 國</span>
           </button>
@@ -1073,7 +1114,7 @@
     <!-- Subtle Brand Philosophy Footer -->
     <footer class="px-5 pt-2 pb-5 text-center space-y-1">
       <div id="footer-brand-title" class="font-editorial text-xs tracking-[0.16em] uppercase" style="color: var(--muted);">Kodo Scent Forum · 香道氣味論壇</div>
-      <p id="footer-brand-philosophy" class="text-[11px] leading-relaxed" style="color: var(--muted); opacity: 0.82;">源自香道『聽香』精神——在冷調靜謐中記錄每一支香水的年份與靈魂。</p>
+      <p id="footer-brand-philosophy" class="text-[11px] leading-relaxed" style="color: var(--muted); opacity: 0.82;">源自香道『聽香』精神——在靜謐之中記錄每一支香水的年份與氣息。</p>
     </footer>
   </div>
 
@@ -1107,8 +1148,11 @@
   <!-- Unconditional Mandatory Official (@kodo_forum ✓) Alert Banner -->
   <div id="official-dm-alert-root" class="hidden"></div>
 
-  <!-- Built-in Real Japanese Audio Asset for Kōdō Pronunciation (Works on all iOS/Android phones) -->
-  <audio id="kodo-pronounce-audio" preload="auto" src="./assets/kodo-ja.m4a"></audio>
+  <!-- Built-in Cross-Device Japanese Audio Asset (AAC + PCM WAV fallback) for Kōdō Pronunciation -->
+  <audio id="kodo-pronounce-audio" preload="auto">
+    <source src="./assets/kodo-ja.m4a" type="audio/mp4" />
+    <source src="./assets/kodo-ja.wav" type="audio/wav" />
+  </audio>
 
   <!-- Toast Notification -->
   <div id="toast-banner" class="toast-banner"></div>
@@ -1123,13 +1167,30 @@
          ====================================================================== */
       const I18N = {
         'zh-TW': {
-          brandSub: '香道氣味論壇 · 聽香的冷調暗房',
-          brandPhilosophy: '源自日本古典藝道『香道（Kōdō）』——在靜謐之中，不言聞香，而謂聽香。我們以此為名，構築一座遠離喧囂的冷調氣味暗房，記錄每一支香水與時間、氣候交織的軌跡。',
-          kodoAboutHeader: '關於 Kōdō · 品牌宣言',
+          brandSub: '香道氣味論壇 · 靜謐暗房裡的氣味筆記',
+          brandPhilosophy: '源自日本古典藝道『香道（Kōdō）』——不言聞香，而謂聽香。以此為名，留下一處安靜的空間，記錄每一支香水在不同年份與氣候下的模樣。',
+          kodoAboutHeader: '關於 Kōdō · 品牌含義',
+          aboutKodoBtn: '關於 Kōdō',
           kodoPronounceBtn: '🔊 聆聽發音',
-          previewFxBtn: '✨ 預覽動態特效',
+          previewFxBtn: '✨ 預覽動態特效（15秒）',
           fxPreviewUpgradeBtn: '升級 Pro 永久解鎖',
-          fxPreviewEndedToast: '✨ 10 秒動態特效預覽已結束 · 升級 Pro 即可永久解鎖全 6 套華麗主題特效',
+          fxPreviewEndedToast: '✨ 15 秒預覽已結束，已自動切回原設定',
+          searchActionBtn: '查詢',
+          fontSection: '全站字體設定',
+          fontSectionSub: '選擇閱讀字體（一般會員可 15 秒預覽 · Pro 會員可永久套用）',
+          fontPreviewBtn: '👁 15 秒預覽',
+          fontApplyBtn: '套用字體',
+          fontProLockHint: '此字體為 Pro 專屬，已開放 15 秒預覽；升級 Pro 後即可永久套用。',
+          fxTextureModeLabel: '卡片紋理層次（低干擾）',
+          sotdStyleLabel: '先選擇貼文版型與語氣樣式',
+          sotdStyles: {
+            standard: { label: '簡約筆記', desc: '俐落單欄卡片，專注香名與短評' },
+            editorial: { label: '誌刊留白', desc: '左側細線引文框，像香水年鑑條目' },
+            poetic: { label: '嗅覺短箋', desc: '襯線字體排版，適合細膩氣味隨筆' }
+          },
+          sotdWallWeatherOn: '☁ 天氣卡：顯示中（點此隱藏）',
+          sotdWallWeatherOff: '☁ 天氣卡：已隱藏（點此恢復）',
+          sotdWeatherRestore: '↩ 恢復天氣卡',
           navMessages: '訊息',
           tabs: { forum: '論壇', sotd: 'SOTD', messages: '訊息', calendar: '用香日曆', settings: '個人設定' },
           allCountries: '全部 52 國',
@@ -1140,12 +1201,12 @@
           unlockPro: '升級 Pro 解鎖',
           exitPreview: '退出預覽',
           coreCardTitle: '四大核心機能一覽',
-          coreCardSub: '香道氣味論壇 · 專為香氛藏家打造的冷調暗房社群',
+          coreCardSub: '香道氣味論壇 · 給香氛愛好者的純粹交流空間',
           coreFeatures: [
             { id: 'forum', icon: '✦', title: '論壇', desc: '香評心得、疊香交流與一鍵翻譯' },
-            { id: 'secondhand', icon: '◈', title: '二手規格搜尋', desc: '精準多條件篩選、直式實拍與防棄單公約' },
-            { id: 'sotd', icon: '✧', title: '公開穿香牆 SOTD', desc: '分享今日穿香、疊香比例與當地氣象卡片' },
-            { id: 'calendar', icon: '☁', title: '私人氣象日曆', desc: '結合全球 Open-Meteo 氣象，僅限本人瀏覽' }
+            { id: 'secondhand', icon: '◈', title: '二手規格搜尋', desc: '多條件精準篩選、直式實拍與交易規範' },
+            { id: 'sotd', icon: '✧', title: '今日用香 SOTD', desc: '先選版型再發布，可自由開關當地天氣卡' },
+            { id: 'calendar', icon: '☁', title: '私人氣象日曆', desc: '串接 Open-Meteo 氣象，僅限本人瀏覽' }
           ],
           searchPlaceholder: '搜尋本板塊的品牌、香名、作者或關鍵字…',
           searchBoardPlaceholders: {
@@ -1268,18 +1329,17 @@
           fxLockedBtn: 'Pro 專屬特效已鎖定',
           fxLuxTextureLabel: '選擇浮雕紋理材質',
           fxLuxColorLabel: '自訂紋路與流光顏色',
-          sotdHeading: '今日穿香牆 · SOTD',
-          sotdSub: '公開社群分享牆（與「用香日曆」私人紀錄完全獨立分開）',
-          sotdPublishBtn: '+ 發布今日 SOTD',
-          sotdEditTitle: '編輯 SOTD 穿香紀錄',
-          sotdEmpty: '今天還沒有人分享穿香，來當第一位！',
-          sotdFragrance: '今日穿香（品牌與品項）',
+          sotdHeading: '今日用香 · SOTD',
+          sotdSub: '公開用香分享（與「用香日曆」私人紀錄完全分開）',
+          sotdPublishBtn: '+ 發布今日用香',
+          sotdEditTitle: '編輯 SOTD 紀錄',
+          sotdEmpty: '今天還沒有人分享用香，來寫第一則吧。',
+          sotdFragrance: '今日用香（品牌與品項）',
           sotdFragrancePh: '如：Jo Malone Wood Sage & Sea Salt',
           sotdLayering: '疊香搭配（選填）',
           sotdLayeringPh: '選填',
-          sotdSprays: '噴灑下數',
-          sotdNote: '氣味氛圍短評',
-          sotdNotePh: '今天的穿搭、氣溫或留香體感…',
+          sotdNote: '氣味筆記',
+          sotdNotePh: '記下今天的穿著、氣候或氣味變化…',
           sotdWeatherAttach: '當地即時氣象預報（Open-Meteo 選填連動）',
           sotdWeatherClear: '移除天氣卡',
           sotdPhotoLabel: '穿搭／香瓶實拍（選填，支援多張）',
@@ -1332,7 +1392,7 @@
           saveHandle: '變更 @ID',
           handleReservedHint: '系統保留字保護：禁止一般用戶註冊或改名為 @kodo、@kodoscent、@kodo_forum、@admin、@official',
           mgmtTitle: '我的內容管理',
-          mgmtSub: '獨立管理我的論壇貼文、回覆與 SOTD 穿香牆',
+          mgmtSub: '管理我的論壇貼文、回覆與 SOTD 紀錄',
           mgmtForum: '論壇管理',
           mgmtSotd: 'SOTD 管理',
           mgmtSubTabs: { review: '香評', layering: '疊香', secondhand: '二手', replies: '我的回覆' },
@@ -1351,12 +1411,12 @@
           billingMonthly: '月付',
           billingYearly: '年付（省更多）',
           currentPlanBadge: '✓ 當前方案',
-          themeSection: '沙龍調香主題與動態特效（點擊 👁 整頁預覽）',
-          themeDefaultGroup: '2 款黑白基礎主題（Free 免費可用）',
-          themeProGroup: '6 套精選沙龍調香主題（Lite 解鎖靜態與調色 · Pro 解鎖動態特效）',
-          themeCustomGroup: '我的專屬自創主題',
+          themeSection: '沙龍主題與動態特效（所有主題共用同套引擎）',
+          themeDefaultGroup: '2 款黑白基礎主題（固定色票）',
+          themeProGroup: '6 套精選沙龍主題（一般版可切固定色票 · Pro 解鎖調色盤與動態特效）',
+          themeCustomGroup: '我的專屬自創主題（Pro）',
           themeTuneBtn: '🎨 微調色盤',
-          themeCreateBtn: '＋ 創造專屬主題',
+          themeCreateBtn: '＋ 創造專屬主題（Pro）',
           themeTuneTitle: '🎨 沙龍主題微調色盤',
           themeCreateTitle: '＋ 創造個人專屬主題',
           themeColorBg: '主背景色',
@@ -1367,21 +1427,21 @@
           themeNamePh: '例如：深夜雪松、京都白茶…',
           themeSaveApply: '儲存並套用主題',
           themeFxToggleTitle: '✨ 主題環境動態特效',
-          themeFxToggleOn: '已開啟 · 目前套用該主題專屬環境光影與呼吸質感',
+          themeFxToggleOn: '已開啟 · 目前套用該主題專屬環境光影',
           themeFxToggleOff: '已關閉 · 切換為純粹靜態主題介面',
           themeFxProLockBadge: '🔒 Pro 專屬',
-          themeFxProLockHint: '升級 Pro（NT$ 100/月）即可解鎖全 6 套主題專屬動態特效',
-          themeLiteLockHint: '升級 Lite（NT$ 40/月）解鎖全 6 套沙龍靜態主題與微調色盤；升級 Pro 同步解鎖動態特效',
-          themeUpgradeGuide: '升級解鎖',
+          themeFxProLockHint: '升級 Pro（NT$ 100/月）即可永久開啟環境動態特效、微調色盤與自訂主題',
+          themeLiteLockHint: '此功能為 Pro 尊榮會員專屬（NT$ 100/月），升級後即可自訂色碼與永久開啟動態特效',
+          themeUpgradeGuide: '升級 Pro',
           dmOneOnOneBadge: '一對一私訊',
           annViewDetailHint: '點擊查看完整公告 ›',
           annDetailModalTitle: '官方公告詳情',
           annImportantBadge: '重要公告',
-          previewBtn: '👁 整頁預覽',
+          previewBtn: '👁 15 秒預覽',
           inUse: '使用中',
-          countrySection: '國家與城市動態篩選',
-          countryPlainDesc: '選擇你想瀏覽的香友所在國家與城市動態（預設顯示全球 52 國，可隨時切換只看特定地區）',
-          countryQuickLabel: '常用熱門國家／城市快捷列',
+          countrySection: '國家篩選',
+          countryPlainDesc: '選擇你想瀏覽的香友所在國家（預設顯示全球 52 國，可隨時切換只看特定國家）',
+          countryQuickLabel: '常用國家快捷列',
           countryAllBtn: '查看全部（52 國）',
           countryCustomBtn: '自訂篩選（1 ~ 10 國）',
           countrySearchPlaceholder: '搜尋國家或代碼…',
@@ -1397,7 +1457,7 @@
           adSponsoredLabel: '贊助推薦 · Sponsored',
           adUpgradeCta: '升級無廣告',
           adCardTitle: 'Kōdō 暗房香氛選品合作位',
-          adCardSub: '升級 Lite / Pro 享全站無廣告純淨暗房閱讀體驗與 6 套華麗主題動態特效',
+          adCardSub: '升級 Lite / Pro 享無廣告閱讀體驗，Pro 再解鎖全套環境特效、色盤自訂與書體切換',
           adCardCta: '了解 Pro 特權',
           adModalTitle: '贊助商短廣告解鎖',
           adModalDesc: '觀看 3 秒品牌形象短片即可免費解鎖本次額度，或升級 Lite / Pro 免廣告。',
@@ -1418,13 +1478,30 @@
           confirmDeleteBtn: '確認永久刪除'
         },
         'zh-CN': {
-          brandSub: '香道气味论坛 · 听香的冷调暗房',
-          brandPhilosophy: '源自日本古典艺道『香道（Kōdō）』——在静谧之中，不言闻香，而谓听香。我们以此为名，构筑一座远离喧嚣的冷调气味暗室，记录每一支香水与时间、气候交织的轨迹。',
-          kodoAboutHeader: '关于 Kōdō · 品牌宣言',
+          brandSub: '香道气味论坛 · 静谧暗房里的气味笔记',
+          brandPhilosophy: '源自日本古典艺道『香道（Kōdō）』——不言闻香，而谓听香。以此为名，留下一处安静的空间，记录每一支香水在不同年份与气候下的模样。',
+          kodoAboutHeader: '关于 Kōdō · 品牌含义',
+          aboutKodoBtn: '关于 Kōdō',
           kodoPronounceBtn: '🔊 聆听发音',
-          previewFxBtn: '✨ 预览动态特效',
+          previewFxBtn: '✨ 预览动态特效（15秒）',
           fxPreviewUpgradeBtn: '升级 Pro 永久解锁',
-          fxPreviewEndedToast: '✨ 10 秒动态特效预览已结束 · 升级 Pro 即可永久解锁全 6 套华丽主题特效',
+          fxPreviewEndedToast: '✨ 15 秒预览已结束，已自动切回原设置',
+          searchActionBtn: '查询',
+          fontSection: '全站字体设置',
+          fontSectionSub: '选择阅读字体（一般会员可 15 秒预览 · Pro 会员可永久应用）',
+          fontPreviewBtn: '👁 15 秒预览',
+          fontApplyBtn: '应用字体',
+          fontProLockHint: '此字体为 Pro 专属，已开放 15 秒预览；升级 Pro 后即可永久应用。',
+          fxTextureModeLabel: '卡片纹理层次（低干扰）',
+          sotdStyleLabel: '先选择帖子版型与语气样式',
+          sotdStyles: {
+            standard: { label: '简约笔记', desc: '利落单栏卡片，专注香名与短评' },
+            editorial: { label: '志刊留白', desc: '左侧细线引文框，像香水年鉴条目' },
+            poetic: { label: '嗅觉短笺', desc: '衬线字体排版，适合细腻气味随笔' }
+          },
+          sotdWallWeatherOn: '☁ 天气卡：显示中（点此隐藏）',
+          sotdWallWeatherOff: '☁ 天气卡：已隐藏（点此恢复）',
+          sotdWeatherRestore: '↩ 恢复天气卡',
           navMessages: '消息',
           tabs: { forum: '论坛', sotd: 'SOTD', messages: '消息', calendar: '用香日历', settings: '个人设置' },
           allCountries: '全部 52 国',
@@ -1563,8 +1640,8 @@
           fxLockedBtn: 'Pro 专属特效已锁定',
           fxLuxTextureLabel: '选择浮雕纹理材质',
           fxLuxColorLabel: '自定义纹路与流光颜色',
-          sotdHeading: '今日穿香墙 · SOTD',
-          sotdSub: '公开社区分享墙（与“用香日历”私人记录完全独立分开）',
+          sotdHeading: '今日用香 · SOTD',
+          sotdSub: '公开用香分享（与“用香日历”私人记录完全分开）',
           sotdPublishBtn: '+ 发布今日 SOTD',
           sotdEditTitle: '编辑 SOTD 穿香记录',
           sotdEmpty: '今天还没有人分享穿香，来当第一位！',
@@ -1627,7 +1704,7 @@
           saveHandle: '变更 @ID',
           handleReservedHint: '系统保留字保护：禁止一般用户注册或改名为 @kodo、@kodoscent、@kodo_forum、@admin、@official',
           mgmtTitle: '我的内容管理',
-          mgmtSub: '独立管理我的论坛帖子、回复与 SOTD 穿香墙',
+          mgmtSub: '管理我的论坛帖子、回复与 SOTD 记录',
           mgmtForum: '论坛管理',
           mgmtSotd: 'SOTD 管理',
           mgmtSubTabs: { review: '香评', layering: '叠香', secondhand: '二手', replies: '我的回复' },
@@ -1648,7 +1725,7 @@
           currentPlanBadge: '✓ 当前方案',
           themeSection: '沙龙调香主题与动态特效（点击 👁 整页预览）',
           themeDefaultGroup: '2 款黑白基础主题（Free 免费可用）',
-          themeProGroup: '6 套精选沙龙调香主题（Lite 解锁静态与调色 · Pro 解锁动态特效）',
+          themeProGroup: '6 套精选沙龙主题（一般版可切固定色票 · Pro 解锁调色盘与动态特效）',
           themeCustomGroup: '我的专属自创主题',
           themeTuneBtn: '🎨 微调色盘',
           themeCreateBtn: '＋ 创造专属主题',
@@ -1666,17 +1743,17 @@
           themeFxToggleOff: '已关闭 · 切换为纯粹静态主题界面',
           themeFxProLockBadge: '🔒 Pro 专属',
           themeFxProLockHint: '升级 Pro（NT$ 100/月）即可解锁全 6 套主题专属动态特效',
-          themeLiteLockHint: '升级 Lite（NT$ 40/月）解锁全 6 套沙龙静态主题与微调色盘；升级 Pro 同步解锁动态特效',
-          themeUpgradeGuide: '升级解锁',
+          themeLiteLockHint: '此功能为 Pro 尊荣会员专属（NT$ 100/月），升级后即可自订色码与永久开启动态特效',
+          themeUpgradeGuide: '升级 Pro',
           dmOneOnOneBadge: '一对一私讯',
           annViewDetailHint: '点击查看完整公告 ›',
           annDetailModalTitle: '官方公告详情',
           annImportantBadge: '重要公告',
-          previewBtn: '👁 整页预览',
+          previewBtn: '👁 15 秒预览',
           inUse: '使用中',
-          countrySection: '国家与城市动态筛选',
-          countryPlainDesc: '选择你想浏览的香友所在国家与城市动态（默认显示全球 52 国，可随时切换只看特定地区）',
-          countryQuickLabel: '常用热门国家／城市快捷列',
+          countrySection: '国家筛选',
+          countryPlainDesc: '选择你想浏览的香友所在国家（默认显示全球 52 国，可随时切换只看特定国家）',
+          countryQuickLabel: '常用国家快捷列',
           countryAllBtn: '查看全部（52 国）',
           countryCustomBtn: '自定义筛选（1 ~ 10 国）',
           countrySearchPlaceholder: '搜索国家或代码…',
@@ -1713,13 +1790,30 @@
           confirmDeleteBtn: '确认永久删除'
         },
         en: {
-          brandSub: 'The Cold Darkroom for Listening to Scent',
-          brandPhilosophy: 'Named after Kōdō—the classical Japanese art of incense appreciation where one does not merely smell a fragrance, but listens to it. We built this quiet, cool-toned darkroom to archive how every scent evolves with time, weather, and skin.',
-          kodoAboutHeader: 'About Kōdō · Brand Manifesto',
+          brandSub: 'Quiet Scent Notes · Listening to Fragrance',
+          brandPhilosophy: 'Named after Kōdō—the classical Japanese art of incense appreciation where one does not merely smell a fragrance, but listens to it. A quiet space to record how each perfume wears across years and weather.',
+          kodoAboutHeader: 'About Kōdō · Origin',
+          aboutKodoBtn: 'About Kōdō',
           kodoPronounceBtn: '🔊 Listen',
-          previewFxBtn: '✨ Preview Theme FX',
+          previewFxBtn: '✨ Preview FX (15s)',
           fxPreviewUpgradeBtn: 'Upgrade to Pro',
-          fxPreviewEndedToast: '✨ 10-second Theme FX preview ended · Upgrade to Pro to keep all 6 opulent Theme FX permanently',
+          fxPreviewEndedToast: '✨ 15-second preview ended — restored your previous setting.',
+          searchActionBtn: 'Search',
+          fontSection: 'Site Typography',
+          fontSectionSub: 'Choose reading font (15s preview for all · Pro saves permanently)',
+          fontPreviewBtn: '👁 15s Preview',
+          fontApplyBtn: 'Apply Font',
+          fontProLockHint: 'Pro exclusive font — 15s preview enabled; upgrade to Pro to apply permanently.',
+          fxTextureModeLabel: 'Card Texture Layer (Subtle)',
+          sotdStyleLabel: 'Choose card layout & tone before posting',
+          sotdStyles: {
+            standard: { label: 'Minimal Note', desc: 'Clean single-column card for scent & note' },
+            editorial: { label: 'Editorial Index', desc: 'Accent-ruled quote frame like a scent archive' },
+            poetic: { label: 'Scent Essay', desc: 'Serif body typography for reflective notes' }
+          },
+          sotdWallWeatherOn: '☁ Weather Cards: Shown (Hide)',
+          sotdWallWeatherOff: '☁ Weather Cards: Hidden (Restore)',
+          sotdWeatherRestore: '↩ Restore Weather Card',
           navMessages: 'Inbox',
           tabs: { forum: 'Forum', sotd: 'SOTD', messages: 'Inbox', calendar: 'Calendar', settings: 'Profile & Settings' },
           allCountries: 'All 52 Regions',
@@ -1858,8 +1952,8 @@
           fxLockedBtn: 'Pro FX Locked',
           fxLuxTextureLabel: 'Select Luxury Relief Texture',
           fxLuxColorLabel: 'Custom Pattern & Shimmer Color',
-          sotdHeading: 'Public SOTD Wall',
-          sotdSub: 'Public community scent wall — completely separate from your private Calendar.',
+          sotdHeading: 'Today’s Scent · SOTD',
+          sotdSub: 'Public scent log — completely separate from your private Calendar.',
           sotdPublishBtn: '+ Post Today’s SOTD',
           sotdEditTitle: 'Edit SOTD Entry',
           sotdEmpty: 'No SOTD shared yet today. Be the first!',
@@ -1943,7 +2037,7 @@
           currentPlanBadge: '✓ Current Plan',
           themeSection: 'Salon Themes & Ambient FX (Tap 👁 for live preview)',
           themeDefaultGroup: '2 Base B&W Themes (Free)',
-          themeProGroup: '6 Curated Salon Themes (Lite: Static & Tuner · Pro: Ambient FX)',
+          themeProGroup: '6 Curated Salon Themes (Preset colors open to all · Pro unlocks Palette Tuner & Ambient FX)',
           themeCustomGroup: 'My Custom Creations',
           themeTuneBtn: '🎨 Tune Palette',
           themeCreateBtn: '＋ Create Custom Theme',
@@ -1961,17 +2055,17 @@
           themeFxToggleOff: 'Off · Pure static palette mode',
           themeFxProLockBadge: '🔒 Pro Only',
           themeFxProLockHint: 'Upgrade to Pro (NT$ 100/mo) to unlock all 6 signature Theme FX',
-          themeLiteLockHint: 'Upgrade to Lite (NT$ 40/mo) for all 6 static salon themes & palette tuner, or Pro for Theme FX',
-          themeUpgradeGuide: 'Upgrade',
+          themeLiteLockHint: 'Pro exclusive (NT$ 100/mo) — upgrade to unlock custom palette tuning, fonts & permanent Theme FX',
+          themeUpgradeGuide: 'Upgrade Pro',
           dmOneOnOneBadge: '1-on-1 Messages',
           annViewDetailHint: 'Tap to read full notice ›',
           annDetailModalTitle: 'Official Announcement',
           annImportantBadge: 'Important',
-          previewBtn: '👁 Full Preview',
+          previewBtn: '👁 15s Preview',
           inUse: 'Active',
-          countrySection: 'Country & City Feed Filter',
-          countryPlainDesc: 'Choose which countries and cities of fragrance collectors you want to browse (defaults to all 52 regions globally; switch anytime).',
-          countryQuickLabel: 'Popular Countries & Cities Quick Bar',
+          countrySection: 'Country Filter',
+          countryPlainDesc: 'Choose which countries you want to browse (defaults to all 52 countries; switch anytime).',
+          countryQuickLabel: 'Popular Countries Quick Bar',
           countryAllBtn: 'View All (52 Regions)',
           countryCustomBtn: 'Custom (1–10 Regions)',
           countrySearchPlaceholder: 'Search country or code…',
@@ -2008,13 +2102,30 @@
           confirmDeleteBtn: 'Delete Permanently'
         },
         ja: {
-          brandSub: '香道フレグランス・フォーラム · 香りを聞く暗室',
-          brandPhilosophy: '静寂の中で香りを嗅ぐのではなく『聞く』と表現する日本の古典芸道・香道（Kōdō）に由来します。喧騒から離れた冷ややかな暗室のように、時間や気候とともに移ろう香りの記憶を静かに記録する場です。',
-          kodoAboutHeader: 'Kōdō について · ブランド宣言',
+          brandSub: '香道フレグランス・フォーラム · 静かな香りの記録',
+          brandPhilosophy: '静寂の中で香りを嗅ぐのではなく『聞く』と表現する日本の古典芸道・香道（Kōdō）に由来します。時間や気候とともに移ろう香りの記憶を静かに記録する場です。',
+          kodoAboutHeader: 'Kōdō について · 名前の由来',
+          aboutKodoBtn: 'Kōdōとは',
           kodoPronounceBtn: '🔊 発音を聞く',
-          previewFxBtn: '✨ 環境FXを10秒試す',
+          previewFxBtn: '✨ 環境FXを15秒試す',
           fxPreviewUpgradeBtn: 'Proで永久解放',
-          fxPreviewEndedToast: '✨ 10秒間の環境FXプレビューが終了しました · Proへアップグレードして全6種のFXを永久解放',
+          fxPreviewEndedToast: '✨ 15秒プレビューが終了し、元の設定に戻りました',
+          searchActionBtn: '検索',
+          fontSection: 'サイト書体設定',
+          fontSectionSub: '読みやすい書体を選択（15秒プレビュー可・Proで常時適用）',
+          fontPreviewBtn: '👁 15秒試す',
+          fontApplyBtn: '書体を適用',
+          fontProLockHint: 'Pro限定書体です（15秒プレビュー中・Proで常時適用）',
+          fxTextureModeLabel: 'カード質感レイヤー（控えめ）',
+          sotdStyleLabel: '投稿前にレイアウト・文体スタイルを選択',
+          sotdStyles: {
+            standard: { label: 'シンプル記録', desc: '香名とメモに集中する端正なカード' },
+            editorial: { label: '誌面アーカイブ', desc: '左罫線付きの香譜風レイアウト' },
+            poetic: { label: '香りの随筆', desc: '明朝系セリフ体で味わう短い随想' }
+          },
+          sotdWallWeatherOn: '☁ 天気カード：表示中（非表示にする）',
+          sotdWallWeatherOff: '☁ 天気カード：非表示（元に戻す）',
+          sotdWeatherRestore: '↩ 天気カードを戻す',
           navMessages: 'メッセージ',
           tabs: { forum: 'フォーラム', sotd: 'SOTD', messages: 'メッセージ', calendar: '香り日記', settings: '個人設定' },
           allCountries: '全52地域',
@@ -2238,7 +2349,7 @@
           currentPlanBadge: '✓ 現在のプラン',
           themeSection: 'サロン調香テーマ＆環境FX（👁 で全画面プレビュー）',
           themeDefaultGroup: 'モノクロ基本テーマ（2種・Free対応）',
-          themeProGroup: '厳選サロンテーマ（6種・Liteで静的＆調色／Proで環境FX解放）',
+          themeProGroup: '厳選サロンテーマ（6種・固定配色は標準利用可／Proで調色＆環境FX解放）',
           themeCustomGroup: 'マイオリジナルテーマ',
           themeTuneBtn: '🎨 色調整',
           themeCreateBtn: '＋ オリジナルテーマ作成',
@@ -2256,17 +2367,17 @@
           themeFxToggleOff: 'オフ · 純粋な静的カラー表示',
           themeFxProLockBadge: '🔒 Pro 限定',
           themeFxProLockHint: 'Proプラン（NT$ 100/月）で全6テーマの専用環境FXを解放',
-          themeLiteLockHint: 'Lite（NT$ 40/月）で全6サロン静的テーマ＆色調整を解放、Proで環境FX対応',
-          themeUpgradeGuide: 'アップグレード',
+          themeLiteLockHint: 'Pro限定機能（NT$ 100/月）— アップグレードで配色調整・書体・環境FXを解放',
+          themeUpgradeGuide: 'Proにアップグレード',
           dmOneOnOneBadge: '1対1メッセージ',
           annViewDetailHint: 'タップして全文を表示 ›',
           annDetailModalTitle: '公式お知らせ詳細',
           annImportantBadge: '重要',
-          previewBtn: '👁 全体プレビュー',
+          previewBtn: '👁 15秒プレビュー',
           inUse: '適用中',
-          countrySection: '国・地域フィルター',
-          countryPlainDesc: '閲覧したい香水仲間の国や都市を選択できます（初期設定は世界52地域・いつでも切替可能）',
-          countryQuickLabel: '人気の国・都市クイック選択',
+          countrySection: '国フィルター',
+          countryPlainDesc: '閲覧したい香水仲間の国を選択できます（初期設定は世界52カ国・いつでも切替可能）',
+          countryQuickLabel: '人気の国クイック選択',
           countryAllBtn: '全52地域を表示',
           countryCustomBtn: 'カスタム選択（1〜10地域）',
           countrySearchPlaceholder: '国名またはコードを検索…',
@@ -3058,17 +3169,32 @@
       }
 
       function encodeEffectForCloud(effect, effectMeta) {
+        const tm = (effectMeta && effectMeta.textureMode) ? String(effectMeta.textureMode) : '0';
         if (effect === 'luxury-texture') {
           const tex = (effectMeta && effectMeta.texture) || 'damask';
           const col = (effectMeta && effectMeta.color) || '#d6b27c';
-          return `luxury-texture|${tex}|${col}`;
+          return `luxury-texture|${tex}|${col}|${tm}`;
+        }
+        if (effect && effect !== 'none' && tm !== '0') {
+          return `${effect}|tm:${tm}`;
         }
         return effect || 'none';
       }
       function decodeEffectFromCloud(raw) {
         if (typeof raw === 'string' && raw.startsWith('luxury-texture|')) {
           const parts = raw.split('|');
-          return { effect: 'luxury-texture', effectMeta: { texture: parts[1] || 'damask', color: parts[2] || '#d6b27c' } };
+          return {
+            effect: 'luxury-texture',
+            effectMeta: {
+              texture: parts[1] || 'damask',
+              color: parts[2] || '#d6b27c',
+              textureMode: parts[3] || '0'
+            }
+          };
+        }
+        if (typeof raw === 'string' && raw.includes('|tm:')) {
+          const [ef, rest] = raw.split('|tm:');
+          return { effect: ef || 'none', effectMeta: { textureMode: rest || '0' } };
         }
         return { effect: raw || 'none', effectMeta: null };
       }
@@ -3946,7 +4072,10 @@
           billingCycle: 'monthly', // monthly | yearly
           themeId: 'darkroom',
           previewThemeId: null,
+          siteFontId: 'sans-cool',
+          previewFontId: null,
           themeFxEnabled: true,
+          showSotdWeatherCards: true,
           themeOverrides: {}, // themeId -> { bg, surface, accent }
           customThemes: [], // [{ id, name, bg, surface, accent, mode }]
           readDmMeta: {}, // threadId -> { msgCount, seenIds, readAt }
@@ -3994,7 +4123,11 @@
           if (merged.activeTab === 'batch') merged.activeTab = 'forum';
           if (merged.themeId === 'aged-oud' || merged.themeId === 'cognac-amber') merged.themeId = 'sandalwood-amber';
           if (merged.themeId === 'kyoto-incense') merged.themeId = 'nocturne-rose';
+          if (merged.themeId === 'glacier-white-tea') merged.themeId = 'sakura-white-tea';
           if (typeof merged.themeFxEnabled !== 'boolean') merged.themeFxEnabled = true;
+          if (typeof merged.showSotdWeatherCards !== 'boolean') merged.showSotdWeatherCards = true;
+          if (!merged.siteFontId) merged.siteFontId = 'sans-cool';
+          merged.previewFontId = null;
           delete merged.basePaperMode;
           merged.readDmMeta = parsed.readDmMeta && typeof parsed.readDmMeta === 'object' ? parsed.readDmMeta : {};
           merged.readAnnouncementIds = Array.isArray(parsed.readAnnouncementIds) ? parsed.readAnnouncementIds : defaults.readAnnouncementIds;
@@ -4072,6 +4205,9 @@
             });
           });
           merged.weatherCity = { ...defaults.weatherCity, ...(parsed.weatherCity || {}) };
+          if (merged.weatherCity.name && window.sanitizePlaceName) {
+            merged.weatherCity.name = window.sanitizePlaceName(merged.weatherCity.name);
+          }
           merged.previewThemeId = null;
           const allKnownThemeIds = [...window.THEMES.map((th) => th.id), ...merged.customThemes.map((ct) => ct.id)];
           if (!allKnownThemeIds.includes(merged.themeId)) {
@@ -4143,7 +4279,7 @@
 
       function saveState() {
         try {
-          const toSave = { ...state, previewThemeId: null };
+          const toSave = { ...state, previewThemeId: null, previewFontId: null };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
         } catch (_e) {
           // ignore quota error if user uploads huge image
@@ -4245,11 +4381,13 @@
             ? 'sandalwood-amber'
             : id === 'kyoto-incense'
             ? 'nocturne-rose'
+            : id === 'glacier-white-tea'
+            ? 'sakura-white-tea'
             : id;
         const custom = getAllCustomThemeObjects().find((th) => th.id === mappedId);
         if (custom) return custom;
         const base = window.THEMES.find((th) => th.id === mappedId) || window.THEMES[0];
-        const ov = state.themeOverrides && state.themeOverrides[base.id];
+        const ov = state.plan === 'pro' && state.themeOverrides && state.themeOverrides[base.id];
         if (ov && (ov.bg || ov.surface || ov.accent)) {
           const bg = ov.bg || base.swatch[0];
           const surface = ov.surface || base.swatch[1];
@@ -4263,6 +4401,24 @@
         }
         return base;
       }
+
+      function getSiteFontById(fontId) {
+        const list = Array.isArray(window.SITE_FONTS) && window.SITE_FONTS.length
+          ? window.SITE_FONTS
+          : [{ id: 'sans-cool', tier: 'free', name: { 'zh-TW': '冷調黑體', en: 'Cool Sans' }, family: "'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif" }];
+        return list.find((f) => f.id === fontId) || list[0];
+      }
+
+      function getSiteFontLabel(f) {
+        return (f && f.name && (f.name[state.lang] || f.name.en || f.name['zh-TW'])) || (f && f.id) || '';
+      }
+
+      function applySiteFont(fontId) {
+        const fObj = getSiteFontById(fontId || 'sans-cool');
+        document.documentElement.style.setProperty('--font-body', fObj.family);
+        return fObj;
+      }
+      window.applySiteFont = applySiteFont;
 
       function getThemeLabel(th) {
         return (th.name && (th.name[state.lang] || th.name.en || th.name['zh-TW'])) || th.id;
@@ -4298,21 +4454,30 @@
         return '';
       }
 
+      function renderUniversalTexOverlay(effectMeta) {
+        const tm = effectMeta && effectMeta.textureMode ? String(effectMeta.textureMode) : '0';
+        if (tm === '1') return `<div class="post-fx-tex-1" aria-hidden="true"></div>`;
+        if (tm === '2') return `<div class="post-fx-tex-2" aria-hidden="true"></div>`;
+        return '';
+      }
+
       function renderPostEffectDecor(effectId, effectMeta) {
         if (!effectId || effectId === 'none') return '';
+        const texLayer = renderUniversalTexOverlay(effectMeta);
         if (effectId === 'amber-foil') {
-          return `<div class="post-fx-decor" aria-hidden="true"><div class="post-fx-amber-glow"></div></div>`;
+          return `<div class="post-fx-decor" aria-hidden="true">${texLayer}<div class="post-fx-amber-glow"></div></div>`;
         }
         if (effectId === 'obsidian-velvet') {
-          return `<div class="post-fx-decor" aria-hidden="true"><div class="post-fx-velvet-sheen"></div></div>`;
+          return `<div class="post-fx-decor" aria-hidden="true">${texLayer}<div class="post-fx-velvet-sheen"></div></div>`;
         }
         if (effectId === 'frosted-mist') {
-          return `<div class="post-fx-decor" aria-hidden="true"><div class="post-fx-frost-halo"></div></div>`;
+          return `<div class="post-fx-decor" aria-hidden="true">${texLayer}<div class="post-fx-frost-halo"></div></div>`;
         }
         if (effectId === 'incense-wisp') {
           const isLight = document.body.classList.contains('theme-light');
           const stroke = isLight ? '#596b75' : '#b4cad8';
           return `<div class="post-fx-decor" aria-hidden="true">
+            ${texLayer}
             <svg class="post-fx-incense-svg" viewBox="0 0 130 160" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M98 156 C92 126 112 108 92 80 C74 55 104 34 84 6" stroke="${stroke}" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
               <path d="M104 156 C86 130 104 102 86 72 C70 46 94 26 78 4" stroke="${stroke}" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
@@ -4320,7 +4485,7 @@
           </div>`;
         }
         if (effectId === 'washi-frame') {
-          return `<div class="post-fx-decor" aria-hidden="true"><div class="post-fx-washi-grain"></div></div>`;
+          return `<div class="post-fx-decor" aria-hidden="true">${texLayer}<div class="post-fx-washi-grain"></div></div>`;
         }
         if (effectId === 'silver-stardust') {
           const specs = [
@@ -4331,7 +4496,7 @@
             { l: '62%', t: '40%', s: 2.0, dur: '15s', delay: '-5s', dx: '-6px', dy: '-9px' },
             { l: '20%', t: '62%', s: 1.6, dur: '18s', delay: '-11s', dx: '7px', dy: '-13px' }
           ];
-          return `<div class="post-fx-decor" aria-hidden="true">${specs
+          return `<div class="post-fx-decor" aria-hidden="true">${texLayer}${specs
             .map(
               (m) => `<span class="post-fx-stardust-mote" style="left:${m.l};top:${m.t};width:${m.s}px;height:${m.s}px;--dur:${m.dur};--delay:${m.delay};--dx:${m.dx};--dy:${m.dy};"></span>`
             )
@@ -4342,6 +4507,7 @@
           const col = (effectMeta && effectMeta.color) || '#d6b27c';
           if (tex === 'marble') {
             return `<div class="post-fx-decor" aria-hidden="true">
+              ${texLayer}
               <div class="lux-pattern-layer lux-marble-bg"></div>
               <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 260" preserveAspectRatio="none" fill="none">
                 <path d="M-10 210 C60 175 110 198 185 130 C250 72 315 88 415 24" stroke="${esc(col)}" stroke-width="1.35" stroke-opacity="0.72"/>
@@ -4353,6 +4519,7 @@
           }
           if (tex === 'gold-velvet') {
             return `<div class="post-fx-decor" aria-hidden="true">
+              ${texLayer}
               <div class="lux-pattern-layer lux-velvet-bg"></div>
               <div class="post-fx-washi-grain" style="opacity:0.10;"></div>
               <div class="lux-sheen-sweep"></div>
@@ -4360,11 +4527,12 @@
           }
           // Default: damask relief
           return `<div class="post-fx-decor" aria-hidden="true">
+            ${texLayer}
             <div class="lux-pattern-layer lux-damask-bg"></div>
             <div class="lux-sheen-sweep"></div>
           </div>`;
         }
-        return '';
+        return texLayer ? `<div class="post-fx-decor" aria-hidden="true">${texLayer}</div>` : '';
       }
 
       function renderPostEffectBadge(effectId, effectMeta) {
@@ -4446,7 +4614,7 @@
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-semibold truncate">${esc(w.city || '')}</span>
+                <span class="text-xs font-semibold truncate">${esc(window.sanitizePlaceName ? window.sanitizePlaceName(w.city || '') : (w.city || ''))}</span>
                 <span class="text-[10.5px] px-1.5 py-0.5 rounded-full border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${esc(wInfo.label)}</span>
               </div>
               <div class="flex items-center gap-2 text-[10.5px] mt-0.5 flex-wrap" style="color: var(--muted);">
@@ -4511,7 +4679,7 @@
         'theme-fx-iris-nebula',
         'theme-fx-amber-embers',
         'theme-fx-celadon-aurora',
-        'theme-fx-glacier-prism',
+        'theme-fx-sakura-morning',
         'theme-fx-nocturne-rose'
       ];
       let activeRenderedThemeFx = '';
@@ -4519,7 +4687,7 @@
       let fxCanvasParticles = [];
       let fxCanvasActiveMode = '';
       let fxCanvasGeneration = 0;
-      let fxPreviewSession = null; // { themeId, remaining, timerId }
+      let fxPreviewSession = null; // Unified 15-second preview: { kind: 'fx'|'theme'|'font', themeId, fontId, remaining, timerId }
 
       function stopThemeFxCanvas() {
         fxCanvasGeneration += 1;
@@ -4544,21 +4712,73 @@
             x: Math.random() * w,
             y: Math.random() * h,
             phase: Math.random() * Math.PI * 2,
-            twinkle: 0.015 + Math.random() * 0.03
+            twinkle: 0.014 + Math.random() * 0.028
           };
           if (fxId === 'forest-aurora') {
-            arr.push({ ...base, r: 1.4 + Math.random() * 2.6, vx: (Math.random() - 0.5) * 0.25, vy: 0.22 + Math.random() * 0.45, color: i % 3 === 0 ? '189,238,208' : '96,222,158' });
+            // (1) Arashiyama Hinoki: slender silver-green conifer needle motes drifting gently down
+            arr.push({
+              ...base,
+              r: 1.5 + Math.random() * 2.2,
+              vx: (Math.random() - 0.5) * 0.22,
+              vy: 0.24 + Math.random() * 0.42,
+              needle: i % 2 === 0,
+              rot: -0.6 + Math.random() * 1.2,
+              vrot: (Math.random() - 0.5) * 0.01,
+              color: i % 3 === 0 ? '196,240,214' : '112,224,166'
+            });
           } else if (fxId === 'iris-nebula') {
-            arr.push({ ...base, r: 1.2 + Math.random() * 2.4, vx: (Math.random() - 0.5) * 0.2, vy: -0.15 - Math.random() * 0.28, star: i % 3 === 0, color: i % 2 === 0 ? '218,202,255' : '168,128,242' });
+            // (2) Smoked Iris: fine amethyst powder mist motes & hovering micro-crystals (zero white flash)
+            arr.push({
+              ...base,
+              r: 1.1 + Math.random() * 2.2,
+              vx: (Math.random() - 0.5) * 0.16,
+              vy: (Math.random() - 0.5) * 0.20,
+              star: i % 3 === 0,
+              mist: i % 3 !== 0,
+              color: i % 2 === 0 ? '210,194,248' : '156,118,228'
+            });
           } else if (fxId === 'amber-embers') {
-            arr.push({ ...base, r: 1.3 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 0.42, vy: -0.45 - Math.random() * 0.85, color: i % 3 === 0 ? '255,222,138' : i % 2 === 0 ? '248,158,72' : '226,98,54' });
+            // (3) Sandalwood Amber: warm gold & copper embers rising upward like burning rosewood
+            arr.push({
+              ...base,
+              r: 1.3 + Math.random() * 2.6,
+              vx: (Math.random() - 0.5) * 0.36,
+              vy: -0.48 - Math.random() * 0.82,
+              ember: true,
+              color: i % 3 === 0 ? '255,224,142' : i % 2 === 0 ? '248,162,76' : '226,102,54'
+            });
           } else if (fxId === 'celadon-aurora') {
-            arr.push({ ...base, r: 2.2 + Math.random() * 4.4, vx: (Math.random() - 0.5) * 0.22, vy: -0.30 - Math.random() * 0.52, bubble: true, color: i % 2 === 0 ? '164,236,246' : '94,200,214' });
-          } else if (fxId === 'glacier-prism') {
-            arr.push({ ...base, r: 2.2 + Math.random() * 3.4, vx: 0.24 + Math.random() * 0.34, vy: 0.32 + Math.random() * 0.50, petal: i % 2 === 0, rot: Math.random() * Math.PI, vrot: (Math.random() - 0.5) * 0.025, color: i % 2 === 0 ? '130,179,172' : '232,172,216' });
+            // (4) Sea Mist Celadon: fine translucent pearl bubbles drifting upward
+            arr.push({
+              ...base,
+              r: 2.0 + Math.random() * 4.2,
+              vx: (Math.random() - 0.5) * 0.20,
+              vy: -0.28 - Math.random() * 0.48,
+              bubble: true,
+              color: i % 2 === 0 ? '170,238,248' : '92,198,214'
+            });
+          } else if (fxId === 'sakura-morning') {
+            // (5) Sakura White Tea: blush-pink & pearlescent sakura petals drifting diagonally down-right
+            arr.push({
+              ...base,
+              r: 2.6 + Math.random() * 3.2,
+              vx: 0.32 + Math.random() * 0.42,
+              vy: 0.36 + Math.random() * 0.52,
+              petal: true,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.032,
+              color: i % 3 === 0 ? '246,184,214' : i % 2 === 0 ? '238,162,198' : '130,179,172'
+            });
           } else {
-            // nocturne-rose
-            arr.push({ ...base, r: 1.4 + Math.random() * 2.8, vx: (Math.random() - 0.5) * 0.30, vy: 0.34 + Math.random() * 0.62, star: i % 4 === 0, color: i % 2 === 0 ? '248,202,134' : '232,84,132' });
+            // (6) Nocturne Rose: falling deep crimson & dark-gold rose stardust rain
+            arr.push({
+              ...base,
+              r: 1.4 + Math.random() * 2.7,
+              vx: (Math.random() - 0.5) * 0.26,
+              vy: 0.38 + Math.random() * 0.64,
+              star: i % 3 === 0,
+              color: i % 2 === 0 ? '236,186,118' : '216,66,112'
+            });
           }
         }
         return arr;
@@ -4604,12 +4824,12 @@
           for (let i = 0; i < fxCanvasParticles.length; i++) {
             const p = fxCanvasParticles[i];
             p.phase += p.twinkle;
-            p.x += p.vx + Math.sin(p.phase) * 0.18;
+            p.x += p.vx + Math.sin(p.phase) * 0.16;
             p.y += p.vy;
-            if (p.y < -16) { p.y = h + 12; p.x = Math.random() * w; }
-            if (p.y > h + 16) { p.y = -12; p.x = Math.random() * w; }
-            if (p.x < -16) p.x = w + 12;
-            if (p.x > w + 16) p.x = -12;
+            if (p.y < -18) { p.y = h + 14; p.x = Math.random() * w; }
+            if (p.y > h + 18) { p.y = -14; p.x = Math.random() * w; }
+            if (p.x < -18) p.x = w + 14;
+            if (p.x > w + 18) p.x = -14;
 
             const alpha = 0.28 + 0.54 * (0.5 + 0.5 * Math.sin(p.phase));
             if (p.bubble) {
@@ -4624,16 +4844,38 @@
               ctx.arc(p.x - p.r * 0.32, p.y - p.r * 0.32, Math.max(0.7, p.r * 0.24), 0, Math.PI * 2);
               ctx.fillStyle = `rgba(255,255,255,${(alpha * 0.85).toFixed(2)})`;
               ctx.fill();
-            } else if (p.petal) {
+            } else if (p.needle) {
               p.rot += p.vrot;
               ctx.save();
               ctx.translate(p.x, p.y);
               ctx.rotate(p.rot);
               ctx.beginPath();
-              ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(${p.color},${(alpha * 0.55).toFixed(2)})`;
+              ctx.ellipse(0, 0, p.r * 2.4, p.r * 0.38, 0, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(${p.color},${(alpha * 0.72).toFixed(2)})`;
               ctx.fill();
               ctx.restore();
+            } else if (p.petal) {
+              p.rot += p.vrot;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              const s = p.r;
+              ctx.beginPath();
+              ctx.moveTo(0, -s * 1.25);
+              ctx.bezierCurveTo(s * 1.25, -s * 0.85, s * 1.15, s * 0.75, 0, s * 1.15);
+              ctx.bezierCurveTo(-s * 1.15, s * 0.75, -s * 1.25, -s * 0.85, 0, -s * 1.25);
+              ctx.fillStyle = `rgba(${p.color},${(alpha * 0.56).toFixed(2)})`;
+              ctx.fill();
+              ctx.restore();
+            } else if (p.ember) {
+              const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
+              grad.addColorStop(0, `rgba(255,244,210,${Math.min(1, alpha + 0.14).toFixed(2)})`);
+              grad.addColorStop(0.45, `rgba(${p.color},${alpha.toFixed(2)})`);
+              grad.addColorStop(1, `rgba(${p.color},0)`);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+              ctx.fillStyle = grad;
+              ctx.fill();
             } else if (p.star) {
               ctx.save();
               ctx.translate(p.x, p.y);
@@ -4645,13 +4887,13 @@
               ctx.moveTo(0, -len); ctx.lineTo(0, len);
               ctx.stroke();
               ctx.beginPath();
-              ctx.arc(0, 0, p.r * 0.65, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(255,255,255,${Math.min(1, alpha + 0.15).toFixed(2)})`;
+              ctx.arc(0, 0, p.r * 0.6, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255,255,255,${Math.min(0.95, alpha + 0.12).toFixed(2)})`;
               ctx.fill();
               ctx.restore();
             } else {
               const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.6);
-              grad.addColorStop(0, `rgba(${p.color},${alpha.toFixed(2)})`);
+              grad.addColorStop(0, `rgba(${p.color},${(alpha * (p.mist ? 0.68 : 1)).toFixed(2)})`);
               grad.addColorStop(1, `rgba(${p.color},0)`);
               ctx.beginPath();
               ctx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
@@ -4687,14 +4929,16 @@
             stage.innerHTML = `<div class="tfx-ember-sanctuary-a"></div><div class="tfx-ember-sanctuary-b"></div>`;
           } else if (fxId === 'celadon-aurora') {
             stage.innerHTML = `<div class="tfx-celadon-caustic-a"></div><div class="tfx-celadon-caustic-b"></div>`;
-          } else if (fxId === 'glacier-prism') {
-            stage.innerHTML = `<div class="tfx-prism-beam-a"></div><div class="tfx-prism-beam-b"></div>`;
+          } else if (fxId === 'sakura-morning') {
+            stage.innerHTML = `<div class="tfx-sakura-beam-a"></div><div class="tfx-sakura-beam-b"></div>`;
           } else if (fxId === 'nocturne-rose') {
             stage.innerHTML = `<div class="tfx-rose-velvet-a"></div><div class="tfx-rose-velvet-b"></div>`;
           }
         }
         startThemeFxCanvas(fxId);
       }
+
+      const PREVIEW_DURATION_SEC = 15;
 
       function clearFxPreviewTimer() {
         if (fxPreviewSession && fxPreviewSession.timerId) {
@@ -4705,29 +4949,30 @@
 
       function stopThemeFxPreview(showEndedNotice) {
         clearFxPreviewTimer();
-        const wasNonPro = state.plan !== 'pro';
-        if (wasNonPro) {
-          state.previewThemeId = null;
-        }
+        state.previewThemeId = null;
+        state.previewFontId = null;
         applyActiveTheme();
         renderApp();
-        if (showEndedNotice && wasNonPro) {
+        if (showEndedNotice) {
           showToast(t().fxPreviewEndedToast);
         }
       }
 
-      function startThemeFxPreview(themeId) {
+      function startTimedPreview(opts) {
         clearFxPreviewTimer();
-        state.previewThemeId = themeId;
+        const kind = opts.kind || 'fx'; // 'fx' | 'theme' | 'font'
+        state.previewThemeId = opts.themeId || null;
+        state.previewFontId = opts.fontId || null;
         fxPreviewSession = {
-          themeId,
-          remaining: 10,
+          kind,
+          themeId: opts.themeId || null,
+          fontId: opts.fontId || null,
+          remaining: PREVIEW_DURATION_SEC,
           timerId: null
         };
         applyActiveTheme();
         renderApp();
-        const th = getThemeById(themeId);
-        showToast(`✨ ${getThemeLabel(th)} · ${getThemeFxLabel(th)}（10s）`);
+        if (opts.toastText) showToast(opts.toastText);
         fxPreviewSession.timerId = setInterval(() => {
           if (!fxPreviewSession) return;
           fxPreviewSession.remaining -= 1;
@@ -4739,18 +4984,45 @@
           if (pill) pill.textContent = `${fxPreviewSession.remaining}s`;
         }, 1000);
       }
+
+      function startThemeFxPreview(themeId) {
+        const th = getThemeById(themeId);
+        startTimedPreview({
+          kind: 'fx',
+          themeId,
+          toastText: `✨ ${getThemeLabel(th)} · ${getThemeFxLabel(th)}（${PREVIEW_DURATION_SEC}s）`
+        });
+      }
+      function startThemeFullPreview(themeId) {
+        const th = getThemeById(themeId);
+        startTimedPreview({
+          kind: 'theme',
+          themeId,
+          toastText: `${t().previewing(getThemeLabel(th))}（${PREVIEW_DURATION_SEC}s）`
+        });
+      }
+      function startFontPreview(fontId) {
+        const fObj = getSiteFontById(fontId);
+        startTimedPreview({
+          kind: 'font',
+          fontId,
+          toastText: `Aa ${getSiteFontLabel(fObj)}（${PREVIEW_DURATION_SEC}s）`
+        });
+      }
       window.startThemeFxPreview = startThemeFxPreview;
+      window.startThemeFullPreview = startThemeFullPreview;
+      window.startFontPreview = startFontPreview;
 
       /* Unified Single Theme Renderer — ALL 8 themes (darkroom, ivory-mono, 6 salon themes + custom)
          Always executes the exact same 3 steps:
          (1) Stop & clear old particle animation + preview timer (when not previewing)
          (2) Overwrite unified root CSS variables (--bg-main, --bg-card, --text-primary, --text-muted, --accent, --border-color + legacy tokens)
-         (3) Launch ONE single particle/FX layer ONLY if theme has fxId AND (Pro or 10s preview) AND FX toggle is ON */
+         (3) Launch ONE single particle/FX layer ONLY if theme has fxId AND (Pro or 15s FX preview) AND FX toggle is ON */
       function applyTheme(themeId, opts = {}) {
         const isPreview = Boolean(opts.isPreview);
         const isFxPreview = Boolean(opts.isFxPreview);
 
-        // Step (1): Always stop & wipe old particle loop & DOM stage first; clear 10s timer if committing a theme
+        // Step (1): Always stop & wipe old particle loop & DOM stage first; clear timer if committing a theme
         stopThemeFxCanvas();
         const stage = document.getElementById('theme-fx-stage');
         THEME_FX_CLASSES.forEach((cls) => document.body.classList.remove(cls));
@@ -4788,44 +5060,174 @@
 
       function applyActiveTheme() {
         const effectiveId = state.previewThemeId || state.themeId || 'darkroom';
-        const inFxPreview = Boolean(fxPreviewSession && state.previewThemeId === fxPreviewSession.themeId);
+        const inFxPreview = Boolean(fxPreviewSession && fxPreviewSession.kind === 'fx' && state.previewThemeId === fxPreviewSession.themeId);
+        const inFontPreview = Boolean(fxPreviewSession && fxPreviewSession.kind === 'font' && state.previewFontId === fxPreviewSession.fontId);
+        const inAnyPreview = Boolean(state.previewThemeId || state.previewFontId);
+
         applyTheme(effectiveId, {
-          isPreview: Boolean(state.previewThemeId),
+          isPreview: Boolean(state.previewThemeId || inFontPreview),
           isFxPreview: inFxPreview
         });
 
-        // Theme Preview / 10-Second FX Preview Sticky Control Bar
+        // Apply active or previewed site typography
+        const effectiveFont = state.previewFontId || (state.plan === 'pro' ? state.siteFontId : 'sans-cool') || 'sans-cool';
+        applySiteFont(effectiveFont);
+
+        // Unified 15-Second Preview Sticky Control Bar
         const bar = document.getElementById('theme-preview-bar');
         const countPill = document.getElementById('preview-countdown-pill');
         const barIcon = document.getElementById('preview-bar-icon');
-        if (state.previewThemeId) {
-          const pTh = getThemeById(state.previewThemeId);
+        if (inAnyPreview) {
           const L = t();
           bar.classList.remove('hidden');
-          if (inFxPreview) {
-            if (barIcon) barIcon.textContent = '✨';
-            document.getElementById('preview-bar-label').textContent = `${getThemeLabel(pTh)} · ${getThemeFxLabel(pTh)}`;
-            if (countPill) {
-              countPill.classList.remove('hidden');
-              countPill.textContent = `${fxPreviewSession.remaining}s`;
-            }
+          const secLeft = fxPreviewSession ? fxPreviewSession.remaining : PREVIEW_DURATION_SEC;
+          if (countPill) {
+            countPill.classList.remove('hidden');
+            countPill.textContent = `${secLeft}s`;
+          }
+          if (inFontPreview) {
+            const fObj = getSiteFontById(state.previewFontId);
+            if (barIcon) barIcon.textContent = 'Aa';
+            document.getElementById('preview-bar-label').textContent = `${L.fontSection}：${getSiteFontLabel(fObj)}`;
             document.getElementById('preview-bar-hint').textContent = '';
-            document.getElementById('preview-apply-btn').textContent = state.plan === 'pro' ? L.applyTheme : L.fxPreviewUpgradeBtn;
+            document.getElementById('preview-apply-btn').textContent = (fObj.tier === 'free' || state.plan === 'pro') ? L.fontApplyBtn : L.fxPreviewUpgradeBtn;
             document.getElementById('preview-exit-btn').textContent = L.exitPreview;
           } else {
-            if (barIcon) barIcon.textContent = '👁';
-            if (countPill) countPill.classList.add('hidden');
-            document.getElementById('preview-bar-label').textContent = L.previewing(getThemeLabel(pTh));
-            document.getElementById('preview-bar-hint').textContent = '· ' + L.previewHint;
-            const canApply = canUseTheme(pTh);
-            document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.themeUpgradeGuide;
-            document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+            const pTh = getThemeById(state.previewThemeId);
+            if (inFxPreview) {
+              if (barIcon) barIcon.textContent = '✨';
+              document.getElementById('preview-bar-label').textContent = `${getThemeLabel(pTh)} · ${getThemeFxLabel(pTh)}`;
+              document.getElementById('preview-bar-hint').textContent = '';
+              document.getElementById('preview-apply-btn').textContent = state.plan === 'pro' ? L.applyTheme : L.fxPreviewUpgradeBtn;
+              document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+            } else {
+              if (barIcon) barIcon.textContent = '👁';
+              document.getElementById('preview-bar-label').textContent = L.previewing(getThemeLabel(pTh));
+              document.getElementById('preview-bar-hint').textContent = '· ' + L.previewHint;
+              const canApply = canUseTheme(pTh);
+              document.getElementById('preview-apply-btn').textContent = canApply ? L.applyTheme : L.themeUpgradeGuide;
+              document.getElementById('preview-exit-btn').textContent = L.exitPreview;
+            }
           }
         } else {
           bar.classList.add('hidden');
           if (countPill) countPill.classList.add('hidden');
         }
       }
+
+      /* Cross-Device Kōdō Pronunciation Engine:
+         1) Synchronously unlock/resume AudioContext inside user tap
+         2) Play built-in <audio> (.m4a + .wav sources)
+         3) Lightweight Web Audio dual-tone harmonic fallback + ja-JP SpeechSynthesis tertiary fallback
+         4) Explicit visible toast if audio cannot be played */
+      let sharedKodoAudioCtx = null;
+      function unlockKodoAudioContext() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!sharedKodoAudioCtx) sharedKodoAudioCtx = new AC();
+          if (sharedKodoAudioCtx.state === 'suspended') {
+            sharedKodoAudioCtx.resume().catch(() => {});
+          }
+          return sharedKodoAudioCtx;
+        } catch (_e) {
+          return null;
+        }
+      }
+
+      function playWebAudioChimeFallback(setWave) {
+        try {
+          const ctx = unlockKodoAudioContext();
+          if (!ctx) return false;
+          const now = ctx.currentTime;
+          const playTone = (freq, start, dur) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + dur + 0.02);
+          };
+          // Gentle two-syllable cadence mirroring Kō-dō (こう・どう)
+          playTone(392, now, 0.28);
+          playTone(329.63, now + 0.26, 0.34);
+          setWave(true);
+          setTimeout(() => setWave(false), 640);
+          return true;
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function playKodoPronunciation(triggerBtn) {
+        // Step 1: Synchronously unlock AudioContext on click gesture (iOS / Safari / Chrome requirement)
+        unlockKodoAudioContext();
+
+        const setWave = (playing) => {
+          document.querySelectorAll('[data-kodo-pronounce]').forEach((el) => {
+            el.classList.toggle('is-playing', Boolean(playing) && (!triggerBtn || el === triggerBtn));
+          });
+        };
+
+        const runFallbacks = () => {
+          const playedTone = playWebAudioChimeFallback(setWave);
+          let spoke = false;
+          if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+            try {
+              const synth = window.speechSynthesis;
+              synth.cancel();
+              const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
+              const jaVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('ja'));
+              const utter = new SpeechSynthesisUtterance('こうどう');
+              utter.lang = 'ja-JP';
+              if (jaVoice) utter.voice = jaVoice;
+              utter.rate = 0.88;
+              utter.onstart = () => setWave(true);
+              utter.onend = () => setWave(false);
+              utter.onerror = () => {
+                setWave(false);
+                if (!playedTone) {
+                  showToast('🔊 無法播放語音，請確認裝置未靜音（Kōdō 日語讀音：こうどう）');
+                }
+              };
+              synth.speak(utter);
+              spoke = true;
+            } catch (_e) {}
+          }
+          if (!playedTone && !spoke) {
+            setWave(false);
+            showToast('🔊 無法播放語音，請確認裝置未靜音（Kōdō 日語讀音：こうどう）');
+          }
+        };
+
+        const audioEl = document.getElementById('kodo-pronounce-audio');
+        if (audioEl) {
+          try {
+            audioEl.pause();
+            audioEl.currentTime = 0;
+            audioEl.onplaying = () => setWave(true);
+            audioEl.onended = () => setWave(false);
+            audioEl.onpause = () => setWave(false);
+            audioEl.onerror = () => runFallbacks();
+            setWave(true);
+            const p = audioEl.play();
+            if (p && typeof p.then === 'function') {
+              p.catch(() => runFallbacks());
+            }
+            return;
+          } catch (_e) {
+            runFallbacks();
+            return;
+          }
+        }
+        runFallbacks();
+      }
+      window.playKodoPronunciation = playKodoPronunciation;
 
       /* ======================================================================
          6. Real Async 1-Click Translation Engine (Pre-cached + Live API + Glossary Fallback)
@@ -5019,6 +5421,8 @@
         if (langSel) langSel.value = state.lang;
         const brandSubEl = document.getElementById('header-brand-sub');
         if (brandSubEl) brandSubEl.textContent = L.brandSub;
+        const aboutKodoLbl = document.getElementById('nav-about-kodo-label');
+        if (aboutKodoLbl && L.aboutKodoBtn) aboutKodoLbl.textContent = L.aboutKodoBtn;
         const fTitle = document.getElementById('footer-brand-title');
         if (fTitle) fTitle.textContent = `Kōdō Scent Forum · ${L.brandSub}`;
         const fPhil = document.getElementById('footer-brand-philosophy');
@@ -5203,13 +5607,14 @@
         const boardPlaceholder = (L.searchBoardPlaceholders && L.searchBoardPlaceholders[state.board]) || L.searchPlaceholder;
 
         html += `
-        <div class="flex items-center gap-2">
-          <div class="relative flex-1">
+        <form id="forum-search-form" class="flex items-center gap-1.5">
+          <div class="relative flex-1 min-w-0">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
             <input id="forum-search-input" type="search" value="${esc(curBoardQuery)}" placeholder="${esc(boardPlaceholder)}" class="input-darkroom w-full pl-8 pr-3 py-2 text-xs" />
           </div>
+          <button id="forum-search-btn" type="submit" class="btn-ghost px-3 py-2 text-xs shrink-0">${esc(L.searchActionBtn || '查詢')}</button>
           <button id="open-new-post-btn" type="button" class="btn-primary px-3.5 py-2 text-xs shrink-0">${esc(L.newPostBtn)}</button>
-        </div>`;
+        </form>`;
 
         html += `
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
@@ -5535,7 +5940,12 @@
             const fxStyle = getPostEffectStyle(item.effect, item.effectMeta);
             const noteDisp = getSotdDisplayNote(item);
             const sotdPhotos = getItemPhotos(item);
-            cardsHtml += `<article class="card-darkroom p-4 ${fxClass}" style="${fxStyle}">
+            const styleCls = item.stylePreset === 'editorial'
+              ? 'sotd-style-editorial'
+              : item.stylePreset === 'poetic'
+              ? 'sotd-style-poetic'
+              : 'sotd-style-standard';
+            cardsHtml += `<article class="card-darkroom p-4 ${fxClass} ${styleCls}" style="${fxStyle}">
               ${renderPostEffectDecor(item.effect, item.effectMeta)}
               <div class="post-fx-body space-y-2.5">
               <div class="flex items-start justify-between gap-2">
@@ -5551,25 +5961,24 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] border" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">${item.sprays} sprays</span>
                   <button type="button" data-toggle-sotd-translate="${item.id}" class="px-2 py-0.5 rounded-full text-[10px] border" style="background: ${noteDisp.translated ? 'var(--accent-soft)' : 'var(--surface-2)'}; border-color: ${noteDisp.translated ? 'var(--accent)' : 'var(--border)'}; color: var(--text-soft);">${esc(noteDisp.translated ? L.showOriginalBtn : L.translateBtn)}</button>
                 </div>
               </div>
 
-              <div class="p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);">
+              <div class="sotd-fragrance-box p-3 rounded-xl border" style="background: var(--surface-2); border-color: var(--border);">
                 <div class="font-editorial text-[17px] font-semibold">${esc(item.fragrance)}</div>
                 ${item.layering ? `<div class="text-[11px] mt-0.5" style="color: var(--muted);">Layering: ${esc(item.layering)}</div>` : ''}
               </div>
 
-              ${item.weather ? renderWeatherMiniCard(item.weather, true) : ''}
+              ${item.weather && state.showSotdWeatherCards !== false ? renderWeatherMiniCard(item.weather, true) : ''}
 
-              <p class="text-[13px] leading-relaxed" style="color: var(--text-soft);">${esc(noteDisp.note)}</p>
+              <p class="sotd-note-text text-[13px] leading-relaxed" style="color: var(--text-soft);">${esc(noteDisp.note)}</p>
 
               ${sotdPhotos.length ? renderPortraitPhotoCarousel('sotd-' + item.id, sotdPhotos, item.fragrance) : ''}
 
               <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border);">
                 ${renderHeartButtonHtml('sotd', item.id, item.liked, item.likes)}
-                <span class="text-[10.5px]" style="color: var(--muted);">Public SOTD</span>
+                <span class="text-[10.5px]" style="color: var(--muted);">SOTD</span>
               </div>
               </div>
             </article>`;
@@ -5584,16 +5993,20 @@
           cardsHtml = `<div class="card-darkroom p-8 text-center text-xs" style="color: var(--muted);">${esc(L.sotdEmpty)}</div>`;
         }
 
+        const showWeatherWall = state.showSotdWeatherCards !== false;
         return `
         <section class="card-darkroom p-4 space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">PUBLIC SCENT WALL</div>
+              <div class="text-[10px] uppercase tracking-[0.2em]" style="color: var(--muted);">SCENT OF THE DAY</div>
               <h2 class="font-editorial text-[21px] font-semibold leading-tight mt-0.5">${esc(L.sotdHeading)}</h2>
               <p class="text-xs mt-1" style="color: var(--muted);">${esc(L.sotdSub)}</p>
             </div>
           </div>
-          <button id="open-sotd-modal-btn" type="button" class="btn-primary w-full py-2.5 text-xs">${esc(L.sotdPublishBtn)}</button>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="open-sotd-modal-btn" type="button" class="btn-primary flex-1 py-2.5 text-xs">${esc(L.sotdPublishBtn)}</button>
+            <button id="sotd-wall-weather-toggle" type="button" class="btn-ghost px-3 py-2 text-[11px] shrink-0" style="border-color: ${showWeatherWall ? 'var(--border-strong)' : 'var(--accent)'}; color: ${showWeatherWall ? 'var(--text-soft)' : 'var(--accent)'};">${esc(showWeatherWall ? (L.sotdWallWeatherOn || '☁ 天氣卡：顯示中') : (L.sotdWallWeatherOff || '☁ 天氣卡：已隱藏（點此恢復）'))}</button>
+          </div>
         </section>
 
         <div class="space-y-3">${cardsHtml}</div>`;
@@ -5755,7 +6168,8 @@
          ====================================================================== */
       async function setGlobalDefaultLocation(placeObj, showFeedback) {
         if (!placeObj) return;
-        const cleanName = placeObj.name || placeObj.shortName || placeObj.nameEn || '';
+        const rawName = placeObj.name || placeObj.shortName || placeObj.nameEn || '';
+        const cleanName = window.sanitizePlaceName ? window.sanitizePlaceName(rawName) : rawName;
         state.weatherCity = {
           name: cleanName,
           nameEn: placeObj.nameEn || cleanName,
@@ -5820,7 +6234,8 @@
           : null;
 
         const targetDateForForm = state.calendarAddMode === 'tomorrow' ? tomorrowStr : todayStr;
-        const cityLabel = (state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name;
+        const rawCityLabel = (state.lang === 'en' || state.lang === 'ja') ? (city.nameEn || city.name) : city.name;
+        const cityLabel = window.sanitizePlaceName ? window.sanitizePlaceName(rawCityLabel) : rawCityLabel;
         const liveCardObj = wData && wData.current ? {
           city: cityLabel,
           temp: wData.current.temp,
@@ -6046,7 +6461,7 @@
                                     <span class="font-editorial text-[15px] font-semibold">${esc(s.fragrance)}</span>
                                     ${renderPostEffectBadge(s.effect, s.effectMeta)}
                                   </div>
-                                  <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${esc(formatPostTime(s.createdAt || s.time))} · ${s.sprays} sprays${s.layering ? ' · ' + esc(s.layering) : ''}</div>
+                                  <div class="text-[10.5px] mt-0.5" style="color: var(--muted);">${esc(formatPostTime(s.createdAt || s.time))}${s.layering ? ' · ' + esc(s.layering) : ''}</div>
                                 </div>
                               </div>
                               <p class="text-xs leading-relaxed line-clamp-2" style="color: var(--text-soft);">${esc(s.note)}</p>
@@ -6158,16 +6573,66 @@
         </div>`;
       }
 
+      function renderFontSelectorSection(L) {
+        const fonts = window.SITE_FONTS || [];
+        const isPro = state.plan === 'pro';
+        const activeFontId = isPro ? (state.siteFontId || 'sans-cool') : 'sans-cool';
+        const previewingFontId = state.previewFontId || null;
+        return `
+        <!-- 5b. Site Typography Selector (Free 15s Preview · Pro Permanent Apply) -->
+        <section class="card-darkroom p-4 space-y-3">
+          <div class="space-y-0.5">
+            <h2 class="text-sm font-semibold">Aa ${esc(L.fontSection || '全站字體設定')}</h2>
+            <p class="text-[11px] leading-relaxed" style="color: var(--muted);">${esc(L.fontSectionSub || '')}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            ${fonts
+              .map((f) => {
+                const isCur = activeFontId === f.id;
+                const isPrev = previewingFontId === f.id;
+                const locked = f.tier === 'pro' && !isPro;
+                const fName = getSiteFontLabel(f);
+                const fSample = (f.sample && (f.sample[state.lang] || f.sample.en || f.sample['zh-TW'])) || '';
+                return `<div class="p-3 rounded-xl border space-y-2 flex flex-col justify-between" style="background: var(--surface-2); border-color: ${isPrev || isCur ? 'var(--accent)' : 'var(--border)'};">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                      <span class="text-xs font-semibold" style="font-family: ${f.family};">${esc(fName)}</span>
+                      ${
+                        isCur
+                          ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded font-medium shrink-0" style="background: var(--accent); color: var(--accent-ink);">${esc(L.inUse)}</span>`
+                          : locked
+                          ? `<span class="text-[9px] px-1.5 py-0.5 rounded border shrink-0" style="border-color: var(--border); color: var(--muted);">🔒 PRO</span>`
+                          : ''
+                      }
+                    </div>
+                    <div class="text-[11px] leading-snug" style="color: var(--muted); font-family: ${f.family};">${esc(fSample)}</div>
+                  </div>
+                  <div class="flex flex-col gap-1.5 pt-1">
+                    <button type="button" data-preview-font="${f.id}" class="w-full py-1.5 rounded-lg text-[10.5px] font-medium border" style="background: ${isPrev ? 'var(--accent)' : 'var(--surface)'}; color: ${isPrev ? 'var(--accent-ink)' : 'var(--text)'}; border-color: var(--border-strong);">${isPrev && fxPreviewSession ? `Aa ${fxPreviewSession.remaining}s` : esc(L.fontPreviewBtn || '👁 15 秒預覽')}</button>
+                    ${
+                      !isCur
+                        ? `<button type="button" data-apply-font="${f.id}" class="w-full py-1 rounded-lg text-[10.5px]" style="background: var(--accent-soft); color: var(--text-soft);">${locked ? '🔒 ' + esc(L.themeUpgradeGuide) : esc(L.fontApplyBtn || '套用字體')}</button>`
+                        : ''
+                    }
+                  </div>
+                </div>`;
+              })
+              .join('')}
+          </div>
+        </section>`;
+      }
+
       function renderSettingsTab() {
         const L = t();
-        const defaultThemes = window.THEMES.filter((th) => th.tier === 'free');
-        const salonThemes = window.THEMES.filter((th) => th.tier !== 'free').map((th) => getThemeById(th.id));
+        const defaultThemes = window.THEMES.filter((th) => th.id === 'darkroom' || th.id === 'ivory-mono');
+        const salonThemes = window.THEMES.filter((th) => th.id !== 'darkroom' && th.id !== 'ivory-mono').map((th) => getThemeById(th.id));
         const customThemeObjs = getAllCustomThemeObjects();
         const activeThemeObj = getThemeById(state.previewThemeId || state.themeId);
         const activeFxName = getThemeFxLabel(activeThemeObj);
-        const activeLocName = (state.lang === 'en' || state.lang === 'ja')
+        const rawLocName = (state.lang === 'en' || state.lang === 'ja')
           ? (state.weatherCity.nameEn || state.weatherCity.name)
           : state.weatherCity.name;
+        const activeLocName = window.sanitizePlaceName ? window.sanitizePlaceName(rawLocName) : rawLocName;
         const isPro = state.plan === 'pro';
 
         return `
@@ -6217,11 +6682,14 @@
             <span id="global-loc-current-label" class="font-semibold truncate">📍 ${esc(activeLocName)}</span>
           </div>
 
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
-            <input id="global-loc-search-input" type="search" autocomplete="off" placeholder="${esc(L.locGlobalPh)}" class="input-darkroom w-full pl-8 pr-3 py-2.5 text-xs" />
+          <form id="global-loc-search-form" class="relative flex items-center gap-1.5">
+            <div class="relative flex-1 min-w-0">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color: var(--muted);">⌕</span>
+              <input id="global-loc-search-input" type="search" autocomplete="off" placeholder="${esc(L.locGlobalPh)}" class="input-darkroom w-full pl-8 pr-3 py-2.5 text-xs" />
+            </div>
+            <button id="global-loc-search-btn" type="submit" class="btn-primary px-3.5 py-2.5 text-xs shrink-0">${esc(L.searchActionBtn || '查詢')}</button>
             <div id="global-loc-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-30 max-h-60 overflow-y-auto rounded-xl border shadow-2xl" style="background: var(--surface); border-color: var(--border-strong);"></div>
-          </div>
+          </form>
 
           <div class="space-y-1.5">
             <div class="text-[10.5px]" style="color: var(--muted);">${esc(L.locQuickLabel)}</div>
@@ -6331,7 +6799,9 @@
           </div>
         </section>
 
-        <!-- 6. 52-Country & City Feed Filter (Plain Description + Popular Quick Bar) -->
+        ${renderFontSelectorSection(L)}
+
+        <!-- 6. 52-Country Feed Filter (Country-Only + Quick Shortcuts) -->
         <section id="settings-country-section" class="card-darkroom p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-sm font-semibold">🌐 ${esc(L.countrySection)}</h2>
@@ -6360,11 +6830,11 @@
           }
         </section>
 
-        <!-- 7. About Kōdō · Brand Manifesto Darkroom Card (with ja-JP Pronunciation Synthesis) -->
+        <!-- 7. About Kōdō · Brand Origin Darkroom Card (Cross-Device Pronunciation) -->
         <section id="kodo-brand-manifesto-card" class="card-darkroom p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[10px] uppercase tracking-[0.22em]" style="color: var(--muted);">${esc(L.kodoAboutHeader)}</span>
-            <button type="button" id="kodo-pronounce-btn" class="px-2.5 py-1 rounded-full text-[11px] font-medium border inline-flex items-center gap-1.5 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">
+            <button type="button" id="kodo-pronounce-btn" data-kodo-pronounce="card" class="px-2.5 py-1 rounded-full text-[11px] font-medium border inline-flex items-center gap-1.5 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">
               <span>${esc(L.kodoPronounceBtn)}</span>
               <span class="kodo-wave-bars" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
@@ -6377,9 +6847,11 @@
       function renderThemeCard(th, L) {
         const isCurrent = state.themeId === th.id;
         const isPreviewing = state.previewThemeId === th.id;
-        const isFxPreviewing = Boolean(fxPreviewSession && fxPreviewSession.themeId === th.id);
+        const isFxPreviewing = Boolean(fxPreviewSession && fxPreviewSession.kind === 'fx' && fxPreviewSession.themeId === th.id);
         const locked = !canUseTheme(th);
         const fxLabel = getThemeFxLabel(th);
+        const isSalonPreset = th.id !== 'darkroom' && th.id !== 'ivory-mono' && !th.isCustom;
+        const isPro = state.plan === 'pro';
 
         return `<div class="p-3 rounded-xl border space-y-2.5 flex flex-col justify-between" style="background: var(--surface-2); border-color: ${isPreviewing || isCurrent ? 'var(--accent)' : 'var(--border)'};">
           <div>
@@ -6392,7 +6864,7 @@
                   isCurrent
                     ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded font-medium" style="background: var(--accent); color: var(--accent-ink);">${esc(L.inUse)}</span>`
                     : locked
-                    ? `<span class="text-[9px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">🔒 ${th.tier === 'lite' ? 'LITE+' : 'PRO'}</span>`
+                    ? `<span class="text-[9px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">🔒 PRO</span>`
                     : ''
                 }
                 ${
@@ -6406,9 +6878,9 @@
             <div class="text-[10.5px] leading-snug mt-1" style="color: var(--muted);">${esc(getThemeDesc(th))}</div>
             ${
               fxLabel
-                ? `<div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] border max-w-full truncate" style="background: var(--surface); border-color: var(--border); color: ${state.plan === 'pro' ? 'var(--accent)' : 'var(--muted)'};">
-                    <span>${state.plan === 'pro' ? '✨' : '🔒'}</span>
-                    <span class="truncate">${esc(fxLabel)}${state.plan !== 'pro' ? ' · Pro' : ''}</span>
+                ? `<div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] border max-w-full truncate" style="background: var(--surface); border-color: var(--border); color: ${isPro ? 'var(--accent)' : 'var(--muted)'};">
+                    <span>${isPro ? '✨' : '🔒'}</span>
+                    <span class="truncate">${esc(fxLabel)}${!isPro ? ' · Pro' : ''}</span>
                   </div>`
                 : ''
             }
@@ -6423,11 +6895,11 @@
                 : ''
             }
             <button type="button" data-preview-theme="${th.id}" class="w-full py-1.5 rounded-lg text-[11px] font-medium border" style="background: ${isPreviewing && !isFxPreviewing ? 'var(--accent)' : 'var(--surface)'}; color: ${isPreviewing && !isFxPreviewing ? 'var(--accent-ink)' : 'var(--text)'}; border-color: var(--border-strong);">
-              ${esc(L.previewBtn)}
+              ${isPreviewing && !isFxPreviewing && fxPreviewSession ? `👁 ${fxPreviewSession.remaining}s` : esc(L.previewBtn)}
             </button>
             ${
-              th.tier !== 'free' && !th.isCustom
-                ? `<button type="button" data-tune-theme="${th.id}" class="w-full py-1 rounded-lg text-[10.5px] border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${esc(L.themeTuneBtn)}</button>`
+              isSalonPreset
+                ? `<button type="button" data-tune-theme="${th.id}" class="w-full py-1 rounded-lg text-[10.5px] border" style="background: var(--surface); border-color: var(--border); color: var(--text-soft);">${!isPro ? '🔒 ' : ''}${esc(L.themeTuneBtn)}${!isPro ? ' · Pro' : ''}</button>`
                 : ''
             }
             ${
@@ -6579,6 +7051,21 @@
                 ${item.tier === 'pro' ? `<span class="text-[9px] opacity-75">PRO</span>` : ''}
               </button>`;
             }).join('')}
+          </div>
+
+          <!-- Universal 3-Mode Texture Layer Picker (0 / Texture 1 / Texture 2) for EVERY Pro Post Effect -->
+          <div id="post-fx-texture-controls" class="${ef.id !== 'none' ? '' : 'hidden'} p-3 rounded-xl border space-y-1.5" style="background: var(--surface-2); border-color: var(--border);">
+            <div class="text-[10.5px] font-medium" style="color: var(--muted);">${esc(L.fxTextureModeLabel || '卡片紋理層次（低干擾）')}</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${(window.POST_FX_TEXTURES || [])
+                .map((tm) => {
+                  const curTm = (luxMeta && luxMeta.textureMode) ? String(luxMeta.textureMode) : '0';
+                  const active = curTm === String(tm.id);
+                  const tmName = (tm.name && (tm.name[state.lang] || tm.name.en || tm.name['zh-TW'])) || tm.id;
+                  return `<button type="button" data-pick-fx-texture-mode="${esc(tm.id)}" class="px-2 py-1.5 rounded-lg text-[10.5px] font-medium border text-center transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text-soft)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">${esc(tmName)}</button>`;
+                })
+                .join('')}
+            </div>
           </div>
 
           <!-- Luxury Relief Texture Sub-Controls (Visible when luxury-texture is chosen) -->
@@ -6852,7 +7339,32 @@
           return;
         }
 
-        /* --- Dedicated Country & City Filter Modal (Triggered from Top 🌐 Badge) --- */
+        /* --- About Kōdō Brand Origin Modal (Triggered from Header ⓘ 關於 Kōdō Button) --- */
+        if (activeModal.type === 'about-kodo') {
+          inner = `
+          <div class="p-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border);">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--muted);">${esc(L.kodoAboutHeader)}</span>
+            <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center shrink-0" style="border-color: var(--border);">✕</button>
+          </div>
+          <div class="p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="font-editorial text-2xl font-semibold tracking-wide" style="color: var(--text);">Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span></div>
+                <div class="text-xs mt-0.5" style="color: var(--muted);">香道 · ${esc(L.brandSub)}</div>
+              </div>
+              <button type="button" id="modal-kodo-pronounce-btn" data-kodo-pronounce="modal" class="px-3 py-1.5 rounded-full text-xs font-medium border inline-flex items-center gap-1.5 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text);">
+                <span>${esc(L.kodoPronounceBtn)}</span>
+                <span class="kodo-wave-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+              </button>
+            </div>
+            <div class="p-4 rounded-xl border text-[13px] leading-relaxed" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);">
+              「${esc(L.brandPhilosophy)}」
+            </div>
+            <button type="button" data-close-modal class="btn-primary w-full py-2.5 text-xs font-semibold">${esc(L.close)}</button>
+          </div>`;
+        }
+
+        /* --- Dedicated Country Filter Modal (Triggered from Top 🌐 Badge) --- */
         if (activeModal.type === 'country-filter') {
           inner = `
           <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border);">
@@ -6995,7 +7507,10 @@
           const editTarget = isEdit ? state.sotdPosts.find((s) => s.id === activeModal.sotdId) : null;
           const selFx = activeModal.selectedEffect != null ? activeModal.selectedEffect : (editTarget?.effect || 'none');
           if (!activeModal.effectMeta) {
-            activeModal.effectMeta = editTarget?.effectMeta ? { ...editTarget.effectMeta } : { texture: 'damask', color: '#d6b27c' };
+            activeModal.effectMeta = editTarget?.effectMeta ? { textureMode: '0', ...editTarget.effectMeta } : { texture: 'damask', color: '#d6b27c', textureMode: '0' };
+          }
+          if (!activeModal.sotdStyle) {
+            activeModal.sotdStyle = (editTarget && editTarget.stylePreset) || 'standard';
           }
           if (!Array.isArray(activeModal.uploadedPhotos)) {
             activeModal.uploadedPhotos = editTarget ? [...getItemPhotos(editTarget)] : [];
@@ -7004,7 +7519,8 @@
             if (editTarget?.weather) activeModal.sotdWeather = { ...editTarget.weather };
             else if (weatherState.data && weatherState.data.current) {
               const wc = state.weatherCity || {};
-              const cName = (state.lang === 'en' || state.lang === 'ja') ? (wc.nameEn || wc.name || '') : (wc.name || '');
+              const rawCName = (state.lang === 'en' || state.lang === 'ja') ? (wc.nameEn || wc.name || '') : (wc.name || '');
+              const cName = window.sanitizePlaceName ? window.sanitizePlaceName(rawCName) : rawCName;
               activeModal.sotdWeather = {
                 city: cName,
                 temp: weatherState.data.current.temp,
@@ -7020,36 +7536,55 @@
           const fxLocked = getPostEffectById(selFx).tier === 'pro' && state.plan !== 'pro';
           const curFrag = editTarget ? editTarget.fragrance : '';
           const curNote = editTarget ? editTarget.note : '';
+          const sotdStyleMap = L.sotdStyles || {
+            standard: { label: '簡約筆記', desc: '俐落單欄卡片' },
+            editorial: { label: '誌刊留白', desc: '左側細線引文框' },
+            poetic: { label: '嗅覺短箋', desc: '襯線字體排版' }
+          };
           inner = `
           <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--border);">
             <h3 class="text-sm font-semibold">${isEdit ? esc(L.sotdEditTitle) : esc(L.sotdPublishBtn)}</h3>
             <button type="button" data-close-modal class="w-7 h-7 rounded-full border text-xs flex items-center justify-center" style="border-color: var(--border);">✕</button>
           </div>
           <form id="create-sotd-form" novalidate class="p-4 space-y-3">
+            <!-- Step 1: Choose Layout & Copy Style Explicitly Before Publishing -->
+            <div class="p-3 rounded-xl border space-y-2" style="background: var(--surface-2); border-color: var(--border);">
+              <div class="text-[11px] font-medium" style="color: var(--text-soft);">✦ ${esc(L.sotdStyleLabel || '先選擇貼文版型與語氣樣式')}</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${['standard', 'editorial', 'poetic']
+                  .map((sk) => {
+                    const active = activeModal.sotdStyle === sk;
+                    const stInfo = sotdStyleMap[sk] || { label: sk, desc: '' };
+                    return `<button type="button" data-pick-sotd-style="${sk}" class="p-2 rounded-xl border text-left transition-all" style="background: ${active ? 'var(--accent)' : 'var(--surface)'}; color: ${active ? 'var(--accent-ink)' : 'var(--text)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">
+                      <div class="text-[11px] font-semibold leading-tight">${esc(stInfo.label)}</div>
+                      <div class="text-[9.5px] opacity-75 mt-0.5 leading-snug">${esc(stInfo.desc)}</div>
+                    </button>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
             <div>
               <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdFragrance)}</label>
               <input id="composer-title-input" name="fragrance" required type="text" value="${esc(curFrag)}" placeholder="${esc(L.sotdFragrancePh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
             </div>
-            <div class="grid grid-cols-3 gap-2">
-              <div class="col-span-2">
-                <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdLayering)}</label>
-                <input name="layering" type="text" value="${esc(editTarget?.layering || '')}" placeholder="${esc(L.sotdLayeringPh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdSprays)}</label>
-                <input name="sprays" type="number" min="1" max="20" value="${editTarget ? editTarget.sprays : 3}" class="input-darkroom w-full px-3 py-2 text-xs" />
-              </div>
+            <div>
+              <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdLayering)}</label>
+              <input name="layering" type="text" value="${esc(editTarget?.layering || '')}" placeholder="${esc(L.sotdLayeringPh)}" class="input-darkroom w-full px-3 py-2 text-xs" />
             </div>
             <div>
               <label class="block text-xs mb-1" style="color: var(--muted);">${esc(L.sotdNote)}</label>
               <textarea id="composer-body-input" name="note" required rows="3" placeholder="${esc(L.sotdNotePh)}" class="input-darkroom w-full px-3 py-2 text-xs">${esc(curNote)}</textarea>
             </div>
 
-            <!-- Live Open-Meteo Global Weather Picker for SOTD -->
+            <!-- Live Open-Meteo Global Weather Picker for SOTD (Reversible Remove / Restore) -->
             <div class="p-3 rounded-xl border space-y-2" style="background: var(--surface-2); border-color: var(--border);">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-[11px] font-medium" style="color: var(--text-soft);">☁ ${esc(L.sotdWeatherAttach)}</label>
-                ${activeModal.sotdWeather ? `<button type="button" id="sotd-clear-weather-btn" class="text-[10.5px] underline" style="color: var(--muted);">${esc(L.sotdWeatherClear)}</button>` : ''}
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="sotd-clear-weather-btn" class="${activeModal.sotdWeather ? '' : 'hidden'} text-[10.5px] underline" style="color: var(--muted);">${esc(L.sotdWeatherClear)}</button>
+                  <button type="button" id="sotd-restore-weather-btn" class="${!activeModal.sotdWeather && activeModal.stashedSotdWeather ? '' : 'hidden'} text-[10.5px] underline font-medium" style="color: var(--accent);">${esc(L.sotdWeatherRestore || '↩ 恢復天氣卡')}</button>
+                </div>
               </div>
               <div class="flex items-center gap-1.5">
                 <input id="sotd-weather-city-input" type="text" placeholder="${esc(L.calCityPlaceholder)}" class="input-darkroom flex-1 px-2.5 py-1.5 text-xs" />
@@ -7401,18 +7936,42 @@
           });
         });
 
-        // Forum Independent Per-Board Search
+        // Forum Independent Per-Board Search (Desktop IME-Safe compositionstart/compositionend + Explicit Search Button & Enter)
+        const searchForm = document.getElementById('forum-search-form');
         const searchInput = document.getElementById('forum-search-input');
-        if (searchInput) {
-          searchInput.addEventListener('input', (e) => {
-            if (!state.boardSearches) state.boardSearches = { all: '', review: '', layering: '', secondhand: '' };
-            state.boardSearches[state.board] = e.target.value;
-            renderApp();
+        const commitForumSearch = (val, keepFocus) => {
+          if (!state.boardSearches) state.boardSearches = { all: '', review: '', layering: '', secondhand: '' };
+          state.boardSearches[state.board] = val;
+          renderApp();
+          if (keepFocus) {
             const el = document.getElementById('forum-search-input');
             if (el) {
               el.focus();
               el.setSelectionRange(el.value.length, el.value.length);
             }
+          }
+        };
+        if (searchForm && searchInput) {
+          let forumImeComposing = false;
+          searchInput.addEventListener('compositionstart', () => { forumImeComposing = true; });
+          searchInput.addEventListener('compositionend', (e) => {
+            forumImeComposing = false;
+            commitForumSearch(e.target.value, true);
+          });
+          searchInput.addEventListener('input', (e) => {
+            if (forumImeComposing || e.isComposing) return;
+            commitForumSearch(e.target.value, true);
+          });
+          searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !forumImeComposing && !e.isComposing) {
+              e.preventDefault();
+              commitForumSearch(searchInput.value, false);
+            }
+          });
+          searchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (forumImeComposing) return;
+            commitForumSearch(searchInput.value, false);
           });
         }
 
@@ -7634,6 +8193,17 @@
         if (openSotdBtn) {
           openSotdBtn.addEventListener('click', () => openSotdModal());
         }
+        // SOTD Wall reversible weather card visibility toggle
+        const sotdWallWeatherToggle = document.getElementById('sotd-wall-weather-toggle');
+        if (sotdWallWeatherToggle) {
+          sotdWallWeatherToggle.addEventListener('click', () => {
+            state.showSotdWeatherCards = state.showSotdWeatherCards === false ? true : false;
+            saveState();
+            renderApp();
+            showToast(state.showSotdWeatherCards ? '☁ 已恢復顯示 SOTD 天氣卡' : '☁ 已隱藏 SOTD 天氣卡（隨時可按上方按鈕恢復）');
+          });
+        }
+
         main.querySelectorAll('[data-like-sotd]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const sid = btn.getAttribute('data-like-sotd');
@@ -7697,14 +8267,24 @@
         }
         const msgListSearch = document.getElementById('msg-list-search');
         if (msgListSearch) {
-          msgListSearch.addEventListener('input', (e) => {
-            state.messagesSearch = e.target.value;
+          let msgImeComposing = false;
+          const commitMsgSearch = (val) => {
+            state.messagesSearch = val;
             renderApp();
             const el = document.getElementById('msg-list-search');
             if (el) {
               el.focus();
               el.setSelectionRange(el.value.length, el.value.length);
             }
+          };
+          msgListSearch.addEventListener('compositionstart', () => { msgImeComposing = true; });
+          msgListSearch.addEventListener('compositionend', (e) => {
+            msgImeComposing = false;
+            commitMsgSearch(e.target.value);
+          });
+          msgListSearch.addEventListener('input', (e) => {
+            if (msgImeComposing || e.isComposing) return;
+            commitMsgSearch(e.target.value);
           });
         }
         main.querySelectorAll('[data-msg-open-chat]').forEach((btn) => {
@@ -8083,7 +8663,7 @@
           });
         }
 
-        // Theme live full-page preview, 10s FX preview, apply, Palette Tuner & Create Custom Theme
+        // Theme live 15-second preview, 15s FX preview, Font 15s preview & apply, Palette Tuner (Pro) & Create Custom Theme (Pro)
         main.querySelectorAll('[data-preview-fx-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-preview-fx-theme');
@@ -8092,79 +8672,41 @@
         });
         main.querySelectorAll('[data-preview-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (fxPreviewSession && fxPreviewSession.timerId) {
-              clearInterval(fxPreviewSession.timerId);
-              fxPreviewSession = null;
-            }
             const tid = btn.getAttribute('data-preview-theme');
-            state.previewThemeId = tid;
+            startThemeFullPreview(tid);
+          });
+        });
+        main.querySelectorAll('[data-preview-font]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const fid = btn.getAttribute('data-preview-font');
+            startFontPreview(fid);
+          });
+        });
+        main.querySelectorAll('[data-apply-font]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const fid = btn.getAttribute('data-apply-font');
+            const fObj = getSiteFontById(fid);
+            if (fObj.tier === 'pro' && state.plan !== 'pro') {
+              showToast(t().fontProLockHint);
+              startFontPreview(fid);
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+            clearFxPreviewTimer();
+            state.previewFontId = null;
+            state.siteFontId = fObj.id;
+            saveState();
             applyActiveTheme();
             renderApp();
-            showToast(t().previewing(getThemeLabel(getThemeById(tid))));
+            showToast(`✓ Aa ${getSiteFontLabel(fObj)}`);
           });
         });
 
-        // About Kōdō Pronunciation — Primary: Real Built-In <audio> (./assets/kodo-ja.m4a) + Wave Animation; Fallback: SpeechSynthesis
-        const pronounceBtn = document.getElementById('kodo-pronounce-btn');
-        if (pronounceBtn) {
-          pronounceBtn.addEventListener('click', () => {
-            const setWave = (playing) => {
-              const btnEl = document.getElementById('kodo-pronounce-btn');
-              if (btnEl) btnEl.classList.toggle('is-playing', Boolean(playing));
-            };
-
-            const fallbackToSpeech = () => {
-              if (
-                typeof window !== 'undefined' &&
-                'speechSynthesis' in window &&
-                typeof SpeechSynthesisUtterance !== 'undefined'
-              ) {
-                try {
-                  const synth = window.speechSynthesis;
-                  synth.cancel();
-                  const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
-                  const jaVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('ja'));
-                  const utter = new SpeechSynthesisUtterance('こうどう');
-                  utter.lang = 'ja-JP';
-                  if (jaVoice) utter.voice = jaVoice;
-                  utter.rate = 0.88;
-                  utter.onstart = () => setWave(true);
-                  utter.onend = () => setWave(false);
-                  utter.onerror = () => {
-                    setWave(false);
-                    showToast('🔊 Kōdō 日語讀音為「こうどう」（Kō-dō），請確認手機未靜音');
-                  };
-                  synth.speak(utter);
-                  return;
-                } catch (_e) {}
-              }
-              setWave(false);
-              showToast('🔊 Kōdō 日語讀音為「こうどう」（Kō-dō），請確認手機未靜音');
-            };
-
-            const audioEl = document.getElementById('kodo-pronounce-audio');
-            if (audioEl) {
-              try {
-                audioEl.pause();
-                audioEl.currentTime = 0;
-                audioEl.onplaying = () => setWave(true);
-                audioEl.onended = () => setWave(false);
-                audioEl.onpause = () => setWave(false);
-                audioEl.onerror = () => fallbackToSpeech();
-                setWave(true);
-                const playPromise = audioEl.play();
-                if (playPromise && typeof playPromise.then === 'function') {
-                  playPromise.catch(() => fallbackToSpeech());
-                }
-                return;
-              } catch (_e) {
-                fallbackToSpeech();
-                return;
-              }
-            }
-            fallbackToSpeech();
-          });
-        }
+        // About Kōdō Pronunciation (Settings Card — uses unified cross-device playKodoPronunciation)
+        main.querySelectorAll('[data-kodo-pronounce]').forEach((btn) => {
+          btn.addEventListener('click', () => playKodoPronunciation(btn));
+        });
         main.querySelectorAll('[data-apply-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-apply-theme');
@@ -8187,7 +8729,7 @@
         main.querySelectorAll('[data-tune-theme]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const tid = btn.getAttribute('data-tune-theme');
-            if (state.plan === 'free') {
+            if (state.plan !== 'pro') {
               showToast(t().themeLiteLockHint);
               const planSec = document.getElementById('settings-plan-section');
               if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8209,7 +8751,7 @@
         const openCreateThemeBtn = document.getElementById('open-create-theme-btn');
         if (openCreateThemeBtn) {
           openCreateThemeBtn.addEventListener('click', () => {
-            if (state.plan === 'free') {
+            if (state.plan !== 'pro') {
               showToast(t().themeLiteLockHint);
               const planSec = document.getElementById('settings-plan-section');
               if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8250,14 +8792,15 @@
         const cGrid = document.getElementById('country-list-grid');
         if (cGrid) bindCountryToggleButtons(cGrid);
 
-        // 100% Global Open-Meteo Geocoding Live Typeahead Search in 個人設定 (Zero Exposed Coordinates)
+        // 100% Global Open-Meteo + Taiwan Local Index Live Search (Desktop IME-Safe + Explicit Search Button & Enter)
+        const globalLocForm = document.getElementById('global-loc-search-form');
         const globalLocInput = document.getElementById('global-loc-search-input');
         const globalLocDrop = document.getElementById('global-loc-dropdown');
         let globalLocDebounce = null;
         if (globalLocInput && globalLocDrop) {
-          globalLocInput.addEventListener('input', (e) => {
-            const q = e.target.value.trim();
-            clearTimeout(globalLocDebounce);
+          let locImeComposing = false;
+          const executeGlobalLocSearch = async (rawQuery) => {
+            const q = String(rawQuery || '').trim();
             if (!q) {
               globalLocDrop.classList.add('hidden');
               globalLocDrop.innerHTML = '';
@@ -8265,35 +8808,67 @@
             }
             globalLocDrop.innerHTML = `<div class="px-3 py-2.5 text-xs" style="color: var(--muted);">${esc(t().locGlobalSearching)}</div>`;
             globalLocDrop.classList.remove('hidden');
-            globalLocDebounce = setTimeout(async () => {
-              const results = await window.searchWeatherCities(q, state.lang);
-              if (!results || !results.length) {
-                globalLocDrop.innerHTML = `<div class="px-3 py-2.5 text-xs" style="color: var(--muted);">${esc(t().locGlobalNoResult)}</div>`;
-                return;
-              }
-              globalLocDrop.innerHTML = results
-                .map(
-                  (r, idx) => `<button type="button" data-pick-global-loc="${idx}" class="w-full px-3 py-2.5 text-left text-xs flex items-center justify-between gap-2 border-b last:border-b-0 hover:opacity-90" style="border-color: var(--border); color: var(--text);">
-                    <span class="truncate">📍 ${esc(r.name)}</span>
-                    <span class="text-[10px] font-mono shrink-0" style="color: var(--muted);">${esc(r.country || '')}</span>
-                  </button>`
-                )
-                .join('');
-              globalLocDrop.querySelectorAll('[data-pick-global-loc]').forEach((btn) => {
-                btn.addEventListener('mousedown', async (ev) => {
-                  ev.preventDefault();
-                  const chosen = results[Number(btn.getAttribute('data-pick-global-loc'))];
-                  if (!chosen) return;
-                  globalLocDrop.classList.add('hidden');
-                  globalLocInput.value = '';
-                  await setGlobalDefaultLocation(chosen, true);
-                  renderApp();
-                });
+            const results = await window.searchWeatherCities(q, state.lang);
+            if (!results || !results.length) {
+              globalLocDrop.innerHTML = `<div class="px-3 py-2.5 text-xs" style="color: var(--muted);">${esc(t().locGlobalNoResult)}</div>`;
+              return;
+            }
+            globalLocDrop.innerHTML = results
+              .map(
+                (r, idx) => `<button type="button" data-pick-global-loc="${idx}" class="w-full px-3 py-2.5 text-left text-xs flex items-center justify-between gap-2 border-b last:border-b-0 hover:opacity-90" style="border-color: var(--border); color: var(--text);">
+                  <span class="truncate">📍 ${esc(r.name)}</span>
+                  <span class="text-[10px] font-mono shrink-0" style="color: var(--muted);">${esc(r.country || '')}</span>
+                </button>`
+              )
+              .join('');
+            globalLocDrop.querySelectorAll('[data-pick-global-loc]').forEach((btn) => {
+              btn.addEventListener('mousedown', async (ev) => {
+                ev.preventDefault();
+                const chosen = results[Number(btn.getAttribute('data-pick-global-loc'))];
+                if (!chosen) return;
+                globalLocDrop.classList.add('hidden');
+                globalLocInput.value = '';
+                await setGlobalDefaultLocation(chosen, true);
+                renderApp();
               });
-            }, 260);
+            });
+          };
+
+          globalLocInput.addEventListener('compositionstart', () => { locImeComposing = true; });
+          globalLocInput.addEventListener('compositionend', (e) => {
+            locImeComposing = false;
+            clearTimeout(globalLocDebounce);
+            executeGlobalLocSearch(e.target.value);
           });
+          globalLocInput.addEventListener('input', (e) => {
+            if (locImeComposing || e.isComposing) return;
+            const q = e.target.value.trim();
+            clearTimeout(globalLocDebounce);
+            if (!q) {
+              globalLocDrop.classList.add('hidden');
+              globalLocDrop.innerHTML = '';
+              return;
+            }
+            globalLocDebounce = setTimeout(() => executeGlobalLocSearch(q), 220);
+          });
+          if (globalLocForm) {
+            const locBtn = document.getElementById('global-loc-search-btn');
+            if (locBtn) {
+              locBtn.addEventListener('mousedown', (ev) => ev.preventDefault());
+            }
+            globalLocForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              if (locImeComposing) return;
+              clearTimeout(globalLocDebounce);
+              executeGlobalLocSearch(globalLocInput.value);
+            });
+          }
           globalLocInput.addEventListener('blur', () => {
-            setTimeout(() => globalLocDrop.classList.add('hidden'), 180);
+            setTimeout(() => {
+              const active = document.activeElement;
+              if (globalLocForm && active && globalLocForm.contains(active)) return;
+              globalLocDrop.classList.add('hidden');
+            }, 220);
           });
         }
         main.querySelectorAll('[data-global-quick-loc]').forEach((btn) => {
@@ -8359,6 +8934,9 @@
         root.querySelectorAll('[data-close-modal]').forEach((btn) => {
           btn.addEventListener('click', closeModal);
         });
+        root.querySelectorAll('[data-kodo-pronounce]').forEach((btn) => {
+          btn.addEventListener('click', () => playKodoPronunciation(btn));
+        });
 
         // Private Message Modal tabs, search, open chat, back & reply
         root.querySelectorAll('[data-dm-tab]').forEach((btn) => {
@@ -8399,14 +8977,24 @@
         }
         const dmSearchInput = document.getElementById('dm-list-search');
         if (dmSearchInput) {
-          dmSearchInput.addEventListener('input', (e) => {
-            activeModal.search = e.target.value;
+          let dmImeComposing = false;
+          const commitDmSearch = (val) => {
+            activeModal.search = val;
             renderModal();
             const el = document.getElementById('dm-list-search');
             if (el) {
               el.focus();
               el.setSelectionRange(el.value.length, el.value.length);
             }
+          };
+          dmSearchInput.addEventListener('compositionstart', () => { dmImeComposing = true; });
+          dmSearchInput.addEventListener('compositionend', (e) => {
+            dmImeComposing = false;
+            commitDmSearch(e.target.value);
+          });
+          dmSearchInput.addEventListener('input', (e) => {
+            if (dmImeComposing || e.isComposing) return;
+            commitDmSearch(e.target.value);
           });
         }
         root.querySelectorAll('[data-dm-open-chat]').forEach((btn) => {
@@ -8501,10 +9089,11 @@
         const modalCGrid = document.getElementById('modal-country-grid');
         if (modalCGrid) bindCountryToggleButtons(modalCGrid, true);
 
-        // Per-Post Visual Effect Live Picker (including Luxury Texture + Custom Color — zero input loss)
+        // Per-Post Visual Effect Live Picker (Universal 3-Mode Texture Layer + Luxury Texture + Custom Color — zero input loss)
         function updateComposerFxUI(effectId) {
           activeModal.selectedEffect = effectId;
-          if (!activeModal.effectMeta) activeModal.effectMeta = { texture: 'damask', color: '#d6b27c' };
+          if (!activeModal.effectMeta) activeModal.effectMeta = { texture: 'damask', color: '#d6b27c', textureMode: '0' };
+          if (!activeModal.effectMeta.textureMode) activeModal.effectMeta.textureMode = '0';
           const L = t();
           const ef = getPostEffectById(effectId);
           const locked = ef.tier === 'pro' && state.plan !== 'pro';
@@ -8514,6 +9103,15 @@
             pBtn.style.background = isSel ? 'var(--accent)' : 'var(--surface-2)';
             pBtn.style.color = isSel ? 'var(--accent-ink)' : 'var(--text-soft)';
             pBtn.style.borderColor = isSel ? 'var(--accent)' : 'var(--border)';
+          });
+
+          const texModeBox = document.getElementById('post-fx-texture-controls');
+          if (texModeBox) texModeBox.classList.toggle('hidden', effectId === 'none');
+          root.querySelectorAll('[data-pick-fx-texture-mode]').forEach((tmBtn) => {
+            const isSel = tmBtn.getAttribute('data-pick-fx-texture-mode') === String(activeModal.effectMeta.textureMode || '0');
+            tmBtn.style.background = isSel ? 'var(--accent)' : 'var(--surface)';
+            tmBtn.style.color = isSel ? 'var(--accent-ink)' : 'var(--text-soft)';
+            tmBtn.style.borderColor = isSel ? 'var(--accent)' : 'var(--border)';
           });
 
           const luxBox = document.getElementById('luxury-fx-controls');
@@ -8563,6 +9161,13 @@
         root.querySelectorAll('[data-pick-post-fx]').forEach((btn) => {
           btn.addEventListener('click', () => {
             updateComposerFxUI(btn.getAttribute('data-pick-post-fx'));
+          });
+        });
+        root.querySelectorAll('[data-pick-fx-texture-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!activeModal.effectMeta) activeModal.effectMeta = { texture: 'damask', color: '#d6b27c', textureMode: '0' };
+            activeModal.effectMeta.textureMode = btn.getAttribute('data-pick-fx-texture-mode') || '0';
+            updateComposerFxUI(activeModal.selectedEffect || 'none');
           });
         });
         root.querySelectorAll('[data-pick-lux-tex]').forEach((btn) => {
@@ -8741,7 +9346,9 @@
               }
 
               const selectedFx = (activeModal && activeModal.selectedEffect) || 'none';
-              const fxMeta = selectedFx === 'luxury-texture' ? { ...((activeModal && activeModal.effectMeta) || { texture: 'damask', color: '#D9B778' }) } : null;
+              const fxMeta = selectedFx !== 'none'
+                ? { texture: 'damask', color: '#D9B778', textureMode: '0', ...((activeModal && activeModal.effectMeta) || {}) }
+                : null;
               if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
                 showPostErr(L.fxProLockBanner);
                 return;
@@ -8823,7 +9430,8 @@
           try {
             const wData = await window.fetchWeeklyWeather(cityObj.lat, cityObj.lon);
             const cur = wData.current;
-            const cName = (state.lang === 'en' || state.lang === 'ja') ? (cityObj.nameEn || cityObj.name) : cityObj.name;
+            const rawCName = (state.lang === 'en' || state.lang === 'ja') ? (cityObj.nameEn || cityObj.name) : cityObj.name;
+            const cName = window.sanitizePlaceName ? window.sanitizePlaceName(rawCName) : rawCName;
             activeModal.sotdWeather = {
               city: cName,
               temp: cur.temp,
@@ -8832,7 +9440,12 @@
               wind: cur.wind != null ? cur.wind : 8,
               weatherCode: cur.weatherCode
             };
+            activeModal.stashedSotdWeather = { ...activeModal.sotdWeather };
             if (prevEl) prevEl.innerHTML = renderWeatherMiniCard(activeModal.sotdWeather, true);
+            const clrBtn = document.getElementById('sotd-clear-weather-btn');
+            const rstBtn = document.getElementById('sotd-restore-weather-btn');
+            if (clrBtn) clrBtn.classList.remove('hidden');
+            if (rstBtn) rstBtn.classList.add('hidden');
           } catch (_e) {
             if (prevEl) prevEl.innerHTML = `<div class="text-[11px] py-1" style="color: var(--muted);">${esc(t().weatherOffline)}</div>`;
           }
@@ -8866,8 +9479,11 @@
           }
         };
         if (sotdWeatherInp) {
+          let sotdWIme = false;
+          sotdWeatherInp.addEventListener('compositionstart', () => { sotdWIme = true; });
+          sotdWeatherInp.addEventListener('compositionend', () => { sotdWIme = false; });
           sotdWeatherInp.addEventListener('keydown', (ev) => {
-            if (ev.key === 'Enter') {
+            if (ev.key === 'Enter' && !sotdWIme && !ev.isComposing) {
               ev.preventDefault();
               runSotdWeatherSearch();
             }
@@ -8882,13 +9498,42 @@
             if (c) fetchAndAttachSotdWeather(c);
           });
         });
+        // SOTD Style-First Preset Picker (explicitly chosen before publishing)
+        root.querySelectorAll('[data-pick-sotd-style]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeModal.sotdStyle = btn.getAttribute('data-pick-sotd-style') || 'standard';
+            root.querySelectorAll('[data-pick-sotd-style]').forEach((b) => {
+              const isSel = b.getAttribute('data-pick-sotd-style') === activeModal.sotdStyle;
+              b.style.background = isSel ? 'var(--accent)' : 'var(--surface)';
+              b.style.color = isSel ? 'var(--accent-ink)' : 'var(--text)';
+              b.style.borderColor = isSel ? 'var(--accent)' : 'var(--border)';
+            });
+          });
+        });
+
         const sotdClearWBtn = document.getElementById('sotd-clear-weather-btn');
+        const sotdRestoreWBtn = document.getElementById('sotd-restore-weather-btn');
+        const syncSotdWeatherButtons = () => {
+          const prevEl = document.getElementById('sotd-weather-preview');
+          if (prevEl) prevEl.innerHTML = activeModal.sotdWeather ? renderWeatherMiniCard(activeModal.sotdWeather, true) : '';
+          if (sotdClearWBtn) sotdClearWBtn.classList.toggle('hidden', !activeModal.sotdWeather);
+          if (sotdRestoreWBtn) sotdRestoreWBtn.classList.toggle('hidden', Boolean(activeModal.sotdWeather) || !activeModal.stashedSotdWeather);
+        };
         if (sotdClearWBtn) {
           sotdClearWBtn.addEventListener('click', () => {
+            if (activeModal.sotdWeather) {
+              activeModal.stashedSotdWeather = { ...activeModal.sotdWeather };
+            }
             activeModal.sotdWeather = null;
-            const prevEl = document.getElementById('sotd-weather-preview');
-            if (prevEl) prevEl.innerHTML = '';
-            sotdClearWBtn.classList.add('hidden');
+            syncSotdWeatherButtons();
+          });
+        }
+        if (sotdRestoreWBtn) {
+          sotdRestoreWBtn.addEventListener('click', () => {
+            if (activeModal.stashedSotdWeather) {
+              activeModal.sotdWeather = { ...activeModal.stashedSotdWeather };
+            }
+            syncSotdWeatherButtons();
           });
         }
 
@@ -8911,8 +9556,8 @@
               if (errEl) errEl.classList.add('hidden');
               const fragrance = getFormFieldVal(formEl, 'fragrance');
               const layering = getFormFieldVal(formEl, 'layering');
-              const sprays = Number(getFormFieldVal(formEl, 'sprays')) || 2;
               const note = getFormFieldVal(formEl, 'note');
+              const stylePreset = (activeModal && activeModal.sotdStyle) || 'standard';
 
               if (!fragrance || !note) {
                 showSotdErr(L.sotdRequiredErr);
@@ -8920,7 +9565,9 @@
               }
 
               const selectedFx = (activeModal && activeModal.selectedEffect) || 'none';
-              const fxMeta = selectedFx === 'luxury-texture' ? { ...((activeModal && activeModal.effectMeta) || { texture: 'damask', color: '#D9B778' }) } : null;
+              const fxMeta = selectedFx !== 'none'
+                ? { texture: 'damask', color: '#D9B778', textureMode: '0', ...((activeModal && activeModal.effectMeta) || {}) }
+                : null;
               const photos = activeModal && Array.isArray(activeModal.uploadedPhotos) ? [...activeModal.uploadedPhotos] : [];
               if (getPostEffectById(selectedFx).tier === 'pro' && state.plan !== 'pro') {
                 showSotdErr(L.fxProLockBanner);
@@ -8931,7 +9578,7 @@
                 if (target) {
                   target.fragrance = fragrance;
                   target.layering = layering;
-                  target.sprays = sprays;
+                  target.stylePreset = stylePreset;
                   target.note = note;
                   target.effect = selectedFx;
                   target.effectMeta = fxMeta;
@@ -8952,6 +9599,7 @@
                 isMine: true,
                 effect: selectedFx,
                 effectMeta: fxMeta,
+                stylePreset,
                 author: (state.profile && state.profile.nickname) || '香友',
                 handle: (state.profile && state.profile.handle) || '@kodo_forum',
                 country: (state.weatherCity && state.weatherCity.country) || 'TW',
@@ -8959,7 +9607,6 @@
                 createdAt: Date.now(),
                 fragrance,
                 layering,
-                sprays,
                 note,
                 weather: (activeModal && activeModal.sotdWeather) || null,
                 photos,
@@ -9151,6 +9798,13 @@
         openModal({ type: 'country-filter', search: '' });
       });
 
+      const navAboutKodoBtn = document.getElementById('nav-about-kodo-btn');
+      if (navAboutKodoBtn) {
+        navAboutKodoBtn.addEventListener('click', () => {
+          openModal({ type: 'about-kodo' });
+        });
+      }
+
       const navThemeQuickBtn = document.getElementById('nav-theme-quick-toggle');
       if (navThemeQuickBtn) {
         navThemeQuickBtn.addEventListener('click', () => {
@@ -9194,13 +9848,6 @@
         const btn = e.target.closest('[data-tab]');
         if (!btn) return;
         const nextTab = btn.getAttribute('data-tab');
-        if (nextTab !== state.activeTab && document.body.classList.contains('theme-fx-iris-nebula')) {
-          const veil = document.getElementById('theme-tab-veil');
-          if (veil) {
-            veil.classList.add('is-flashing');
-            setTimeout(() => veil.classList.remove('is-flashing'), 280);
-          }
-        }
         state.activeTab = nextTab;
         if (state.activeTab === 'messages') {
           syncAdminMessagesIntoState(state, true);
@@ -9227,15 +9874,35 @@
         }
       });
 
-      // Sticky Theme Preview / 10-Second FX Preview Bar controls
+      // Unified 15-Second Preview Bar Controls (Theme / Theme FX / Site Font) + Manual Exit
       document.getElementById('preview-apply-btn').addEventListener('click', () => {
+        if (state.previewFontId) {
+          const fObj = getSiteFontById(state.previewFontId);
+          clearFxPreviewTimer();
+          if (fObj.tier === 'pro' && state.plan !== 'pro') {
+            state.previewFontId = null;
+            state.activeTab = 'settings';
+            applyActiveTheme();
+            renderApp();
+            showToast(t().fontProLockHint);
+            setTimeout(() => {
+              const planSec = document.getElementById('settings-plan-section');
+              if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+            return;
+          }
+          state.siteFontId = fObj.id;
+          state.previewFontId = null;
+          saveState();
+          applyActiveTheme();
+          showToast(`✓ Aa ${getSiteFontLabel(fObj)}`);
+          renderApp();
+          return;
+        }
         if (!state.previewThemeId) return;
         const th = getThemeById(state.previewThemeId);
-        const inFxPreview = Boolean(fxPreviewSession && fxPreviewSession.themeId === state.previewThemeId);
-        if (fxPreviewSession && fxPreviewSession.timerId) {
-          clearInterval(fxPreviewSession.timerId);
-          fxPreviewSession = null;
-        }
+        const inFxPreview = Boolean(fxPreviewSession && fxPreviewSession.kind === 'fx' && fxPreviewSession.themeId === state.previewThemeId);
+        clearFxPreviewTimer();
         if ((inFxPreview && state.plan !== 'pro') || !canUseTheme(th)) {
           state.previewThemeId = null;
           state.activeTab = 'settings';
@@ -9247,7 +9914,6 @@
             if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 80);
         } else {
-          clearFxPreviewTimer();
           state.themeId = th.id;
           state.previewThemeId = null;
           saveState();
@@ -9258,13 +9924,7 @@
       });
 
       document.getElementById('preview-exit-btn').addEventListener('click', () => {
-        if (fxPreviewSession && fxPreviewSession.timerId) {
-          clearInterval(fxPreviewSession.timerId);
-          fxPreviewSession = null;
-        }
-        state.previewThemeId = null;
-        applyActiveTheme();
-        renderApp();
+        stopThemeFxPreview(false);
       });
 
       // Delegated safety fallback ensuring "+ 發文" and "+ 發布今日 SOTD" ALWAYS open reliably
