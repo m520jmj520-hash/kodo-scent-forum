@@ -142,25 +142,37 @@ try {
 }
 
 check(
-  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與日語發音按鈕',
+  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與日語發音顯性提示',
   indexHtml.includes('>Kōdō Scent Forum</h1>') &&
     indexHtml.includes('<title>Kodo Scent Forum — 香道氣味論壇</title>') &&
     indexHtml.includes('id="kodo-brand-manifesto-card"') &&
     indexHtml.includes('Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道') &&
     indexHtml.includes('id="kodo-pronounce-btn"') &&
-    indexHtml.includes("utter.lang = 'ja-JP'")
+    indexHtml.includes("utter.lang = 'ja-JP'") &&
+    indexHtml.includes('synth.cancel()') &&
+    indexHtml.includes('utter.onerror') &&
+    indexHtml.includes('尚未偵測到日語語音包')
 );
 
 check(
-  '前台 4 處暗房廣告版位（僅 Free 顯示）與後台「📢 原生廣告版位管理」雙向同步完整',
+  '已徹底刪除底部導覽列上方固定推薦廣告（保留資訊流與日曆紀錄尾端版位）＋ 後台廣告管理同步',
   indexHtml.includes('SHARED_AD_CONFIG_KEY') &&
-    indexHtml.includes('id="global-bottom-ad-root"') &&
-    indexHtml.includes('function renderGlobalBottomAdStrip()') &&
-    indexHtml.includes('id="dismiss-global-bottom-ad"') &&
+    !indexHtml.includes('global-bottom-ad-root') &&
+    !indexHtml.includes('global-bottom-ad-strip') &&
+    !indexHtml.includes('renderGlobalBottomAdStrip') &&
+    !indexHtml.includes('dismiss-global-bottom-ad') &&
+    !adminHtml.includes('全站底部細條') &&
     adminHtml.includes('📢 原生廣告版位管理') &&
     adminHtml.includes('id="admin-toggle-ads-master"') &&
     adminHtml.includes('id="admin-ad-config-form"') &&
-    adminHtml.includes("kodo_ad_config_v1")
+    adminHtml.includes('kodo_ad_config_v1')
+);
+
+check(
+  '冷調暗房 ↔ 極簡白紙切換先 cancelAnimationFrame 清空粒子層且不覆寫原主題 ID',
+  indexHtml.includes('basePaperMode') &&
+    indexHtml.includes('fxCanvasGeneration') &&
+    indexHtml.includes('cancelAnimationFrame(fxCanvasRafId)')
 );
 
 // Check item 2, 3, 4, 5, 6, 7 regressions

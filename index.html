@@ -963,26 +963,6 @@
       color: #254038;
     }
 
-    /* Global Collapsible Slim Bottom Ad Banner (~46px above Bottom Nav, Free only) */
-    .global-bottom-ad-strip {
-      position: fixed;
-      left: 50%;
-      bottom: calc(62px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%);
-      width: calc(100% - 16px);
-      max-width: 484px;
-      height: 46px;
-      z-index: 38;
-      background: var(--surface-glass, var(--surface-elevated));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
-    }
-    body.has-global-bottom-ad .app-shell {
-      padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
-    }
   </style>
 </head>
 <body>
@@ -1063,9 +1043,6 @@
       <p id="footer-brand-philosophy" class="text-[11px] leading-relaxed" style="color: var(--muted); opacity: 0.82;">源自香道『聽香』精神——在冷調靜謐中記錄每一支香水的年份與靈魂。</p>
     </footer>
   </div>
-
-  <!-- Global Collapsible Slim Bottom Ad Strip (Free ONLY; auto-hidden for Lite/Pro or when Admin disables ads) -->
-  <div id="global-bottom-ad-root" class="ad-slot-container"></div>
 
   <!-- Fixed Bottom 5-Tab Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-40">
@@ -3044,8 +3021,6 @@
         return defaults;
       }
 
-      let globalBottomAdDismissed = false;
-
       function encodeEffectForCloud(effect, effectMeta) {
         if (effect === 'luxury-texture') {
           const tex = (effectMeta && effectMeta.texture) || 'damask';
@@ -3934,6 +3909,7 @@
           plan: 'free', // free | lite | pro
           billingCycle: 'monthly', // monthly | yearly
           themeId: 'darkroom',
+          basePaperMode: 'darkroom', // 'darkroom' | 'ivory-mono' — preserves user's selected themeId when toggling ivory-mono
           previewThemeId: null,
           themeFxEnabled: true,
           themeOverrides: {}, // themeId -> { bg, surface, accent }
@@ -3984,6 +3960,11 @@
           if (merged.themeId === 'aged-oud' || merged.themeId === 'cognac-amber') merged.themeId = 'sandalwood-amber';
           if (merged.themeId === 'kyoto-incense') merged.themeId = 'nocturne-rose';
           if (typeof merged.themeFxEnabled !== 'boolean') merged.themeFxEnabled = true;
+          if (merged.basePaperMode !== 'ivory-mono') merged.basePaperMode = 'darkroom';
+          if (merged.themeId === 'ivory-mono') {
+            merged.basePaperMode = 'ivory-mono';
+            merged.themeId = 'darkroom';
+          }
           merged.readDmMeta = parsed.readDmMeta && typeof parsed.readDmMeta === 'object' ? parsed.readDmMeta : {};
           merged.readAnnouncementIds = Array.isArray(parsed.readAnnouncementIds) ? parsed.readAnnouncementIds : defaults.readAnnouncementIds;
           delete merged.customBgDataUrl;
@@ -4506,10 +4487,12 @@
       let fxCanvasRafId = null;
       let fxCanvasParticles = [];
       let fxCanvasActiveMode = '';
+      let fxCanvasGeneration = 0;
       let fxPreviewSession = null; // { themeId, remaining, timerId }
 
       function stopThemeFxCanvas() {
-        if (fxCanvasRafId) {
+        fxCanvasGeneration += 1;
+        if (fxCanvasRafId !== null) {
           cancelAnimationFrame(fxCanvasRafId);
           fxCanvasRafId = null;
         }
@@ -4564,8 +4547,9 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        if (fxCanvasActiveMode === fxId && fxCanvasRafId) return;
+        if (fxCanvasActiveMode === fxId && fxCanvasRafId !== null) return;
         stopThemeFxCanvas();
+        const myGen = ++fxCanvasGeneration;
         fxCanvasActiveMode = fxId;
 
         const resize = () => {
@@ -4578,7 +4562,7 @@
         fxCanvasParticles = createParticlesForFx(fxId, window.innerWidth, window.innerHeight);
 
         const tick = () => {
-          if (fxCanvasActiveMode !== fxId) return;
+          if (myGen !== fxCanvasGeneration || fxCanvasActiveMode !== fxId) return;
           const w = window.innerWidth;
           const h = window.innerHeight;
           if (Math.abs(canvas.width / Math.min(window.devicePixelRatio || 1, 2) - w) > 8) {
@@ -4654,15 +4638,15 @@
         if (!stage) return;
         THEME_FX_CLASSES.forEach((cls) => document.body.classList.remove(cls));
         if (!fxId) {
-          if (activeRenderedThemeFx !== '') {
-            stage.innerHTML = '';
-            activeRenderedThemeFx = '';
-          }
           stopThemeFxCanvas();
+          stage.innerHTML = '';
+          activeRenderedThemeFx = '';
           return;
         }
         document.body.classList.add(`theme-fx-${fxId}`);
         if (activeRenderedThemeFx !== fxId) {
+          stopThemeFxCanvas();
+          stage.innerHTML = '';
           activeRenderedThemeFx = fxId;
           if (fxId === 'forest-aurora') {
             stage.innerHTML = `<div class="tfx-aurora-veil-a"></div><div class="tfx-aurora-veil-b"></div>`;
@@ -4676,8 +4660,6 @@
             stage.innerHTML = `<div class="tfx-prism-beam-a"></div><div class="tfx-prism-beam-b"></div>`;
           } else if (fxId === 'nocturne-rose') {
             stage.innerHTML = `<div class="tfx-rose-velvet-a"></div><div class="tfx-rose-velvet-b"></div>`;
-          } else {
-            stage.innerHTML = '';
           }
         }
         startThemeFxCanvas(fxId);
@@ -4727,17 +4709,24 @@
       window.startThemeFxPreview = startThemeFxPreview;
 
       function applyActiveTheme() {
-        const effectiveId = state.previewThemeId || state.themeId;
+        const effectiveId =
+          state.previewThemeId ||
+          (state.basePaperMode === 'ivory-mono' ? 'ivory-mono' : state.themeId);
         const theme = getThemeById(effectiveId);
         const root = document.documentElement;
+        if (effectiveId === 'ivory-mono') {
+          // Cancel animation frame & wipe particle/FX layers BEFORE painting Minimal Ivory paper theme
+          renderThemeFxStage('');
+        }
         Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
         document.body.classList.toggle('theme-light', theme.mode === 'light');
         const metaTheme = document.getElementById('meta-theme-color');
         if (metaTheme) metaTheme.setAttribute('content', theme.vars['--bg']);
 
-        // Opulent Theme Ambient FX (always ON during 10s FX preview; permanent for Pro when toggle ON)
+        // Opulent Theme Ambient FX (always OFF on ivory-mono; single FX layer rebuilt cleanly when returning to darkroom/salon)
         const inFxPreview = Boolean(fxPreviewSession && state.previewThemeId === fxPreviewSession.themeId);
         const shouldShowFx = Boolean(
+          effectiveId !== 'ivory-mono' &&
           theme.fxId &&
           (inFxPreview || (state.previewThemeId && state.themeFxEnabled !== false) || (state.plan === 'pro' && state.themeFxEnabled !== false))
         );
@@ -5002,7 +4991,6 @@
         const adCfg = getActiveAdConfig();
         const hideAllAds = state.plan === 'lite' || state.plan === 'pro' || !adCfg.adsEnabled;
         document.body.classList.toggle('plan-ad-free', hideAllAds);
-        renderGlobalBottomAdStrip();
 
         // Bottom 5 tabs — Center 3rd Slot is ✉️ 訊息 (with unread red dot)
         const tabs = [
@@ -5106,30 +5094,6 @@
             ${actionBtnHtml}
           </div>
         </aside>`;
-      }
-
-      function renderGlobalBottomAdStrip() {
-        const root = document.getElementById('global-bottom-ad-root');
-        if (!root) return;
-        const adCfg = getActiveAdConfig();
-        const shouldShow = state.plan === 'free' && adCfg.adsEnabled && !globalBottomAdDismissed;
-        document.body.classList.toggle('has-global-bottom-ad', shouldShow);
-        if (!shouldShow) {
-          root.innerHTML = '';
-          return;
-        }
-        const L = t();
-        const title = (adCfg.title || '').trim() || L.adCardTitle;
-        const linkUrl = (adCfg.linkUrl || '').trim();
-        const textHtml = linkUrl
-          ? `<a href="${esc(linkUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-0 flex items-center gap-2 text-left truncate"><span class="text-[9.5px] px-1.5 py-0.5 rounded border shrink-0" style="border-color: var(--border-strong); color: var(--accent);">AD</span><span class="text-[11px] truncate" style="color: var(--text-soft);">${esc(title)}</span></a>`
-          : `<button type="button" data-upgrade-ad-free class="flex-1 min-w-0 flex items-center gap-2 text-left truncate"><span class="text-[9.5px] px-1.5 py-0.5 rounded border shrink-0" style="border-color: var(--border-strong); color: var(--accent);">AD</span><span class="text-[11px] truncate" style="color: var(--text-soft);">${esc(title)} · ${esc(L.adUpgradeCta)}</span></button>`;
-
-        root.innerHTML = `
-        <div id="global-bottom-ad-bar" class="global-bottom-ad-strip px-3 flex items-center justify-between gap-2">
-          ${textHtml}
-          <button type="button" id="dismiss-global-bottom-ad" class="w-6 h-6 rounded-full border text-[10px] flex items-center justify-center shrink-0 hover:opacity-100 opacity-80" style="border-color: var(--border); color: var(--muted);" aria-label="Close">✕</button>
-        </div>`;
       }
 
       function renderForumTab() {
@@ -5882,9 +5846,6 @@
             <div class="grid grid-cols-7 gap-0.5">${calCells}</div>
           </div>
 
-          <!-- Free-Only Ad Slot Directly Below Monthly Calendar -->
-          ${renderAdSlot('calendar-card')}
-
           <!-- Add Today / Plan Tomorrow Form -->
           <div class="card-subtle p-3.5 space-y-3">
             <div class="text-xs font-semibold">${esc(L.calAddTitle)}</div>
@@ -5934,6 +5895,9 @@
                 : `<div class="card-subtle p-4 text-center text-xs" style="color: var(--muted);">${esc(L.calNoRecords)}</div>`
             }
           </div>
+
+          <!-- Free-Only Ad Slot at Tail End of Calendar Records -->
+          ${renderAdSlot('calendar-card')}
         </section>`;
       }
 
@@ -6332,7 +6296,12 @@
       }
 
       function renderThemeCard(th, L) {
-        const isCurrent = state.themeId === th.id;
+        const isPaperIvory = state.basePaperMode === 'ivory-mono';
+        const isCurrent =
+          th.id === 'ivory-mono'
+            ? isPaperIvory
+            : !isPaperIvory && state.themeId === th.id;
+        const isPreservedBehindPaper = isPaperIvory && th.id !== 'ivory-mono' && state.themeId === th.id;
         const isPreviewing = state.previewThemeId === th.id;
         const isFxPreviewing = Boolean(fxPreviewSession && fxPreviewSession.themeId === th.id);
         const locked = !canUseTheme(th);
@@ -6348,6 +6317,8 @@
                 ${
                   isCurrent
                     ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded font-medium" style="background: var(--accent); color: var(--accent-ink);">${esc(L.inUse)}</span>`
+                    : isPreservedBehindPaper
+                    ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded border" style="border-color: var(--border-strong); color: var(--text-soft);">已保留</span>`
                     : locked
                     ? `<span class="text-[9px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">🔒 ${th.tier === 'lite' ? 'LITE+' : 'PRO'}</span>`
                     : ''
@@ -8061,19 +8032,51 @@
           });
         });
 
-        // About Kōdō Pronunciation (Japanese SpeechSynthesis ja-JP 'こうどう', silent fallback)
+        // About Kōdō Pronunciation (cancel -> speak ja-JP 'こうどう', explicit toast if missing voice pack or blocked)
         const pronounceBtn = document.getElementById('kodo-pronounce-btn');
         if (pronounceBtn) {
           pronounceBtn.addEventListener('click', () => {
+            if (
+              typeof window === 'undefined' ||
+              !('speechSynthesis' in window) ||
+              typeof SpeechSynthesisUtterance === 'undefined'
+            ) {
+              showToast('⚠️ 此瀏覽器或裝置不支援語音朗讀功能（日語發音：Kōdō / こうどう）');
+              return;
+            }
             try {
-              if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance('こうどう');
-                utter.lang = 'ja-JP';
-                utter.rate = 0.88;
-                window.speechSynthesis.speak(utter);
+              const synth = window.speechSynthesis;
+              synth.cancel();
+              const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
+              const jaVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('ja'));
+              if (voices.length > 0 && !jaVoice) {
+                showToast('⚠️ 尚未偵測到日語語音包（ja-JP），請至系統設定安裝日語語音（發音：Kōdō / こうどう）');
+                return;
               }
-            } catch (_e) {}
+              const utter = new SpeechSynthesisUtterance('こうどう');
+              utter.lang = 'ja-JP';
+              if (jaVoice) utter.voice = jaVoice;
+              utter.rate = 0.88;
+              let started = false;
+              let errored = false;
+              utter.onstart = () => {
+                started = true;
+                showToast('🔊 正在朗讀日語發音：Kōdō（こうどう）');
+              };
+              utter.onerror = (ev) => {
+                errored = true;
+                const reason = ev && ev.error ? ev.error : 'blocked';
+                showToast(`⚠️ 日語發音播放失敗或遭瀏覽器阻擋（${reason}），請確認裝置未靜音並允許語音播放`);
+              };
+              synth.speak(utter);
+              setTimeout(() => {
+                if (!started && !errored && !synth.speaking) {
+                  showToast('⚠️ 語音播放遭瀏覽器阻擋或缺少日語語音包（ja-JP），請確認系統語音設定');
+                }
+              }, 900);
+            } catch (err) {
+              showToast(`⚠️ 語音播放失敗：${err && err.message ? err.message : '瀏覽器限制'}`);
+            }
           });
         }
         main.querySelectorAll('[data-apply-theme]').forEach((btn) => {
@@ -8086,11 +8089,31 @@
               if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
               return;
             }
-            state.themeId = tid;
+            if (fxPreviewSession && fxPreviewSession.timerId) {
+              clearInterval(fxPreviewSession.timerId);
+              fxPreviewSession = null;
+            }
             state.previewThemeId = null;
+            if (tid === 'ivory-mono') {
+              // Cancel animation frame & clear particle layer WITHOUT overwriting user's saved themeId
+              renderThemeFxStage('');
+              state.basePaperMode = 'ivory-mono';
+            } else if (tid === 'darkroom') {
+              // Return from ivory-mono to darkroom: restore preserved salon themeId if one was held, else apply darkroom
+              if (state.basePaperMode === 'ivory-mono' && state.themeId && state.themeId !== 'darkroom') {
+                state.basePaperMode = 'darkroom';
+              } else {
+                state.basePaperMode = 'darkroom';
+                state.themeId = 'darkroom';
+              }
+            } else {
+              state.basePaperMode = 'darkroom';
+              state.themeId = tid;
+            }
             saveState();
             renderApp();
-            showToast(`✓ ${getThemeLabel(th)}`);
+            const appliedTh = getThemeById(state.basePaperMode === 'ivory-mono' ? 'ivory-mono' : state.themeId);
+            showToast(`✓ ${getThemeLabel(appliedTh)}`);
           });
         });
         main.querySelectorAll('[data-tune-theme]').forEach((btn) => {
@@ -9109,23 +9132,8 @@
         }
       });
 
-      // Global delegated listeners: Celadon glaze flash, Global Bottom Ad Dismiss, Ad-Free Upgrade CTA
+      // Global delegated listener: Celadon glaze flash micro-interaction
       document.addEventListener('click', (e) => {
-        if (e.target.closest('#dismiss-global-bottom-ad')) {
-          globalBottomAdDismissed = true;
-          renderGlobalBottomAdStrip();
-          return;
-        }
-        if (e.target.closest('#global-bottom-ad-root [data-upgrade-ad-free]')) {
-          state.activeTab = 'settings';
-          saveState();
-          renderApp();
-          setTimeout(() => {
-            const planSec = document.getElementById('settings-plan-section');
-            if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 80);
-          return;
-        }
         if (document.body.classList.contains('theme-fx-celadon-aurora')) {
           const card = e.target.closest('.card-darkroom');
           if (card) {
@@ -9157,7 +9165,13 @@
             if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 80);
         } else {
-          state.themeId = th.id;
+          if (th.id === 'ivory-mono') {
+            renderThemeFxStage('');
+            state.basePaperMode = 'ivory-mono';
+          } else {
+            state.basePaperMode = 'darkroom';
+            state.themeId = th.id;
+          }
           state.previewThemeId = null;
           saveState();
           showToast(`✓ ${getThemeLabel(th)}`);
