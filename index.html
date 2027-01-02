@@ -15,14 +15,19 @@
   <style>
     :root {
       --bg: #0d0f12;
+      --bg-main: #0d0f12;
       --surface: #14171c;
+      --bg-card: #14171c;
       --surface-2: #1b2028;
       --surface-elevated: #202630;
       --border: rgba(255, 255, 255, 0.085);
+      --border-color: rgba(255, 255, 255, 0.085);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f2f4f7;
+      --text-primary: #f2f4f7;
       --text-soft: #c6cdd6;
       --muted: #848e9c;
+      --text-muted: #848e9c;
       --accent: #e6eaf0;
       --accent-ink: #0d0f12;
       --accent-soft: rgba(230, 234, 240, 0.11);
@@ -963,6 +968,31 @@
       color: #254038;
     }
 
+    /* Audio Wave Indicator for Kōdō Pronunciation Button */
+    @keyframes kodoWavePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .kodo-wave-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      margin-left: 2px;
+    }
+    #kodo-pronounce-btn.is-playing .kodo-wave-bars {
+      display: inline-flex;
+    }
+    .kodo-wave-bars span {
+      width: 2px;
+      height: 100%;
+      border-radius: 2px;
+      background: var(--accent);
+      transform-origin: bottom;
+      animation: kodoWavePulse 0.65s ease-in-out infinite;
+    }
+    .kodo-wave-bars span:nth-child(2) { animation-delay: 0.14s; }
+    .kodo-wave-bars span:nth-child(3) { animation-delay: 0.28s; }
   </style>
 </head>
 <body>
@@ -1013,6 +1043,9 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Unified Dark/Light Quick Theme Toggle (directly switches darkroom <-> ivory-mono via applyTheme) -->
+          <button id="nav-theme-quick-toggle" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-xs border transition-colors shrink-0" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" title="切換預設暗房 / 極簡白紙" aria-label="Toggle Dark / Light Theme">☀</button>
+
           <!-- Country Filter Status Badge -->
           <button id="nav-country-badge" type="button" class="flex items-center gap-1 px-2 py-1.5 rounded-full text-[11px] font-medium border max-w-[106px]" style="background: var(--surface-2); border-color: var(--border); color: var(--text-soft);" title="國家篩選">
             <span>🌐</span>
@@ -1073,6 +1106,9 @@
 
   <!-- Unconditional Mandatory Official (@kodo_forum ✓) Alert Banner -->
   <div id="official-dm-alert-root" class="hidden"></div>
+
+  <!-- Built-in Real Japanese Audio Asset for Kōdō Pronunciation (Works on all iOS/Android phones) -->
+  <audio id="kodo-pronounce-audio" preload="auto" src="./assets/kodo-ja.m4a"></audio>
 
   <!-- Toast Notification -->
   <div id="toast-banner" class="toast-banner"></div>
@@ -3909,7 +3945,6 @@
           plan: 'free', // free | lite | pro
           billingCycle: 'monthly', // monthly | yearly
           themeId: 'darkroom',
-          basePaperMode: 'darkroom', // 'darkroom' | 'ivory-mono' — preserves user's selected themeId when toggling ivory-mono
           previewThemeId: null,
           themeFxEnabled: true,
           themeOverrides: {}, // themeId -> { bg, surface, accent }
@@ -3960,11 +3995,7 @@
           if (merged.themeId === 'aged-oud' || merged.themeId === 'cognac-amber') merged.themeId = 'sandalwood-amber';
           if (merged.themeId === 'kyoto-incense') merged.themeId = 'nocturne-rose';
           if (typeof merged.themeFxEnabled !== 'boolean') merged.themeFxEnabled = true;
-          if (merged.basePaperMode !== 'ivory-mono') merged.basePaperMode = 'darkroom';
-          if (merged.themeId === 'ivory-mono') {
-            merged.basePaperMode = 'ivory-mono';
-            merged.themeId = 'darkroom';
-          }
+          delete merged.basePaperMode;
           merged.readDmMeta = parsed.readDmMeta && typeof parsed.readDmMeta === 'object' ? parsed.readDmMeta : {};
           merged.readAnnouncementIds = Array.isArray(parsed.readAnnouncementIds) ? parsed.readAnnouncementIds : defaults.readAnnouncementIds;
           delete merged.customBgDataUrl;
@@ -4665,12 +4696,16 @@
         startThemeFxCanvas(fxId);
       }
 
-      function stopThemeFxPreview(showEndedNotice) {
+      function clearFxPreviewTimer() {
         if (fxPreviewSession && fxPreviewSession.timerId) {
           clearInterval(fxPreviewSession.timerId);
         }
-        const wasNonPro = state.plan !== 'pro';
         fxPreviewSession = null;
+      }
+
+      function stopThemeFxPreview(showEndedNotice) {
+        clearFxPreviewTimer();
+        const wasNonPro = state.plan !== 'pro';
         if (wasNonPro) {
           state.previewThemeId = null;
         }
@@ -4682,9 +4717,7 @@
       }
 
       function startThemeFxPreview(themeId) {
-        if (fxPreviewSession && fxPreviewSession.timerId) {
-          clearInterval(fxPreviewSession.timerId);
-        }
+        clearFxPreviewTimer();
         state.previewThemeId = themeId;
         fxPreviewSession = {
           themeId,
@@ -4708,29 +4741,58 @@
       }
       window.startThemeFxPreview = startThemeFxPreview;
 
-      function applyActiveTheme() {
-        const effectiveId =
-          state.previewThemeId ||
-          (state.basePaperMode === 'ivory-mono' ? 'ivory-mono' : state.themeId);
-        const theme = getThemeById(effectiveId);
-        const root = document.documentElement;
-        if (effectiveId === 'ivory-mono') {
-          // Cancel animation frame & wipe particle/FX layers BEFORE painting Minimal Ivory paper theme
-          renderThemeFxStage('');
+      /* Unified Single Theme Renderer — ALL 8 themes (darkroom, ivory-mono, 6 salon themes + custom)
+         Always executes the exact same 3 steps:
+         (1) Stop & clear old particle animation + preview timer (when not previewing)
+         (2) Overwrite unified root CSS variables (--bg-main, --bg-card, --text-primary, --text-muted, --accent, --border-color + legacy tokens)
+         (3) Launch ONE single particle/FX layer ONLY if theme has fxId AND (Pro or 10s preview) AND FX toggle is ON */
+      function applyTheme(themeId, opts = {}) {
+        const isPreview = Boolean(opts.isPreview);
+        const isFxPreview = Boolean(opts.isFxPreview);
+
+        // Step (1): Always stop & wipe old particle loop & DOM stage first; clear 10s timer if committing a theme
+        stopThemeFxCanvas();
+        const stage = document.getElementById('theme-fx-stage');
+        THEME_FX_CLASSES.forEach((cls) => document.body.classList.remove(cls));
+        if (stage) stage.innerHTML = '';
+        activeRenderedThemeFx = '';
+        if (!isPreview && !isFxPreview) {
+          clearFxPreviewTimer();
         }
-        Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+        // Step (2): Directly overwrite unified root CSS variables with guaranteed light/dark text contrast
+        const theme = getThemeById(themeId || 'darkroom');
+        const root = document.documentElement;
+        const vars = theme.vars || {};
+        Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+        root.style.setProperty('--bg-main', vars['--bg'] || '#0d0f12');
+        root.style.setProperty('--bg-card', vars['--surface-glass'] || vars['--surface'] || '#14171c');
+        root.style.setProperty('--text-primary', vars['--text'] || (theme.mode === 'light' ? '#121519' : '#f2f4f7'));
+        root.style.setProperty('--text-muted', vars['--muted'] || (theme.mode === 'light' ? '#68707c' : '#848e9c'));
+        root.style.setProperty('--border-color', vars['--border'] || 'rgba(255,255,255,0.10)');
         document.body.classList.toggle('theme-light', theme.mode === 'light');
         const metaTheme = document.getElementById('meta-theme-color');
-        if (metaTheme) metaTheme.setAttribute('content', theme.vars['--bg']);
+        if (metaTheme) metaTheme.setAttribute('content', vars['--bg'] || '#0d0f12');
 
-        // Opulent Theme Ambient FX (always OFF on ivory-mono; single FX layer rebuilt cleanly when returning to darkroom/salon)
-        const inFxPreview = Boolean(fxPreviewSession && state.previewThemeId === fxPreviewSession.themeId);
+        // Step (3): Launch single particle/FX layer ONLY when theme defines fxId + authorized + toggle ON
         const shouldShowFx = Boolean(
-          effectiveId !== 'ivory-mono' &&
           theme.fxId &&
-          (inFxPreview || (state.previewThemeId && state.themeFxEnabled !== false) || (state.plan === 'pro' && state.themeFxEnabled !== false))
+          (isFxPreview || (isPreview && state.themeFxEnabled !== false) || (state.plan === 'pro' && state.themeFxEnabled !== false))
         );
-        renderThemeFxStage(shouldShowFx ? theme.fxId : '');
+        if (shouldShowFx) {
+          renderThemeFxStage(theme.fxId);
+        }
+        return theme;
+      }
+      window.applyTheme = applyTheme;
+
+      function applyActiveTheme() {
+        const effectiveId = state.previewThemeId || state.themeId || 'darkroom';
+        const inFxPreview = Boolean(fxPreviewSession && state.previewThemeId === fxPreviewSession.themeId);
+        applyTheme(effectiveId, {
+          isPreview: Boolean(state.previewThemeId),
+          isFxPreview: inFxPreview
+        });
 
         // Theme Preview / 10-Second FX Preview Sticky Control Bar
         const bar = document.getElementById('theme-preview-bar');
@@ -4961,6 +5023,14 @@
         if (fTitle) fTitle.textContent = `Kōdō Scent Forum · ${L.brandSub}`;
         const fPhil = document.getElementById('footer-brand-philosophy');
         if (fPhil) fPhil.textContent = L.brandPhilosophy;
+
+        // Top Header Dark/Light Quick Toggle Icon syncs directly with state.themeId ('darkroom' <-> 'ivory-mono')
+        const quickThemeBtn = document.getElementById('nav-theme-quick-toggle');
+        if (quickThemeBtn) {
+          const isIvory = (state.previewThemeId || state.themeId) === 'ivory-mono';
+          quickThemeBtn.textContent = isIvory ? '☾' : '☀';
+          quickThemeBtn.title = isIvory ? '切換至冷調暗房' : '切換至極簡白紙';
+        }
 
         // Country status badge
         const badgeText = document.getElementById('nav-country-text');
@@ -5438,6 +5508,9 @@
             html += renderAdSlot('native-card');
           }
         });
+        if (posts.length > 0 && posts.length < 8) {
+          html += renderAdSlot('native-card');
+        }
         html += `</div>`;
         return html;
       }
@@ -5504,6 +5577,9 @@
               cardsHtml += renderAdSlot('native-card');
             }
           });
+          if (visibleSotd.length < 8) {
+            cardsHtml += renderAdSlot('native-card');
+          }
         } else {
           cardsHtml = `<div class="card-darkroom p-8 text-center text-xs" style="color: var(--muted);">${esc(L.sotdEmpty)}</div>`;
         }
@@ -6288,7 +6364,10 @@
         <section id="kodo-brand-manifesto-card" class="card-darkroom p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="text-[10px] uppercase tracking-[0.22em]" style="color: var(--muted);">${esc(L.kodoAboutHeader)}</span>
-            <button type="button" id="kodo-pronounce-btn" class="px-2.5 py-1 rounded-full text-[11px] font-medium border inline-flex items-center gap-1 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">${esc(L.kodoPronounceBtn)}</button>
+            <button type="button" id="kodo-pronounce-btn" class="px-2.5 py-1 rounded-full text-[11px] font-medium border inline-flex items-center gap-1.5 transition-opacity hover:opacity-90" style="background: var(--surface-2); border-color: var(--border-strong); color: var(--text-soft);">
+              <span>${esc(L.kodoPronounceBtn)}</span>
+              <span class="kodo-wave-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
           </div>
           <div class="font-editorial text-lg font-semibold tracking-wide" style="color: var(--text);">Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道</div>
           <p class="text-xs leading-relaxed" style="color: var(--text-soft);">「${esc(L.brandPhilosophy)}」</p>
@@ -6296,12 +6375,7 @@
       }
 
       function renderThemeCard(th, L) {
-        const isPaperIvory = state.basePaperMode === 'ivory-mono';
-        const isCurrent =
-          th.id === 'ivory-mono'
-            ? isPaperIvory
-            : !isPaperIvory && state.themeId === th.id;
-        const isPreservedBehindPaper = isPaperIvory && th.id !== 'ivory-mono' && state.themeId === th.id;
+        const isCurrent = state.themeId === th.id;
         const isPreviewing = state.previewThemeId === th.id;
         const isFxPreviewing = Boolean(fxPreviewSession && fxPreviewSession.themeId === th.id);
         const locked = !canUseTheme(th);
@@ -6317,8 +6391,6 @@
                 ${
                   isCurrent
                     ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded font-medium" style="background: var(--accent); color: var(--accent-ink);">${esc(L.inUse)}</span>`
-                    : isPreservedBehindPaper
-                    ? `<span class="text-[9.5px] px-1.5 py-0.5 rounded border" style="border-color: var(--border-strong); color: var(--text-soft);">已保留</span>`
                     : locked
                     ? `<span class="text-[9px] px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--muted);">🔒 ${th.tier === 'lite' ? 'LITE+' : 'PRO'}</span>`
                     : ''
@@ -8032,51 +8104,65 @@
           });
         });
 
-        // About Kōdō Pronunciation (cancel -> speak ja-JP 'こうどう', explicit toast if missing voice pack or blocked)
+        // About Kōdō Pronunciation — Primary: Real Built-In <audio> (./assets/kodo-ja.m4a) + Wave Animation; Fallback: SpeechSynthesis
         const pronounceBtn = document.getElementById('kodo-pronounce-btn');
         if (pronounceBtn) {
           pronounceBtn.addEventListener('click', () => {
-            if (
-              typeof window === 'undefined' ||
-              !('speechSynthesis' in window) ||
-              typeof SpeechSynthesisUtterance === 'undefined'
-            ) {
-              showToast('⚠️ 此瀏覽器或裝置不支援語音朗讀功能（日語發音：Kōdō / こうどう）');
-              return;
-            }
-            try {
-              const synth = window.speechSynthesis;
-              synth.cancel();
-              const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
-              const jaVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('ja'));
-              if (voices.length > 0 && !jaVoice) {
-                showToast('⚠️ 尚未偵測到日語語音包（ja-JP），請至系統設定安裝日語語音（發音：Kōdō / こうどう）');
+            const setWave = (playing) => {
+              const btnEl = document.getElementById('kodo-pronounce-btn');
+              if (btnEl) btnEl.classList.toggle('is-playing', Boolean(playing));
+            };
+
+            const fallbackToSpeech = () => {
+              if (
+                typeof window !== 'undefined' &&
+                'speechSynthesis' in window &&
+                typeof SpeechSynthesisUtterance !== 'undefined'
+              ) {
+                try {
+                  const synth = window.speechSynthesis;
+                  synth.cancel();
+                  const voices = typeof synth.getVoices === 'function' ? synth.getVoices() : [];
+                  const jaVoice = voices.find((v) => v && v.lang && v.lang.toLowerCase().startsWith('ja'));
+                  const utter = new SpeechSynthesisUtterance('こうどう');
+                  utter.lang = 'ja-JP';
+                  if (jaVoice) utter.voice = jaVoice;
+                  utter.rate = 0.88;
+                  utter.onstart = () => setWave(true);
+                  utter.onend = () => setWave(false);
+                  utter.onerror = () => {
+                    setWave(false);
+                    showToast('🔊 Kōdō 日語讀音為「こうどう」（Kō-dō），請確認手機未靜音');
+                  };
+                  synth.speak(utter);
+                  return;
+                } catch (_e) {}
+              }
+              setWave(false);
+              showToast('🔊 Kōdō 日語讀音為「こうどう」（Kō-dō），請確認手機未靜音');
+            };
+
+            const audioEl = document.getElementById('kodo-pronounce-audio');
+            if (audioEl) {
+              try {
+                audioEl.pause();
+                audioEl.currentTime = 0;
+                audioEl.onplaying = () => setWave(true);
+                audioEl.onended = () => setWave(false);
+                audioEl.onpause = () => setWave(false);
+                audioEl.onerror = () => fallbackToSpeech();
+                setWave(true);
+                const playPromise = audioEl.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                  playPromise.catch(() => fallbackToSpeech());
+                }
+                return;
+              } catch (_e) {
+                fallbackToSpeech();
                 return;
               }
-              const utter = new SpeechSynthesisUtterance('こうどう');
-              utter.lang = 'ja-JP';
-              if (jaVoice) utter.voice = jaVoice;
-              utter.rate = 0.88;
-              let started = false;
-              let errored = false;
-              utter.onstart = () => {
-                started = true;
-                showToast('🔊 正在朗讀日語發音：Kōdō（こうどう）');
-              };
-              utter.onerror = (ev) => {
-                errored = true;
-                const reason = ev && ev.error ? ev.error : 'blocked';
-                showToast(`⚠️ 日語發音播放失敗或遭瀏覽器阻擋（${reason}），請確認裝置未靜音並允許語音播放`);
-              };
-              synth.speak(utter);
-              setTimeout(() => {
-                if (!started && !errored && !synth.speaking) {
-                  showToast('⚠️ 語音播放遭瀏覽器阻擋或缺少日語語音包（ja-JP），請確認系統語音設定');
-                }
-              }, 900);
-            } catch (err) {
-              showToast(`⚠️ 語音播放失敗：${err && err.message ? err.message : '瀏覽器限制'}`);
             }
+            fallbackToSpeech();
           });
         }
         main.querySelectorAll('[data-apply-theme]').forEach((btn) => {
@@ -8089,31 +8175,13 @@
               if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
               return;
             }
-            if (fxPreviewSession && fxPreviewSession.timerId) {
-              clearInterval(fxPreviewSession.timerId);
-              fxPreviewSession = null;
-            }
+            clearFxPreviewTimer();
             state.previewThemeId = null;
-            if (tid === 'ivory-mono') {
-              // Cancel animation frame & clear particle layer WITHOUT overwriting user's saved themeId
-              renderThemeFxStage('');
-              state.basePaperMode = 'ivory-mono';
-            } else if (tid === 'darkroom') {
-              // Return from ivory-mono to darkroom: restore preserved salon themeId if one was held, else apply darkroom
-              if (state.basePaperMode === 'ivory-mono' && state.themeId && state.themeId !== 'darkroom') {
-                state.basePaperMode = 'darkroom';
-              } else {
-                state.basePaperMode = 'darkroom';
-                state.themeId = 'darkroom';
-              }
-            } else {
-              state.basePaperMode = 'darkroom';
-              state.themeId = tid;
-            }
+            state.themeId = tid;
             saveState();
+            applyTheme(tid);
             renderApp();
-            const appliedTh = getThemeById(state.basePaperMode === 'ivory-mono' ? 'ivory-mono' : state.themeId);
-            showToast(`✓ ${getThemeLabel(appliedTh)}`);
+            showToast(`✓ ${getThemeLabel(th)}`);
           });
         });
         main.querySelectorAll('[data-tune-theme]').forEach((btn) => {
@@ -9083,6 +9151,20 @@
         openModal({ type: 'country-filter', search: '' });
       });
 
+      const navThemeQuickBtn = document.getElementById('nav-theme-quick-toggle');
+      if (navThemeQuickBtn) {
+        navThemeQuickBtn.addEventListener('click', () => {
+          const nextId = state.themeId === 'ivory-mono' ? 'darkroom' : 'ivory-mono';
+          clearFxPreviewTimer();
+          state.previewThemeId = null;
+          state.themeId = nextId;
+          saveState();
+          applyTheme(nextId);
+          renderApp();
+          showToast(`✓ ${getThemeLabel(getThemeById(nextId))}`);
+        });
+      }
+
       // Real-time Cross-Tab Listener:
       // 1) Official @kodo_forum 1-on-1 DM: ALWAYS triggers mandatory banner unconditionally
       // 2) Official Announcements: strictly honors Switch A (officialAnnouncements)
@@ -9165,15 +9247,11 @@
             if (planSec) planSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 80);
         } else {
-          if (th.id === 'ivory-mono') {
-            renderThemeFxStage('');
-            state.basePaperMode = 'ivory-mono';
-          } else {
-            state.basePaperMode = 'darkroom';
-            state.themeId = th.id;
-          }
+          clearFxPreviewTimer();
+          state.themeId = th.id;
           state.previewThemeId = null;
           saveState();
+          applyTheme(th.id);
           showToast(`✓ ${getThemeLabel(th)}`);
           renderApp();
         }

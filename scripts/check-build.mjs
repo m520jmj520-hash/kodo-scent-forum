@@ -142,25 +142,27 @@ try {
 }
 
 check(
-  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與日語發音顯性提示',
+  '頂部主標題為 Kōdō Scent Forum ＋ 個人設定底部含「關於 Kōdō · 品牌宣言」與真實音檔播放',
   indexHtml.includes('>Kōdō Scent Forum</h1>') &&
     indexHtml.includes('<title>Kodo Scent Forum — 香道氣味論壇</title>') &&
     indexHtml.includes('id="kodo-brand-manifesto-card"') &&
     indexHtml.includes('Kōdō <span class="text-xs font-mono font-normal opacity-75">/koː.doː/</span> · 香道') &&
     indexHtml.includes('id="kodo-pronounce-btn"') &&
-    indexHtml.includes("utter.lang = 'ja-JP'") &&
-    indexHtml.includes('synth.cancel()') &&
-    indexHtml.includes('utter.onerror') &&
-    indexHtml.includes('尚未偵測到日語語音包')
+    indexHtml.includes('id="kodo-pronounce-audio"') &&
+    indexHtml.includes('./assets/kodo-ja.m4a') &&
+    indexHtml.includes('kodo-wave-bars') &&
+    fs.existsSync(path.join(rootDir, 'assets/kodo-ja.m4a')) &&
+    fs.statSync(path.join(rootDir, 'assets/kodo-ja.m4a')).size > 4000
 );
 
 check(
-  '已徹底刪除底部導覽列上方固定推薦廣告（保留資訊流與日曆紀錄尾端版位）＋ 後台廣告管理同步',
+  '3 處隨捲動原生廣告版位（論壇／SOTD／日曆紀錄尾端，無底部黏著條）＋ 後台廣告管理同步',
   indexHtml.includes('SHARED_AD_CONFIG_KEY') &&
     !indexHtml.includes('global-bottom-ad-root') &&
     !indexHtml.includes('global-bottom-ad-strip') &&
     !indexHtml.includes('renderGlobalBottomAdStrip') &&
-    !indexHtml.includes('dismiss-global-bottom-ad') &&
+    indexHtml.includes("renderAdSlot('native-card')") &&
+    indexHtml.includes("renderAdSlot('calendar-card')") &&
     !adminHtml.includes('全站底部細條') &&
     adminHtml.includes('📢 原生廣告版位管理') &&
     adminHtml.includes('id="admin-toggle-ads-master"') &&
@@ -169,10 +171,17 @@ check(
 );
 
 check(
-  '冷調暗房 ↔ 極簡白紙切換先 cancelAnimationFrame 清空粒子層且不覆寫原主題 ID',
-  indexHtml.includes('basePaperMode') &&
-    indexHtml.includes('fxCanvasGeneration') &&
-    indexHtml.includes('cancelAnimationFrame(fxCanvasRafId)')
+  '所有主題徹底統一為單一 applyTheme(themeId) 渲染管線 ＋ 頂部深淺快捷鈕同步',
+  indexHtml.includes('function applyTheme(themeId') &&
+    indexHtml.includes('window.applyTheme = applyTheme;') &&
+    indexHtml.includes('id="nav-theme-quick-toggle"') &&
+    indexHtml.includes("'--bg-main'") &&
+    indexHtml.includes("'--bg-card'") &&
+    indexHtml.includes("'--text-primary'") &&
+    indexHtml.includes("'--text-muted'") &&
+    indexHtml.includes("'--border-color'") &&
+    indexHtml.includes('cancelAnimationFrame(fxCanvasRafId)') &&
+    !indexHtml.includes('basePaperMode ===')
 );
 
 // Check item 2, 3, 4, 5, 6, 7 regressions
